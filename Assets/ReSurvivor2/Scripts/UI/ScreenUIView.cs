@@ -91,34 +91,6 @@ public class ScreenUIView : MonoBehaviour
     [SerializeField] TextMeshProUGUI saveNowText;
     public TextMeshProUGUI SaveNowText => saveNowText;
 
-    [Header("コンピューターUI")]
-    [Tooltip("コンピューターメニューパネル")]
-    [SerializeField] Image panelComputerMenu;
-    public Image PanelComputerMenu => panelComputerMenu;
-    [Tooltip("メールリストコンテンツ")]
-    [SerializeField] GameObject mailListContent;
-    public GameObject MailListContent => mailListContent;
-    [Tooltip("メールプレハブ")]
-    [SerializeField] GameObject mailPrefab;
-    public GameObject MailPrefab => mailPrefab;
-    [Tooltip("メールメッセージタイトル")]
-    [SerializeField] Text mailTitleMessage;
-    public Text MailTitleMessage => mailTitleMessage;
-    [Tooltip("メールメッセージ本文")]
-    [SerializeField] Text mailMainMessage;
-    public Text MailMainMessage => mailMainMessage;
-
-    [Tooltip("Yes/Noダイアログ")]
-    [SerializeField] Image yesnoDialogImage;
-    public Image YesNoDialogImage => yesnoDialogImage;
-    [Tooltip("Yes/Noボタンのイメージリスト")]
-    [SerializeField] Image[] yesnoButtonImages;
-    public Image[] YesNoButtonImages => yesnoButtonImages;
-
-    [Tooltip("リザルト画面")]
-    [SerializeField] Image resultImage;
-    public Image ResultImage => resultImage;
-
     void Start()
     {
         //ヒットレティクル
@@ -140,12 +112,6 @@ public class ScreenUIView : MonoBehaviour
 
         //セーブ表示用テキストを透明にする
         saveNowText.color = new Color(saveNowText.color.r, saveNowText.color.g, saveNowText.color.b, 0f);
-
-        panelComputerMenu.gameObject.SetActive(false);
-
-        // リザルト画像は初期で非表示・透明にしておく
-        resultImage.color = new Color(resultImage.color.r, resultImage.color.g, resultImage.color.b, 0f);
-        resultImage.gameObject.SetActive(false);
     }
 
     /// <summary>

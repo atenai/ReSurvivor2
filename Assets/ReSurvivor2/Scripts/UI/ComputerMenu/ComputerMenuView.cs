@@ -36,4 +36,29 @@ public class ComputerMenuView : MonoBehaviour
     [Tooltip("リザルト画面")]
     [SerializeField] Image resultImage;
     public Image ResultImage => resultImage;
+
+    /// <summary> メールリストのコンテンツリスト </summary>
+    List<Mail> mailListContentList = new List<Mail>();
+    public List<Mail> MailListContentList => mailListContentList;
+
+    void Start()
+    {
+        panelComputerMenu.gameObject.SetActive(false);
+
+        // リザルト画像は初期で非表示・透明にしておく
+        resultImage.color = new Color(resultImage.color.r, resultImage.color.g, resultImage.color.b, 0f);
+        resultImage.gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// メールリストの全ての子オブジェクトコンテンツを破棄
+    /// </summary>
+    public void DestroyAllMailListContent()//5
+    {
+        foreach (Transform mailContent in mailListContent.transform)
+        {
+            UnityEngine.Object.Destroy(mailContent.gameObject);
+        }
+        mailListContentList.Clear();
+    }
 }

@@ -139,7 +139,7 @@ public class MissionManager : MonoBehaviour
     /// </summary>
     /// <param name="computerTYPE">コンピュータータイプ</param>
     /// <returns>ミッションリスト</returns>
-    public List<MasterMissionEntity> MissionSerchList(EnumManager.StageTYPE currentComputerStageNumber)
+    public List<MasterMissionEntity> MissionSerchList(EnumManager.StageTYPE currentComputerStageNumber)//2
     {
         //引数のコンピュータータイプからマスターデータのミッション情報を照らし合わせて、StartComputerStageNumberと一致したコンピュータータイプの情報を全て取得する
         List<MasterMissionEntity> result = MasterMission.Sheet1.Where((MasterMissionEntity excelLine) => excelLine.StartComputerStageNumber == currentComputerStageNumber).ToList();
@@ -156,7 +156,7 @@ public class MissionManager : MonoBehaviour
     /// ミッション
     /// </summary>
     /// <param name="currentComputerStageNumber">現在のコンピューターステージ番号</param>
-    public void Mission(EnumManager.StageTYPE currentComputerStageNumber)
+    public void Mission(EnumManager.StageTYPE currentComputerStageNumber)//7
     {
         Debug.Log("<color=red>ミッションID0 : " + missionID0 + "</color>");
         Debug.Log("<color=red>ミッションID1 : " + missionID1 + "</color>");
@@ -166,9 +166,9 @@ public class MissionManager : MonoBehaviour
             if (currentComputerStageNumber == EndComputerStageNumber)
             {
                 Debug.Log("<color=blue>ミッション終了</color>");
-                MissionResult();
+                ComputerMenuPresenter.SingletonInstance.ShowMissionResult();//20
                 MissionIDUpdate();
-                MissionReset();
+                MissionReset();//21
                 SaveAndLoadDataManager.SingletonInstance.AllManagerSave();
                 ChangeSceneManager.SingletonInstance.GameClear();
             }
@@ -180,16 +180,8 @@ public class MissionManager : MonoBehaviour
         else if (isMissionActive == false)//ミッション中でない場合
         {
             SaveAndLoadDataManager.SingletonInstance.AllManagerSave();
-            ScreenUIManagerPresenter.SingletonInstance.ShowComputerMenu();
+            ComputerMenuPresenter.SingletonInstance.ShowComputerMenu();//8
         }
-    }
-
-    /// <summary>
-    /// ミッションのリザルト画面
-    /// </summary>
-    void MissionResult()
-    {
-        ScreenUIManagerPresenter.SingletonInstance.ShowResult();
     }
 
     /// <summary>
@@ -246,7 +238,7 @@ public class MissionManager : MonoBehaviour
     /// <summary>
     /// ミッションの状態をリセット
     /// </summary>
-    void MissionReset()
+    void MissionReset()//21
     {
         isMissionActive = false;
         currentMissionID = -1;

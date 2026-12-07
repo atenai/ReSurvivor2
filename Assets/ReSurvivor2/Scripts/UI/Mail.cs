@@ -14,11 +14,6 @@ public class Mail : MonoBehaviour
 	[SerializeField] Text textMissionName;
 
 	int missionID;
-	public int MissionID
-	{
-		get { return missionID; }
-		set { missionID = value; }
-	}
 
 	public void Initialize(int missionID, string missionName)
 	{

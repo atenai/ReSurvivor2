@@ -123,10 +123,10 @@ public class InGameManager : MonoBehaviour
 			return;
 		}
 
-		ScreenUIManagerPresenter.SingletonInstance.BeforeUpdate2();
+		ComputerMenuPresenter.SingletonInstance.BeforeUpdate();//10
 
 		//コンピュータを使用中は切り上げる
-		if (ScreenUIManagerPresenter.SingletonInstance.ScreenUIModel.IsComputerMenuActive == true)
+		if (ComputerMenuPresenter.SingletonInstance.ComputerMenuModel.IsComputerMenuActive == true)
 		{
 			PlayerManagerPresenter.SingletonInstance.ResetMove();
 			return;

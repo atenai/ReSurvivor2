@@ -33,24 +33,25 @@ public class CurrentStageManager : MonoBehaviour
 
 	void Start()
 	{
-		CreateMission();
+		CreateMissionData();//1
+		ComputerMenuPresenter.SingletonInstance.CreateMissionMail(MissionManager.SingletonInstance.CachedMissionList);//3
+
 		ScreenUIManagerPresenter.SingletonInstance.ScreenUIView.MapUI.SetCurrentPlayerStageNumber((int)currentStage);
 		StartCoroutine(ScreenUIManagerPresenter.SingletonInstance.FadeIn());
 		ChangeSceneManager.SingletonInstance.PreloadScenes();
 	}
 
-	void CreateMission()
+	/// <summary>
+	/// ミッションデータを作成
+	/// </summary>
+	void CreateMissionData()//1
 	{
 		//ミッションの作成
-		MissionManager.SingletonInstance.CachedMissionList = MissionManager.SingletonInstance.MissionSerchList(currentStage);
+		MissionManager.SingletonInstance.CachedMissionList = MissionManager.SingletonInstance.MissionSerchList(currentStage);//2
 		foreach (MasterMissionEntity mission in MissionManager.SingletonInstance.CachedMissionList)
 		{
 			UnityEngine.Debug.Log("<color=cyan>ミッション名：" + mission.MissionName + "</color>");
 		}
-
-		ScreenUIManagerPresenter.SingletonInstance.InitComputerMenuMissionList(MissionManager.SingletonInstance.CachedMissionList);
-		ScreenUIManagerPresenter.SingletonInstance.DestroyAllMailListContent();
-		ScreenUIManagerPresenter.SingletonInstance.AddMailListContent();
 	}
 
 	void Update()

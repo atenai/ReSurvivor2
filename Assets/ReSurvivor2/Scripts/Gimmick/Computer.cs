@@ -58,7 +58,7 @@ public class Computer : MonoBehaviour
 		}
 
 		//コンピュータを使用中は切り上げる
-		if (ScreenUIManagerPresenter.SingletonInstance.ScreenUIModel.IsComputerMenuActive == true)
+		if (ComputerMenuPresenter.SingletonInstance.ComputerMenuModel.IsComputerMenuActive == true)
 		{
 			return;
 		}
@@ -68,7 +68,7 @@ public class Computer : MonoBehaviour
 			if (Input.GetKeyDown(KeyCode.F) || Input.GetButtonDown("XInput Y"))
 			{
 				//Debug.Log("<color=green>Fキー</color>");
-				MissionManager.SingletonInstance.Mission(thisComputerStageNumber);
+				MissionManager.SingletonInstance.Mission(thisComputerStageNumber);//7
 			}
 		}
 	}
