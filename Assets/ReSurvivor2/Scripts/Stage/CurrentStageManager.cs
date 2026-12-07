@@ -10,11 +10,6 @@ public class CurrentStageManager : MonoBehaviour
 {
 	[Tooltip("ステージ名")]
 	[SerializeField] EnumManager.StageTYPE currentStage;
-	public EnumManager.StageTYPE CurrentStage
-	{
-		get { return currentStage; }
-		set { currentStage = value; }
-	}
 
 	[Tooltip("プレイヤーリスポーンポイント")]
 	[SerializeField] Transform playerRespawnPoint = null;//必ず設定するようにする、設定されていなければエラーログを出すようにする
@@ -52,10 +47,5 @@ public class CurrentStageManager : MonoBehaviour
 		{
 			UnityEngine.Debug.Log("<color=cyan>ミッション名：" + mission.MissionName + "</color>");
 		}
-	}
-
-	void Update()
-	{
-
 	}
 }
