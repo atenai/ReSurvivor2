@@ -549,6 +549,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4301920434534868878}
+  - component: {fileID: 3632019644218556700}
   m_Layer: 0
   m_Name: S1U_Climber
   m_TagString: Untagged
@@ -570,6 +571,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 962835824728206692}
+  - {fileID: 4573607529126296714}
   - {fileID: 8455833025228291088}
   - {fileID: 2082002088530389289}
   - {fileID: 2398477437273518544}
@@ -589,6 +591,29 @@ Transform:
   - {fileID: 5320626919350116122}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &3632019644218556700
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5848661824281011178}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0.9952518, z: 0}
+  m_Size: 3.4200003
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.15
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2096287948712318475}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3401232621575866341}
+  m_Enabled: 1
 --- !u!1 &6636647607409778064
 GameObject:
   m_ObjectHideFlags: 0
@@ -1032,4 +1057,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d08c830896569a546b10a0028fe1c7f7, type: 3}
   m_PrefabInstance: {fileID: 780837328142502543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2096287948712318475 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d08c830896569a546b10a0028fe1c7f7, type: 3}
+  m_PrefabInstance: {fileID: 780837328142502543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4103358349584800609
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4301920434534868878}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_Name
+      value: S1U_Climber_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+--- !u!23 &3401232621575866341 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+  m_PrefabInstance: {fileID: 4103358349584800609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4573607529126296714 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2db0dc9eb56ff3a49a0023c4851f8c70, type: 3}
+  m_PrefabInstance: {fileID: 4103358349584800609}
   m_PrefabAsset: {fileID: 0}

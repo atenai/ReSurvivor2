@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5199802729799642844}
   - component: {fileID: 4999281663671964380}
+  - component: {fileID: 5658804883719354944}
   m_Layer: 0
   m_Name: S1U_Kiosk_A
   m_TagString: Untagged
@@ -31,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1829177375207992941}
+  - {fileID: 3723391830062814163}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &4999281663671964380
@@ -54,6 +56,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.3, y: 3, z: 2.5}
   m_Center: {x: 0, y: 1.5, z: 0}
+--- !u!205 &5658804883719354944
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5988858872496422688}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 1.7149999, z: 0.13242084}
+  m_Size: 3.7700002
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.15
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 660243525663446274}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2587047475770796220}
+  m_Enabled: 1
 --- !u!1001 &2227085390190823814
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -115,8 +140,84 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f507434c197bb1b4388d649c24ed6ed6, type: 3}
+--- !u!23 &660243525663446274 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: f507434c197bb1b4388d649c24ed6ed6, type: 3}
+  m_PrefabInstance: {fileID: 2227085390190823814}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1829177375207992941 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f507434c197bb1b4388d649c24ed6ed6, type: 3}
   m_PrefabInstance: {fileID: 2227085390190823814}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3757862845702812728
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5199802729799642844}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_Name
+      value: S1U_Kiosk_A_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+--- !u!23 &2587047475770796220 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+  m_PrefabInstance: {fileID: 3757862845702812728}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3723391830062814163 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f6b337213447d4e4aaea56aa43354f05, type: 3}
+  m_PrefabInstance: {fileID: 3757862845702812728}
   m_PrefabAsset: {fileID: 0}
