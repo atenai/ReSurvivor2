@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_S7U_Ground
+  m_Shader: {fileID: 4800000, guid: a1c61e4ebbc5a2b4d882fbbbf1c97a0c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _GrassNormal:
+        m_Texture: {fileID: 2800000, guid: abc00000000014981850538728866749, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrassTex:
+        m_Texture: {fileID: 2800000, guid: abc00000000011768579303307501248, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LitterNormal:
+        m_Texture: {fileID: 2800000, guid: 179fdfd7996adaeba50574816ad3a0c4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LitterTex:
+        m_Texture: {fileID: 2800000, guid: e7de2f569fc3bc00e82a90b7ad7b30f0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MudNormal:
+        m_Texture: {fileID: 2800000, guid: edab7f14d010463452c337cc6549e0eb, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MudTex:
+        m_Texture: {fileID: 2800000, guid: fdadfb79ec0251d791683c31ebd205dc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoilMask:
+        m_Texture: {fileID: 2800000, guid: c6aecd03c2650a688e78d6dc7c22864c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoilNormal:
+        m_Texture: {fileID: 2800000, guid: 8334d08ada119acaa1511592948695c7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoilTex:
+        m_Texture: {fileID: 2800000, guid: 480377b671ffb04beddb8a39528ee820, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BlendSharpness: 0.2
+    - _HeightBlend: 0.6
+    - _NormalStrength: 1.1
+    - _OcclusionStrength: 1
+    - _SoilMaskStrength: 1
+    - _WetDarken: 0.78
+    - _WetHeight: 0.25
+    - _WetSmoothness: 0.4
+    - _WorldUV: 0
+    m_Colors:
+    - _BandTint: {r: 0.45, g: 0.4, b: 0.37, a: 1}
+    - _GrassTint: {r: 0.95, g: 0.78, b: 0.45, a: 1}
+    - _LayerSmoothness: {r: 0.1, g: 0.04, b: 0.18, a: 0.04}
+    - _LayerTiling: {r: 2, g: 1.7021277, b: 3.0769231, a: 1}
+    - _LitterTint: {r: 1, g: 1, b: 1, a: 1}
+    - _MudTint: {r: 0.72, g: 0.66, b: 0.6, a: 1}
+    - _SoilTint: {r: 1, g: 1, b: 1, a: 1}
+    - _TopBlend: {r: 0.5, g: 0.8, b: 0, a: 0}
+  m_BuildTextureStacks: []

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6190574515247888949}
   - component: {fileID: 4663345731144861048}
   - component: {fileID: 3961630974449655961}
+  - component: {fileID: 9105460331074750024}
   m_Layer: 0
   m_Name: S3U_House_Ruin
   m_TagString: Untagged
@@ -32,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 887233085766123437}
+  - {fileID: 3141003598688676524}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &4663345731144861048
@@ -76,6 +78,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4000001, y: 0.75, z: 1.3}
   m_Center: {x: 4.7, y: 0.375, z: 0}
+--- !u!205 &9105460331074750024
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5246137049398911728}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.27320004, y: 2.6209238, z: 0}
+  m_Size: 10.253601
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.5074217
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2025275227341046978}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4313387402322252227}
+  m_Enabled: 1
 --- !u!1001 &854184981598918726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141,4 +166,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9da1507e9c9acd349884c6f8808de0cd, type: 3}
   m_PrefabInstance: {fileID: 854184981598918726}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2025275227341046978 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 9da1507e9c9acd349884c6f8808de0cd, type: 3}
+  m_PrefabInstance: {fileID: 854184981598918726}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3178889725502197063
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6190574515247888949}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_Name
+      value: S3U_House_Ruin_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 30
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+--- !u!4 &3141003598688676524 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+  m_PrefabInstance: {fileID: 3178889725502197063}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &4313387402322252227 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: c3b3373f994ae4f4995533e01767397b, type: 3}
+  m_PrefabInstance: {fileID: 3178889725502197063}
   m_PrefabAsset: {fileID: 0}

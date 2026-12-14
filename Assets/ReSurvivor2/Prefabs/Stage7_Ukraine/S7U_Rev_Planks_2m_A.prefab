@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3600766878663134316}
   - component: {fileID: 7635820816861783731}
+  - component: {fileID: 3223963132581232162}
   m_Layer: 10
   m_Name: S7U_Rev_Planks_2m_A
   m_TagString: Ground
@@ -31,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 120618926892375697}
+  - {fileID: 5404794488464266556}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &7635820816861783731
@@ -54,6 +56,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2.1, z: 0.31}
   m_Center: {x: 0, y: 1.05, z: -0.14500001}
+--- !u!205 &3223963132581232162
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850174059208707728}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 1.027034, z: 0.00018559769}
+  m_Size: 2.04
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.15
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1290187400131388926}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6578214444637695571}
+  m_Enabled: 1
 --- !u!1001 &443111136450492794
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127,4 +152,84 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cb5d8d191f72383429312a31c3d06f63, type: 3}
   m_PrefabInstance: {fileID: 443111136450492794}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1290187400131388926 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: cb5d8d191f72383429312a31c3d06f63, type: 3}
+  m_PrefabInstance: {fileID: 443111136450492794}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5515526971785458391
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3600766878663134316}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_Name
+      value: S7U_Rev_Planks_2m_A_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+--- !u!4 &5404794488464266556 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+  m_PrefabInstance: {fileID: 5515526971785458391}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6578214444637695571 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 996f8d09d43bfd44e8868d8e9aea6a4c, type: 3}
+  m_PrefabInstance: {fileID: 5515526971785458391}
   m_PrefabAsset: {fileID: 0}

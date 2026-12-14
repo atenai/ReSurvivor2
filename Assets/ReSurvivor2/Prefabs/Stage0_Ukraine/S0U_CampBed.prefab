@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1578650958430358322}
   - component: {fileID: 2351154050401365317}
+  - component: {fileID: 6330081190875474733}
   m_Layer: 0
   m_Name: S0U_CampBed
   m_TagString: Untagged
@@ -31,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1772999633625052154}
+  - {fileID: 4211847819913525410}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &2351154050401365317
@@ -54,6 +56,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.74, y: 0.55, z: 1.96}
   m_Center: {x: 0, y: 0.275, z: 0}
+--- !u!205 &6330081190875474733
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5297670069036848626}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0.275, z: 0}
+  m_Size: 1.9700001
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.09748972
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 635527725058197653}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3042271271462962125}
+  m_Enabled: 1
 --- !u!1001 &2238373370571985937
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -115,8 +140,84 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5d29d6e5e674eff449d4ca5aa7f928c7, type: 3}
+--- !u!23 &635527725058197653 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5d29d6e5e674eff449d4ca5aa7f928c7, type: 3}
+  m_PrefabInstance: {fileID: 2238373370571985937}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1772999633625052154 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5d29d6e5e674eff449d4ca5aa7f928c7, type: 3}
   m_PrefabInstance: {fileID: 2238373370571985937}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4465816265869467465
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1578650958430358322}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_Name
+      value: S0U_CampBed_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+--- !u!23 &3042271271462962125 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+  m_PrefabInstance: {fileID: 4465816265869467465}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4211847819913525410 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ce65a1f0db0dfc34da27bddf39004946, type: 3}
+  m_PrefabInstance: {fileID: 4465816265869467465}
   m_PrefabAsset: {fileID: 0}

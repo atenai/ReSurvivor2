@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3921249752057378146}
+  - component: {fileID: 6165865556849097731}
   m_Layer: 0
   m_Name: S7U_SandbagsL_2L_A
   m_TagString: Untagged
@@ -30,8 +31,103 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5671385881330509543}
+  - {fileID: 933940702570959888}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &6165865556849097731
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5259917129829457947}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.030402184, y: 0.20185107, z: 0.013918221}
+  m_Size: 2.1348383
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.1056471
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6845440327382277512}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2070858417548472191}
+  m_Enabled: 1
+--- !u!1001 &827746865947096059
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3921249752057378146}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_Name
+      value: S7U_SandbagsL_2L_A_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c184092636a6343488106aaa02620bdc, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c184092636a6343488106aaa02620bdc, type: 3}
+--- !u!4 &933940702570959888 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c184092636a6343488106aaa02620bdc, type: 3}
+  m_PrefabInstance: {fileID: 827746865947096059}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2070858417548472191 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: c184092636a6343488106aaa02620bdc, type: 3}
+  m_PrefabInstance: {fileID: 827746865947096059}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5277785643045585164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96,5 +192,10 @@ PrefabInstance:
 --- !u!4 &5671385881330509543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d2a6a272b74cfd44eb8060075b59e05e, type: 3}
+  m_PrefabInstance: {fileID: 5277785643045585164}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6845440327382277512 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d2a6a272b74cfd44eb8060075b59e05e, type: 3}
   m_PrefabInstance: {fileID: 5277785643045585164}
   m_PrefabAsset: {fileID: 0}

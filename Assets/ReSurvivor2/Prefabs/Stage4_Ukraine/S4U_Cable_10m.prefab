@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4796067683778344331}
+  - component: {fileID: 1950527910971007032}
   m_Layer: 0
   m_Name: S4U_Cable_10m
   m_TagString: Untagged
@@ -30,8 +31,32 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3982035030026905725}
+  - {fileID: 7756841391169846470}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1950527910971007032
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3336407463168293034}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.00024610758, y: 0.021811675, z: -0.038089752}
+  m_Size: 10.145934
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.50209355
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2812545382590288658}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8930351060617676713}
+  m_Enabled: 1
 --- !u!1001 &3515550709159759766
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -93,8 +118,84 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 062141a69c4d9734f9f2723d8f2a86e1, type: 3}
+--- !u!23 &2812545382590288658 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 062141a69c4d9734f9f2723d8f2a86e1, type: 3}
+  m_PrefabInstance: {fileID: 3515550709159759766}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3982035030026905725 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 062141a69c4d9734f9f2723d8f2a86e1, type: 3}
   m_PrefabInstance: {fileID: 3515550709159759766}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7795571906652199725
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4796067683778344331}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_Name
+      value: S4U_Cable_10m_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+--- !u!4 &7756841391169846470 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+  m_PrefabInstance: {fileID: 7795571906652199725}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8930351060617676713 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 78cfc1ca33e7db041bf1256f30bfd2fc, type: 3}
+  m_PrefabInstance: {fileID: 7795571906652199725}
   m_PrefabAsset: {fileID: 0}

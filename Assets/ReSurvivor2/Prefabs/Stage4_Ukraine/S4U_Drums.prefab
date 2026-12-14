@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8923570377454951904}
   - component: {fileID: 4272618604560625991}
+  - component: {fileID: 2990404185501655424}
   m_Layer: 0
   m_Name: S4U_Drums
   m_TagString: Untagged
@@ -31,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5508924261478103582}
+  - {fileID: 6490159961283096982}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &4272618604560625991
@@ -54,6 +56,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.22, y: 0.9, z: 1.22}
   m_Center: {x: 0, y: 0.45, z: 0}
+--- !u!205 &2990404185501655424
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1166679994935231398}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0.45, z: 0}
+  m_Size: 1.2200001
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06037435
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6645217041801347441}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5357738492008991481}
+  m_Enabled: 1
 --- !u!1001 &5474433282757336565
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -119,4 +144,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bbf21b627ec8fec4c8a86f4843211313, type: 3}
   m_PrefabInstance: {fileID: 5474433282757336565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6645217041801347441 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: bbf21b627ec8fec4c8a86f4843211313, type: 3}
+  m_PrefabInstance: {fileID: 5474433282757336565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6745010586473502333
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8923570377454951904}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_Name
+      value: S4U_Drums_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+--- !u!23 &5357738492008991481 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+  m_PrefabInstance: {fileID: 6745010586473502333}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6490159961283096982 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2152f2816745ea246b53002def8bc57f, type: 3}
+  m_PrefabInstance: {fileID: 6745010586473502333}
   m_PrefabAsset: {fileID: 0}

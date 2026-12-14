@@ -873,6 +873,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3683974128108036498}
+  - component: {fileID: 497180109496104191}
   m_Layer: 0
   m_Name: S10U_CraneGirder_Fallen
   m_TagString: Untagged
@@ -894,6 +895,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7683500084757844442}
+  - {fileID: 8694166448573175751}
   - {fileID: 4212349369418244916}
   - {fileID: 838227628370827299}
   - {fileID: 2656868518430293287}
@@ -921,6 +923,29 @@ Transform:
   - {fileID: 6386707024350645813}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &497180109496104191
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5340875222684623715}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.06321907, y: 0.2738304, z: -0.12202096}
+  m_Size: 12.013054
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.95
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8857008451355880117}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7560644987710155944}
+  m_Enabled: 1
 --- !u!1 &5639220433094932292
 GameObject:
   m_ObjectHideFlags: 0
@@ -1472,4 +1497,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 363a7fdd5c8c8c94897b4c5050bad2e5, type: 3}
   m_PrefabInstance: {fileID: 7866662525647042097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8857008451355880117 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 363a7fdd5c8c8c94897b4c5050bad2e5, type: 3}
+  m_PrefabInstance: {fileID: 7866662525647042097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &9164081075263090732
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3683974128108036498}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_Name
+      value: S10U_CraneGirder_Fallen_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+--- !u!23 &7560644987710155944 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+  m_PrefabInstance: {fileID: 9164081075263090732}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8694166448573175751 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f949d8af00f15a0459b0e148adda9c81, type: 3}
+  m_PrefabInstance: {fileID: 9164081075263090732}
   m_PrefabAsset: {fileID: 0}

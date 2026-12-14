@@ -549,6 +549,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3340418678430430653}
+  - component: {fileID: 2201538561927051027}
   m_Layer: 0
   m_Name: S10U_BridgeCrane_Fallen
   m_TagString: Untagged
@@ -570,6 +571,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8133752842555980374}
+  - {fileID: 885539540296894492}
   - {fileID: 5986404022514651089}
   - {fileID: 4051300981150784043}
   - {fileID: 7429794091416781966}
@@ -653,6 +655,29 @@ Transform:
   - {fileID: 5339949866863432540}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2201538561927051027
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465259547511627367}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 1.3296633, y: 1.318306, z: 2.263863}
+  m_Size: 24.95933
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.95
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6965883079613251897}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2017961562813920115}
+  m_Enabled: 1
 --- !u!1 &1607657177016649452
 GameObject:
   m_ObjectHideFlags: 0
@@ -4487,6 +4512,77 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3865160783734475638, guid: b51436b115c5395409676587ab3aca45, type: 2}
+--- !u!1001 &846862514582515703
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3340418678430430653}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_Name
+      value: S10U_BridgeCrane_Fallen_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+--- !u!4 &885539540296894492 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+  m_PrefabInstance: {fileID: 846862514582515703}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2017961562813920115 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 90020fdee1fcafa4ab9625d3971b719e, type: 3}
+  m_PrefabInstance: {fileID: 846862514582515703}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8604791609086844349
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4548,6 +4644,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 517c45d54aa0ced40abff876836c5e46, type: 3}
+--- !u!23 &6965883079613251897 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 517c45d54aa0ced40abff876836c5e46, type: 3}
+  m_PrefabInstance: {fileID: 8604791609086844349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8133752842555980374 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 517c45d54aa0ced40abff876836c5e46, type: 3}
