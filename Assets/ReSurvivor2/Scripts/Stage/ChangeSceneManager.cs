@@ -207,7 +207,7 @@ public class ChangeSceneManager : MonoBehaviour
     /// </summary>
     public void GameClear()
     {
-        if (MissionManager.SingletonInstance.MissionID0 == true && MissionManager.SingletonInstance.MissionID1 == true && MissionManager.SingletonInstance.MissionID2 == true)
+        if (MissionManager.SingletonInstance.MissionID0 == true && MissionManager.SingletonInstance.MissionID1 == true && MissionManager.SingletonInstance.MissionID2 == true && MissionManager.SingletonInstance.MissionID3 == true)
         {
             Debug.Log("<color=blue>ゲームクリアー</color>");
             ComputerMenuPresenter.SingletonInstance.HideComputerMenu();
