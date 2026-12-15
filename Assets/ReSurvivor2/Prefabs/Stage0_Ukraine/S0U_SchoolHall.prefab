@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8097526644317864885}
+  - component: {fileID: 3993826429760793474}
   m_Layer: 0
   m_Name: S0U_SchoolHall
   m_TagString: Untagged
@@ -30,8 +31,103 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7076814521525481155}
+  - {fileID: 74392497543621170}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &3993826429760793474
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6560019532259552092}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.0012569427, y: 2.0566921, z: 0.0031394958}
+  m_Size: 18.002516
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.8908935
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8250253173689013676}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1243951488436621661}
+  m_Enabled: 1
+--- !u!1001 &469204391203163609
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8097526644317864885}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_Name
+      value: S0U_SchoolHall_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+--- !u!4 &74392497543621170 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+  m_PrefabInstance: {fileID: 469204391203163609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1243951488436621661 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: be01314f740958d42b5b65daad3a833c, type: 3}
+  m_PrefabInstance: {fileID: 469204391203163609}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7331680068578003240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96,5 +192,10 @@ PrefabInstance:
 --- !u!4 &7076814521525481155 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6eeefaa06d8e9a6438710faae58292ba, type: 3}
+  m_PrefabInstance: {fileID: 7331680068578003240}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8250253173689013676 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 6eeefaa06d8e9a6438710faae58292ba, type: 3}
   m_PrefabInstance: {fileID: 7331680068578003240}
   m_PrefabAsset: {fileID: 0}

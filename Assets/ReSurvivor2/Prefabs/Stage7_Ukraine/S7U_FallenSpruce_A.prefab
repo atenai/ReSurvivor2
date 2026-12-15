@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7305559276197893363}
+  - component: {fileID: 5868788352377922096}
   m_Layer: 0
   m_Name: S7U_FallenSpruce_A
   m_TagString: Untagged
@@ -30,8 +31,103 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8929369116947918051}
+  - {fileID: 7333615467309660365}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &5868788352377922096
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3806417432159872054}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.40199995, y: 0.54976416, z: 0.0074999332}
+  m_Size: 9.84
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.85216904
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7755287868957382540}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8470444844740936610}
+  m_Enabled: 1
+--- !u!1001 &7083182638901501734
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7305559276197893363}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_Name
+      value: S7U_FallenSpruce_A_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+--- !u!4 &7333615467309660365 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+  m_PrefabInstance: {fileID: 7083182638901501734}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8470444844740936610 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 2ad50d51a830f83459f35788e8b2e69a, type: 3}
+  m_PrefabInstance: {fileID: 7083182638901501734}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8962660905904720648
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -93,6 +189,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24a0e91ac1946364b8772401775fae28, type: 3}
+--- !u!23 &7755287868957382540 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 24a0e91ac1946364b8772401775fae28, type: 3}
+  m_PrefabInstance: {fileID: 8962660905904720648}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8929369116947918051 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 24a0e91ac1946364b8772401775fae28, type: 3}

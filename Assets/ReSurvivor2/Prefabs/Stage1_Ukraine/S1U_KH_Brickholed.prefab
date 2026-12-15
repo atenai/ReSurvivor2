@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2481399565928877790}
   - component: {fileID: 39407283504414208}
   - component: {fileID: 8212782016506495076}
+  - component: {fileID: 5206180765675724285}
   m_Layer: 0
   m_Name: S1U_KH_Brickholed
   m_TagString: Untagged
@@ -32,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7827134409808738261}
+  - {fileID: 7782276265155450954}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &39407283504414208
@@ -76,6 +78,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 0.5, z: 0.9000001}
   m_Center: {x: 0, y: 0.25, z: 6.45}
+--- !u!205 &5206180765675724285
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6186158429613650877}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 8.969306, z: 0.05000019}
+  m_Size: 18.138613
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.89762855
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8995022825794112698}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8956287310565253925}
+  m_Enabled: 1
 --- !u!1001 &7716117774319194174
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141,4 +166,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 836f6e64a4a6115408529ed73b03ed7c, type: 3}
   m_PrefabInstance: {fileID: 7716117774319194174}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8995022825794112698 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 836f6e64a4a6115408529ed73b03ed7c, type: 3}
+  m_PrefabInstance: {fileID: 7716117774319194174}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7749158367955140513
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2481399565928877790}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_Name
+      value: S1U_KH_Brickholed_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 30
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+--- !u!4 &7782276265155450954 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+  m_PrefabInstance: {fileID: 7749158367955140513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8956287310565253925 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: f429901c5f4c2674f88e6e8d928534ae, type: 3}
+  m_PrefabInstance: {fileID: 7749158367955140513}
   m_PrefabAsset: {fileID: 0}

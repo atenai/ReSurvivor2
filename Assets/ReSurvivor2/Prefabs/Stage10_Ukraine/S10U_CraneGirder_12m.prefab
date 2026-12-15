@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4102279742897643388}
+  - component: {fileID: 7104989774382944805}
   m_Layer: 0
   m_Name: S10U_CraneGirder_12m
   m_TagString: Untagged
@@ -30,8 +31,32 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4504544307150485992}
+  - {fileID: 9191348612463638376}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &7104989774382944805
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2212999329554013178}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0.71049994, z: 0}
+  m_Size: 12
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.593846
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3371076205752713863}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8053867705674189831}
+  m_Enabled: 1
 --- !u!1001 &4110064981465832963
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -93,8 +118,84 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e57106cea4f3b34e9f4c68ff83e0df0, type: 3}
+--- !u!23 &3371076205752713863 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 1e57106cea4f3b34e9f4c68ff83e0df0, type: 3}
+  m_PrefabInstance: {fileID: 4110064981465832963}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4504544307150485992 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e57106cea4f3b34e9f4c68ff83e0df0, type: 3}
   m_PrefabInstance: {fileID: 4110064981465832963}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8648181907710922883
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4102279742897643388}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_Name
+      value: S10U_CraneGirder_12m_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+--- !u!23 &8053867705674189831 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+  m_PrefabInstance: {fileID: 8648181907710922883}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9191348612463638376 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c67fb58d03ccecf458032ea10ffaea49, type: 3}
+  m_PrefabInstance: {fileID: 8648181907710922883}
   m_PrefabAsset: {fileID: 0}

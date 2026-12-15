@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5213701625545100315}
   - component: {fileID: 3575850432529077300}
   - component: {fileID: 5640273571174647274}
+  - component: {fileID: 4925367463569744910}
   m_Layer: 0
   m_Name: S2U_Lamp_Ornate
   m_TagString: Untagged
@@ -32,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1387223236413847501}
+  - {fileID: 7567339901913008512}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &3575850432529077300
@@ -80,6 +82,29 @@ CapsuleCollider:
   m_Height: 4.6
   m_Direction: 1
   m_Center: {x: 0, y: 2.3, z: 0}
+--- !u!205 &4925367463569744910
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4658788644899192661}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.004999995, y: 2.875, z: 0}
+  m_Size: 5.75
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.2845512
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 219344820186025122}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8741411356977525487}
+  m_Enabled: 1
 --- !u!1001 &1498239978187001894
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141,8 +166,84 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d9e70d850d648c14bbeda486c3a74367, type: 3}
+--- !u!23 &219344820186025122 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e70d850d648c14bbeda486c3a74367, type: 3}
+  m_PrefabInstance: {fileID: 1498239978187001894}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1387223236413847501 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e70d850d648c14bbeda486c3a74367, type: 3}
   m_PrefabInstance: {fileID: 1498239978187001894}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7966356405141073515
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5213701625545100315}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_Name
+      value: S2U_Lamp_Ornate_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+--- !u!4 &7567339901913008512 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+  m_PrefabInstance: {fileID: 7966356405141073515}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8741411356977525487 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 916e88568d35d60408d26ab51bcac998, type: 3}
+  m_PrefabInstance: {fileID: 7966356405141073515}
   m_PrefabAsset: {fileID: 0}

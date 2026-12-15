@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2229441590973172995}
   - component: {fileID: 7182510269677269947}
+  - component: {fileID: 2187520965964091036}
   m_Layer: 0
   m_Name: S4U_CableDrum
   m_TagString: Untagged
@@ -31,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4662966181105192117}
+  - {fileID: 5265647159339597376}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &7182510269677269947
@@ -54,6 +56,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.6, z: 1.6}
   m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!205 &2187520965964091036
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9218915157941970967}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0.8, z: 0}
+  m_Size: 1.6000001
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.07917947
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5835824909337540570}
+  - screenRelativeHeight: 0.006
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6438030829693486383}
+  m_Enabled: 1
 --- !u!1001 &5133143101175638878
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -119,4 +144,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5a28cd16579966e4c90625c3b9d8f56c, type: 3}
   m_PrefabInstance: {fileID: 5133143101175638878}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5835824909337540570 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5a28cd16579966e4c90625c3b9d8f56c, type: 3}
+  m_PrefabInstance: {fileID: 5133143101175638878}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5663821116666698155
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2229441590973172995}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_Name
+      value: S4U_CableDrum_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+--- !u!4 &5265647159339597376 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+  m_PrefabInstance: {fileID: 5663821116666698155}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6438030829693486383 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: dc4ded342b8244f4a8ef12bc699c07b6, type: 3}
+  m_PrefabInstance: {fileID: 5663821116666698155}
   m_PrefabAsset: {fileID: 0}

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5321439449012602655}
   - component: {fileID: 1372501604860543145}
+  - component: {fileID: 6657573823758407160}
   m_Layer: 0
   m_Name: S1U_TrolleyPole
   m_TagString: Untagged
@@ -31,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 381415297191877168}
+  - {fileID: 5245981993402729254}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &1372501604860543145
@@ -56,6 +58,29 @@ CapsuleCollider:
   m_Height: 9
   m_Direction: 1
   m_Center: {x: 0, y: 4.5, z: 0}
+--- !u!205 &6657573823758407160
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2352252683137061153}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.000000059604645, y: 4.559999, z: -0.728701}
+  m_Size: 9.120002
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.15
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1513248977910915423}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6378878318552447049}
+  m_Enabled: 1
 --- !u!1001 &198640297653632475
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121,4 +146,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 289fd4a792415624980b94df917c8821, type: 3}
   m_PrefabInstance: {fileID: 198640297653632475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1513248977910915423 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 289fd4a792415624980b94df917c8821, type: 3}
+  m_PrefabInstance: {fileID: 198640297653632475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5712747585553360077
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5321439449012602655}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_Name
+      value: S1U_TrolleyPole_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 28
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+--- !u!4 &5245981993402729254 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+  m_PrefabInstance: {fileID: 5712747585553360077}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6378878318552447049 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 7d2bba146062d3843b7a93740d91fd20, type: 3}
+  m_PrefabInstance: {fileID: 5712747585553360077}
   m_PrefabAsset: {fileID: 0}
