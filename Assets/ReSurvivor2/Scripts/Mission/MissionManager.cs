@@ -78,6 +78,18 @@ public class MissionManager : MonoBehaviour
     [Tooltip("ミッションID2のクリア状況")]
     [SerializeField] bool missionID2 = false;
     public bool MissionID2 => missionID2;
+    [Tooltip("ミッションID3（Stage0 → Stage11）のクリア状況")]
+    [SerializeField] bool missionID3 = false;
+    public bool MissionID3 => missionID3;
+
+    [Tooltip("ミッションID0（Stage0 → Stage4）の番号（MasterMission の MissionID）")]
+    const int MissionNumber0 = 0;
+    [Tooltip("ミッションID1（Stage0 → Stage1）の番号")]
+    const int MissionNumber1 = 1;
+    [Tooltip("ミッションID2（Stage4 → Stage0）の番号")]
+    const int MissionNumber2 = 2;
+    [Tooltip("ミッションID3（Stage0 → Stage11）の番号")]
+    const int MissionNumber3 = 3;
 
     void Awake()
     {
@@ -104,6 +116,7 @@ public class MissionManager : MonoBehaviour
         ES3.Save<bool>("MissionID0", missionID0);
         ES3.Save<bool>("MissionID1", missionID1);
         ES3.Save<bool>("MissionID2", missionID2);
+        ES3.Save<bool>("MissionID3", missionID3);
     }
 
     /// <summary>
@@ -125,6 +138,8 @@ public class MissionManager : MonoBehaviour
         Debug.Log("<color=purple>ミッションID1 : " + missionID1 + "</color>");
         missionID2 = ES3.Load<bool>("MissionID2", false);
         Debug.Log("<color=purple>ミッションID2 : " + missionID2 + "</color>");
+        missionID3 = ES3.Load<bool>("MissionID3", false);
+        Debug.Log("<color=purple>ミッションID3 : " + missionID3 + "</color>");
     }
 
     void Start()
@@ -132,6 +147,7 @@ public class MissionManager : MonoBehaviour
         Debug.Log("<color=green>ミッションID0 : " + missionID0 + "</color>");
         Debug.Log("<color=green>ミッションID1 : " + missionID1 + "</color>");
         Debug.Log("<color=green>ミッションID2 : " + missionID2 + "</color>");
+        Debug.Log("<color=green>ミッションID3 : " + missionID3 + "</color>");
     }
 
     /// <summary>
@@ -161,6 +177,7 @@ public class MissionManager : MonoBehaviour
         Debug.Log("<color=red>ミッションID0 : " + missionID0 + "</color>");
         Debug.Log("<color=red>ミッションID1 : " + missionID1 + "</color>");
         Debug.Log("<color=red>ミッションID2 : " + missionID2 + "</color>");
+        Debug.Log("<color=red>ミッションID3 : " + missionID3 + "</color>");
         if (isMissionActive == true)//ミッション中の場合
         {
             if (currentComputerStageNumber == EndComputerStageNumber)
@@ -192,17 +209,22 @@ public class MissionManager : MonoBehaviour
         Debug.Log("<color=blue>ミッションID0 : " + missionID0 + "</color>");
         Debug.Log("<color=blue>ミッションID1 : " + missionID1 + "</color>");
         Debug.Log("<color=blue>ミッションID2 : " + missionID2 + "</color>");
-        if (currentMissionID == 0)
+        Debug.Log("<color=blue>ミッションID3 : " + missionID3 + "</color>");
+        if (currentMissionID == MissionNumber0)
         {
             missionID0 = true;
         }
-        else if (currentMissionID == 1)
+        else if (currentMissionID == MissionNumber1)
         {
             missionID1 = true;
         }
-        else if (currentMissionID == 2)
+        else if (currentMissionID == MissionNumber2)
         {
             missionID2 = true;
+        }
+        else if (currentMissionID == MissionNumber3)
+        {
+            missionID3 = true;
         }
     }
 
@@ -216,17 +238,22 @@ public class MissionManager : MonoBehaviour
         Debug.Log("<color=yellow>ミッションID0 : " + missionID0 + "</color>");
         Debug.Log("<color=yellow>ミッションID1 : " + missionID1 + "</color>");
         Debug.Log("<color=yellow>ミッションID2 : " + missionID2 + "</color>");
-        if (missionID == 0)
+        Debug.Log("<color=yellow>ミッションID3 : " + missionID3 + "</color>");
+        if (missionID == MissionNumber0)
         {
             return missionID0;
         }
-        else if (missionID == 1)
+        else if (missionID == MissionNumber1)
         {
             return missionID1;
         }
-        else if (missionID == 2)
+        else if (missionID == MissionNumber2)
         {
             return missionID2;
+        }
+        else if (missionID == MissionNumber3)
+        {
+            return missionID3;
         }
         else
         {

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_S11U_Sea
+  m_Shader: {fileID: 4800000, guid: ea5ee14b47ed6c1409fb5fdf3490a6ae, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _METALLICSPECGLOSSMAP
+  - _NORMALMAP
+  - _OCCLUSIONMAP
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 81ac70d1b4133db8309f1fdfe6fead68, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 622646ac5c0854f96ea4d0549e600b1b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FoamMap:
+        m_Texture: {fileID: 2800000, guid: 8c8ee7eb1e858174ab4ddfc9d8e1d3e0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FoamMask:
+        m_Texture: {fileID: 2800000, guid: f9dab48da8233a74185d06c7753d3dcd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorTiling: 24
+    - _FireGlow: 0.06
+    - _FireGlowRange: 40
+    - _FireGlowSharpness: 10
+    - _FireSize: 3
+    - _FoamMaskRange: 4
+    - _FoamReach: 1.3
+    - _FoamSmoothness: 0.35
+    - _FoamSpeed: 0.1
+    - _FoamTiling: 3.5
+    - _FoamWash: 0.35
+    - _QuayEdgeZ: 16.08
+    - _ShallowReach: 3
+    - _Smoothness: 1
+    - _SwellFade: 15
+    - _SwellHeight: 0.07
+    - _SwellNormal: 2
+    - _SwellSpeed: 1
+    m_Colors:
+    - _DeepColor: {r: 0.045, g: 0.075, b: 0.085, a: 1}
+    - _Fire0: {r: -19, g: 7.5, b: 25.45, a: 1}
+    - _Fire1: {r: 0, g: 0, b: 0, a: 0}
+    - _Fire2: {r: 64, g: 9, b: 150, a: 1.6}
+    - _Fire3: {r: 0, g: 0, b: 0, a: 0}
+    - _FireColor: {r: 4, g: 1.6, b: 0.5, a: 1}
+    - _FireHull0: {r: -58, g: 17.45, b: 38, a: 33.45}
+    - _FireHull1: {r: 0, g: 0, b: 0, a: 0}
+    - _FireHull2: {r: 0, g: 0, b: 0, a: 0}
+    - _FireHull3: {r: 0, g: 0, b: 0, a: 0}
+    - _FireHullTops: {r: 6.55, g: 0, b: 0, a: 0}
+    - _FoamColor: {r: 0.52, g: 0.56, b: 0.58, a: 1}
+    - _FoamMaskRect: {r: -139, g: 13.4, b: 251.2, a: 164.8}
+    - _RippleA: {r: 7, g: 0.22, b: 255, a: 0.35}
+    - _RippleB: {r: 2.7, g: 0.15, b: 300, a: 0.25}
+    - _ShallowColor: {r: 0.075, g: 0.11, b: 0.11, a: 1}
+    - _SwellArea: {r: -100, g: 100, b: -100, a: 66}
+  m_BuildTextureStacks: []
+--- !u!114 &8748156059620319027
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 7
