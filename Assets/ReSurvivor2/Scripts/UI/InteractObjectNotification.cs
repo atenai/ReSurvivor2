@@ -22,7 +22,7 @@ public class InteractObjectNotification : MonoBehaviour
     {
         currentButtonUI.sprite = spriteKeyboard;
         startRectTransform = currentButtonUI.rectTransform;
-        currentButtonUI.enabled = false;
+        //currentButtonUI.enabled = false;
     }
 
     void OnTriggerEnter(Collider collider)
@@ -30,7 +30,7 @@ public class InteractObjectNotification : MonoBehaviour
         if (collider.gameObject.CompareTag(TAG_PLAYER))
         {
             isHit = true;
-            currentButtonUI.enabled = true;
+            //currentButtonUI.enabled = true;
             StartCoroutine(UpdateNotification());
         }
     }
@@ -40,7 +40,7 @@ public class InteractObjectNotification : MonoBehaviour
         if (collider.gameObject.CompareTag(TAG_PLAYER))
         {
             isHit = false;
-            currentButtonUI.enabled = false;
+            //currentButtonUI.enabled = false;
         }
     }
 
