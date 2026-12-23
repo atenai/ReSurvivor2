@@ -4,34 +4,38 @@ using UnityEngine;
 
 public class InteractObjectNotification : MonoBehaviour
 {
-
+    /// <summary>
+    /// プレイヤーのタグ
+    /// </summary>
     readonly string TAG_PLAYER = "Player";
 
+    [Tooltip("通知アイコンのUI")]
     [SerializeField] UnityEngine.UI.Image currentButtonUI;
+    [Tooltip("キーボード用のボタン画像")]
     [SerializeField] Sprite spriteKeyboard;
 
     [Tooltip("上下の振幅")]
     [SerializeField] float amplitude = 10.0f;
     [Tooltip("周期")]
     [SerializeField] float timeSpan = 2.0f;
-    RectTransform startRectTransform;
-    bool isHit = false;
 
+    /// <summary>
+    /// 通知アイコンの初期位置
+    /// </summary>
+    RectTransform startRectTransform;
 
     void Start()
     {
         currentButtonUI.sprite = spriteKeyboard;
         startRectTransform = currentButtonUI.rectTransform;
-        currentButtonUI.enabled = false;
+        StartCoroutine(UpdateNotification());
     }
 
     void OnTriggerEnter(Collider collider)
     {
         if (collider.gameObject.CompareTag(TAG_PLAYER))
         {
-            isHit = true;
-            currentButtonUI.enabled = true;
-            StartCoroutine(UpdateNotification());
+
         }
     }
 
@@ -39,8 +43,7 @@ public class InteractObjectNotification : MonoBehaviour
     {
         if (collider.gameObject.CompareTag(TAG_PLAYER))
         {
-            isHit = false;
-            currentButtonUI.enabled = false;
+
         }
     }
 
@@ -49,7 +52,7 @@ public class InteractObjectNotification : MonoBehaviour
     /// </summary>
     IEnumerator UpdateNotification()
     {
-        while (isHit == true)
+        while (true)
         {
             MoveNotification();
 
@@ -60,7 +63,7 @@ public class InteractObjectNotification : MonoBehaviour
     /// <summary>
     /// 通知アイコンを上下に移動させる
     /// </summary>
-    private void MoveNotification()
+    void MoveNotification()
     {
         float posY = amplitude * Mathf.Sin(2 * Mathf.PI * Time.time / timeSpan);
         currentButtonUI.rectTransform.anchoredPosition = new Vector2(startRectTransform.anchoredPosition.x, posY);
