@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// ガンアニメーションファサード
-/// 銃のアニメーション（銃ごとの設定・リロード・武器の切り替え・ハンドガンへの持ち替え）を管理する窓口
+/// 銃のアニメーション（銃ごとの設定・リロード・武器の切り替え・ハンドガンへの持ち替え・ハンドガン本体のスライド）を管理する窓口
 /// ※PlayerCharacterViewが持つ（銃のクラスからは使わない）。銃の状態は、IReadOnlyGunModelから読む
 ///   プレイヤーの体のアニメーション（移動・構え・地雷を置く・手のIK）は、PlayerAnimationFacadeが管理する。手のIKは、ここで求めた手の位置・向きを使う
 /// ※リロード・武器の切り替えの手と銃の動きは、アニメーションクリップに焼き込んであるので、ここではアニメーターのパラメーターを渡すだけ
@@ -26,6 +26,10 @@ public class GunAnimationFacade
 	[Tooltip("ハンドガンへの持ち替えのアニメーション")]
 	readonly SideArmAnimation sideArmAnimation = new SideArmAnimation();
 	public SideArmAnimation SideArmAnimation => sideArmAnimation;
+	[Tooltip("手に持っているハンドガン本体のアニメーション（ブローバック・ホールドオープン）")]
+	HandGunSlideAnimation handGunSlideAnimation;
+	[Tooltip("ホルスターにしまってあるハンドガン本体のアニメーション（弾を撃ち尽くしたまましまった時は、スライドを後ろで止めたままにする）")]
+	HandGunSlideAnimation stowedHandGunSlideAnimation;
 
 	[Tooltip("腰にしまっているアサルトライフルの留め具の位置（しまっている銃から見た位置。上側になる銃床寄りの機関部で、銃口側が揺れる）")]
 	static readonly Vector3 AssaultRifleStowPivot = new Vector3(0.0f, 0.0f, -0.38f);
@@ -54,6 +58,8 @@ public class GunAnimationFacade
 		sideArmAnimation.Initialize(gunViewFacade.HandGunView, leftHandAnimationPos, animator);
 		assaultRifleStowSway.Initialize(gunViewFacade.FindGunModelBodyDecorationTransform(EnumManager.GunTYPE.AssaultRifle));
 		shotGunStowSway.Initialize(gunViewFacade.FindGunModelBodyDecorationTransform(EnumManager.GunTYPE.ShotGun));
+		handGunSlideAnimation = gunViewFacade.FindGunModelTransform(EnumManager.GunTYPE.HandGun).GetComponent<HandGunSlideAnimation>();
+		stowedHandGunSlideAnimation = gunViewFacade.FindGunModelBodyDecorationTransform(EnumManager.GunTYPE.HandGun).GetComponent<HandGunSlideAnimation>();
 	}
 
 	/// <summary>
@@ -76,7 +82,7 @@ public class GunAnimationFacade
 	}
 
 	/// <summary>
-	/// 銃の状態に合わせて、銃のアニメーション（リロード・武器の切り替え）を動かす（銃の更新処理の後に呼ぶ）
+	/// 銃の状態に合わせて、銃のアニメーション（リロード・武器の切り替え・ハンドガンのホールドオープン）を動かす（銃の更新処理の後に呼ぶ）
 	/// ※今持っている銃の種類も渡す（地雷を置く・武器を切り替えるアニメーションで、銃ごとのアニメーションクリップを選ぶ）
 	/// </summary>
 	/// <param name="animator">プレイヤーのアニメーター</param>
@@ -86,6 +92,22 @@ public class GunAnimationFacade
 		animator.SetFloat(PlayerAnimatorParameter.GunType, (float)gunState.GetGunTYPE);
 		reloadAnimation.UpdateAnimation(animator, gunState, shotGunAnimation);
 		weaponSwitchAnimation.UpdateAnimation(animator, gunState);
+		handGunSlideAnimation.UpdateHoldOpen(gunState);
+		stowedHandGunSlideAnimation.UpdateHoldOpen(gunState);
+	}
+
+	/// <summary>
+	/// 撃った時の、銃本体のアニメーションを始める（ハンドガンのブローバック）
+	/// </summary>
+	/// <param name="gunTYPE">撃った銃の種類</param>
+	public void PlayFireAnimation(EnumManager.GunTYPE gunTYPE)
+	{
+		if (gunTYPE != EnumManager.GunTYPE.HandGun)
+		{
+			return;
+		}
+
+		handGunSlideAnimation.PlayFire();
 	}
 
 	/// <summary>

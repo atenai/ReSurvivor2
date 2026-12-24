@@ -135,6 +135,9 @@ public class GunModelFacade : IReadOnlyGunModel
 	/// </summary>
 	public EnumManager.GunTYPE SelectedGunTYPE => IsWeaponSwitching == true ? weaponSwitchTargetGunTYPE : gunTYPE;
 
+	[Tooltip("マガジンが空の時の弾の数")]
+	const int EmptyMagazineCount = 0;
+
 	/// <summary>
 	/// 今持っている銃がリロード中か？
 	/// </summary>
@@ -543,6 +546,16 @@ public class GunModelFacade : IReadOnlyGunModel
 	public bool IsGunReloadTimeActive(EnumManager.GunTYPE gunTYPE)
 	{
 		return FindGunBase(gunTYPE).IsReloadTimeActive;
+	}
+
+	/// <summary>
+	/// 指定した銃のマガジンが空か？
+	/// </summary>
+	/// <param name="gunTYPE">銃のタイプ</param>
+	/// <returns>マガジンが空か？</returns>
+	public bool IsMagazineEmpty(EnumManager.GunTYPE gunTYPE)
+	{
+		return FindGunBase(gunTYPE).CurrentMagazine <= EmptyMagazineCount;
 	}
 
 	/// <summary>
