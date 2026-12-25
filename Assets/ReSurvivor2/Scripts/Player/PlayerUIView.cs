@@ -191,10 +191,10 @@ public class PlayerUIView : MonoBehaviour
 	/// </summary> 
 	public void UpdateUITransform(bool isAim)
 	{
-		//※キャンバスの向きは、描画するカメラ（Camera.main）ではなく、カメラを回している土台（PlayerCameraManager）から取る
-		//  （描画するカメラは、Cinemachineがフレームの最後に土台の向きを写すので、ここではまだ回す前の向きのまま。
-		//    それに合わせると、カメラを回している間、UIが描画するカメラより遅れたり追いついたりして、ガクガクする）
-		Quaternion cameraRotation = PlayerCameraManager.SingletonInstance.transform.rotation;
+		//※キャンバスの向きは、描画するカメラ（Camera.main）から取る。描画するカメラの向きは、Cinemachineがフレームの最後（LateUpdate）に決めるので、その後に呼ぶ
+		//  （先に呼ぶと、1つ前のフレームの向きに合わせてしまい、カメラを回している間、UIがガクガクする。
+		//    カメラを回している土台（PlayerCameraManager）に合わせると、コンピューターの前で別のカメラに切り替わっている間、マウスを動かした時にUIだけが動く）
+		Quaternion cameraRotation = Camera.main.transform.rotation;
 		if (isAim == false)
 		{
 			//常にキャンバスをカメラの方を向かせる

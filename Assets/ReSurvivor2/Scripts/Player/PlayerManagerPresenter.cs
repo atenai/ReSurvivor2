@@ -213,7 +213,6 @@ public class PlayerManagerPresenter : MonoBehaviour
 		Mine();
 
 		NormalMoveAnimation();
-		playerUIView.UpdateUITransform(playerModel.IsAim);
 		playerUIView.UpdateImageReload(PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.IsReloadTimeActive);
 		playerUIView.UpdateImageSideArm(PlayerCameraManager.SingletonInstance.GunModelFacade.IsSideArmDrawWindowOpen);
 		playerUIView.SetTextMagazine(PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.CurrentMagazine, PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.IsMagazineLow);
@@ -503,6 +502,8 @@ public class PlayerManagerPresenter : MonoBehaviour
 	{
 		//ボーンを曲げる際は必ずLateUpdateに書く必要がある！（これいつかメモする！）
 		playerCharacterView.UpdateAimBones(playerModel.IsAim);
+		//描画するカメラの向きが決まった後に、3DのUIの向きを合わせる
+		playerUIView.UpdateUITransform(playerModel.IsAim);
 	}
 
 	void OnCollisionEnter(Collision collision)
