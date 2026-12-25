@@ -247,7 +247,7 @@ public class MapUI : MonoBehaviour
 		{
 			if (areaNodes[i].label != null)
 			{
-				areaNodes[i].label.text = areaNodes[i].areaCode + " : " + areaNodes[i].areaName;
+				areaNodes[i].label.text = areaNodes[i].areaCode + "\n" + areaNodes[i].areaName;
 			}
 		}
 	}
