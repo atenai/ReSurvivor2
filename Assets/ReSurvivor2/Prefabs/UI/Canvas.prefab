@@ -17111,6 +17111,10 @@ MonoBehaviour:
   pauseMenuView: {fileID: 6758137793654800436}
   mapUI: {fileID: 3770923355916117509}
   itemOutPutLog: {fileID: 579379826004049369}
+  hudCanvasGroups:
+  - {fileID: 1777980932129094257}
+  - {fileID: 7025357170716948201}
+  - {fileID: 4417093826650182739}
   saveNowText: {fileID: 9089699277171372974}
 --- !u!114 &1014836770063851649
 MonoBehaviour:
@@ -27528,6 +27532,7 @@ GameObject:
   - component: {fileID: 344802141379527032}
   - component: {fileID: 3526945048587168009}
   - component: {fileID: 579379826004049369}
+  - component: {fileID: 7025357170716948201}
   m_Layer: 5
   m_Name: Image_ItemOutPutLog
   m_TagString: Untagged
@@ -27653,6 +27658,18 @@ MonoBehaviour:
   - {fileID: 7955549962039400326}
   fadeoutTime: 1
   fadeoutStartTime: 5
+--- !u!225 &7025357170716948201
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5838585273440710554}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &5862955257925773547
 GameObject:
   m_ObjectHideFlags: 0
@@ -39206,6 +39223,7 @@ GameObject:
   - component: {fileID: 3590076040678325283}
   - component: {fileID: 1524288364332871080}
   - component: {fileID: 5943850992566820953}
+  - component: {fileID: 1777980932129094257}
   m_Layer: 5
   m_Name: IndicatorManager
   m_TagString: Untagged
@@ -39259,6 +39277,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   grenadeIndicatorPrefab: {fileID: 6243797872676231460, guid: 4012ce7aa62b5b649bb53b796fd1bcb3, type: 3}
+--- !u!225 &1777980932129094257
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8619269414200552523}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &8635486477761840208
 GameObject:
   m_ObjectHideFlags: 0

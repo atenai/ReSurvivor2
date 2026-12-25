@@ -13,6 +13,8 @@ public class PlayerUIView : MonoBehaviour
 	[Header("UI")]
 	[Tooltip("プレイヤーのキャンバス")]
 	[SerializeField] Canvas canvasPlayer;
+	[Tooltip("プレイヤーのキャンバス全体の、アルファ値を変えるキャンバスグループ（演出の間は隠して、終わりに少しずつ出す）")]
+	[SerializeField] CanvasGroup canvasGroupPlayer;
 	[Tooltip("バックグラウンドイメージ")]
 	[SerializeField] Image imageBG;
 	[Tooltip("HPバー")]
@@ -173,6 +175,15 @@ public class PlayerUIView : MonoBehaviour
 	public void SetTextTimerColor(bool isTimeLow)
 	{
 		textTimer.color = isTimeLow == true ? textLowColor : textNormalColor;
+	}
+
+	/// <summary>
+	/// プレイヤーキャラクターの横にある3DのUI全体の、アルファ値を決める
+	/// </summary>
+	/// <param name="alpha">アルファ値</param>
+	public void SetCanvasAlpha(float alpha)
+	{
+		canvasGroupPlayer.alpha = alpha;
 	}
 
 	/// <summary>

@@ -219,6 +219,16 @@ public class PlayerCameraManager : MonoBehaviour
 	}
 
 	/// <summary>
+	/// 通常カメラの向きを決めて、プレイヤーの後ろの位置へすぐに移す
+	/// </summary>
+	/// <param name="rotation">カメラの向き</param>
+	public void SetNormalCamera(Quaternion rotation)
+	{
+		this.transform.rotation = rotation;
+		this.transform.position = PlayerManagerPresenter.SingletonInstance.transform.position + (Vector3.up * normalUpPos) + (this.transform.forward * normalForwardPos);
+	}
+
+	/// <summary>
 	/// 肩越しカメラ
 	/// </summary>
 	void CameraAimMove()

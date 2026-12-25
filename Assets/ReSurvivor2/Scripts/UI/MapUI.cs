@@ -223,6 +223,15 @@ public class MapUI : MonoBehaviour
 	}
 
 	/// <summary>
+	/// マップを閉じる（マップを開いたまま演出が始まった時に、画面をふさがないようにする）
+	/// </summary>
+	public void HideMap()
+	{
+		mapActive = false;
+		this.gameObject.SetActive(mapActive);
+	}
+
+	/// <summary>
 	/// ステージ番号のエリアを取得（マップにないステージは null）
 	/// ExitMarker（出口の黄色い横線の目印）も、行き先のエリア名とアイコンを出すのに使う
 	/// </summary>

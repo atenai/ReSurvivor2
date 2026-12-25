@@ -148,12 +148,24 @@ public class PlayerManagerPresenter : MonoBehaviour
 	}
 
 	/// <summary>
+	/// プレイヤーとカメラを、同じ方向へ向ける（演出が終わった時に、進む方向を見ているようにする）
+	/// </summary>
+	/// <param name="direction">向ける方向</param>
+	public void LookInDirection(Vector3 direction)
+	{
+		//上下の向きは使わない（プレイヤーが傾かないようにする）
+		Quaternion rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(direction, Vector3.up));
+		this.transform.rotation = rotation;
+		PlayerCameraManager.SingletonInstance.SetNormalCamera(rotation);
+	}
+
+	/// <summary>
 	/// HPの初期化処理
 	/// </summary>
 	void InitHP()
 	{
-		//シーン切り替え中は無敵にする（切り替え中に死亡してゲームオーバー画面が割り込まないようにする）
-		playerModel.HP.Initialize(DamageEffect, ChangeSceneManager.SingletonInstance.GameOver, () => playerModel.UseArmorPlate((armorPlate) => playerUIView.StartTextArmorPlate(armorPlate)), HealEffect, () => SceneLoadManager.IsChangingScene);
+		//シーン切り替え中と演出の再生中は無敵にする（シーンの切り替え中や、操作できない間に死亡しないようにする）
+		playerModel.HP.Initialize(DamageEffect, ChangeSceneManager.SingletonInstance.GameOver, () => playerModel.UseArmorPlate((armorPlate) => playerUIView.StartTextArmorPlate(armorPlate)), HealEffect, () => SceneLoadManager.IsChangingScene == true || InGameManager.SingletonInstance.IsCutscenePlaying == true);
 		//シェーダーへ値を渡す（これだけでOK）
 		Shader.SetGlobalFloat("HP", PlayerModel.HP.CurrentHp / HitPoint.Max_Hp);
 	}

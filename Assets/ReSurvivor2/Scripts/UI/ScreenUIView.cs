@@ -99,6 +99,10 @@ public class ScreenUIView : MonoBehaviour
     [SerializeField] ItemOutPutLog itemOutPutLog;
     public ItemOutPutLog ItemOutPutLog => itemOutPutLog;
 
+    [Header("演出中に隠すHUD")]
+    [Tooltip("敵の方向の表示・アイテム取得ログなど、演出（カットシーン）の間は隠すUI")]
+    [SerializeField] CanvasGroup[] hudCanvasGroups;
+
     [Header("セーブ")]
     [Tooltip("セーブテキスト")]
     [SerializeField] TextMeshProUGUI saveNowText;
@@ -128,6 +132,27 @@ public class ScreenUIView : MonoBehaviour
 
         //セーブ表示用テキストを透明にする
         saveNowText.color = new Color(saveNowText.color.r, saveNowText.color.g, saveNowText.color.b, 0f);
+    }
+
+    /// <summary>
+    /// 演出中に隠すHUDのアルファ値を、まとめて決める
+    /// </summary>
+    /// <param name="alpha">アルファ値</param>
+    public void SetHudAlpha(float alpha)
+    {
+        foreach (CanvasGroup hudCanvasGroup in hudCanvasGroups)
+        {
+            hudCanvasGroup.alpha = alpha;
+        }
+    }
+
+    /// <summary>
+    /// 照準とマップを隠す（構えたまま・マップを開いたまま演出が始まった時に、残らないようにする。照準は、構えている間は毎フレーム表示し直される）
+    /// </summary>
+    public void HideCrosshairAndMap()
+    {
+        imageCrosshair.gameObject.SetActive(false);
+        mapUI.HideMap();
     }
 
     /// <summary>

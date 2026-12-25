@@ -67,6 +67,25 @@ public class ExitMarker : MonoBehaviour
 	void LateUpdate()
 	{
 		ApplyLayout();
+		HideDuringCutscene();
+	}
+
+	/// <summary>
+	/// 演出（カットシーン）の再生中は、目印を隠す（エディターで動かしていない時は、いつも表示する）
+	/// </summary>
+	void HideDuringCutscene()
+	{
+		//※ゲームオーバーやゲームクリアーの後は、InGameManagerが先に破棄されている
+		if (Application.isPlaying == false || InGameManager.SingletonInstance == null)
+		{
+			return;
+		}
+
+		bool isShow = InGameManager.SingletonInstance.IsCutscenePlaying == false;
+		if (markerCanvas.gameObject.activeSelf != isShow)
+		{
+			markerCanvas.gameObject.SetActive(isShow);
+		}
 	}
 
 	/// <summary>
