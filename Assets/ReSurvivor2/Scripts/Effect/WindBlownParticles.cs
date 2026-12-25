@@ -1,13 +1,13 @@
 using UnityEngine;
 
 /// <summary>
-/// 火の粉：風に乗って舞う（風は、強くなったり弱くなったりする）
-/// ※火元の上に置くプレハブ（FireEmbers）と、カメラのまわり一帯に舞うプレハブ（FireEmbers_Wide）で使う
+/// 火の粉や灰など、風に乗って舞う粒（風は、強くなったり弱くなったりする）
+/// ※火元の上に置くプレハブ（FireEmbers, FlyingAsh）と、カメラのまわり一帯に舞うプレハブ（FireEmbers_Wide, FlyingAsh_Wide）で使う
 /// </summary>
-public class FireEmbers : MonoBehaviour
+public class WindBlownParticles : MonoBehaviour
 {
-	[Tooltip("火の粉のパーティクル")]
-	[SerializeField] ParticleSystem[] emberParticles;
+	[Tooltip("風で動かすパーティクル")]
+	[SerializeField] ParticleSystem[] windParticles;
 	[Tooltip("風の向きと速さ（ワールド座標、m/秒）")]
 	[SerializeField] Vector3 wind = new Vector3(0.9f, 0.0f, 0.4f);
 	[Tooltip("風の強弱の大きさ（0 = いつも同じ強さ、1 = 無風から2倍の強さまで変わる）")]
@@ -17,7 +17,7 @@ public class FireEmbers : MonoBehaviour
 	[SerializeField] float gustSpeed = 0.35f;
 	[Tooltip("オン = カメラのまわりに出し続ける（あたり一帯に舞わせる時）")]
 	[SerializeField] bool isFollowCamera = false;
-	[Tooltip("カメラのまわりに出す時、火の粉を出す範囲の中心を、カメラの何 m 前に置くか")]
+	[Tooltip("カメラのまわりに出す時、粒を出す範囲の中心を、カメラの何 m 前に置くか")]
 	[SerializeField] float followForward = 8.0f;
 
 	Transform cameraTransform;
@@ -42,9 +42,9 @@ public class FireEmbers : MonoBehaviour
 		FollowCamera();
 		UpdateWind();
 
-		foreach (ParticleSystem emberParticle in emberParticles)
+		foreach (ParticleSystem windParticle in windParticles)
 		{
-			emberParticle.Play();
+			windParticle.Play();
 		}
 	}
 
@@ -55,7 +55,7 @@ public class FireEmbers : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 火の粉を出す範囲を、カメラの少し前へ動かす（すでに舞っている火の粉は動かない）
+	/// 粒を出す範囲を、カメラの少し前へ動かす（すでに舞っている粒は動かない）
 	/// </summary>
 	void FollowCamera()
 	{
@@ -71,16 +71,16 @@ public class FireEmbers : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 風の強さを変えて、舞っている火の粉をまとめて流す
+	/// 風の強さを変えて、舞っている粒をまとめて流す
 	/// </summary>
 	void UpdateWind()
 	{
 		float gust = Mathf.PerlinNoise(Time.time * gustSpeed, gustOffset);
 		float strength = Mathf.Lerp(1.0f - gustRate, 1.0f + gustRate, gust);
 
-		foreach (ParticleSystem emberParticle in emberParticles)
+		foreach (ParticleSystem windParticle in windParticles)
 		{
-			ParticleSystem.VelocityOverLifetimeModule velocity = emberParticle.velocityOverLifetime;
+			ParticleSystem.VelocityOverLifetimeModule velocity = windParticle.velocityOverLifetime;
 			velocity.xMultiplier = wind.x * strength;
 			velocity.zMultiplier = wind.z * strength;
 		}
