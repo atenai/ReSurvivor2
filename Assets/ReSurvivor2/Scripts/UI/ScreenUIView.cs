@@ -53,6 +53,19 @@ public class ScreenUIView : MonoBehaviour
     [SerializeField] Image imageStaminaHeal;
     public Image ImageStaminaHeal => imageStaminaHeal;
 
+    [Header("キルフラッシュ")]
+    [Tooltip("キルフラッシュ画像（敵を倒した瞬間に画面のフチを光らせる）")]
+    [SerializeField] Image imageKillFlash;
+    public Image ImageKillFlash => imageKillFlash;
+
+    [Tooltip("キルフラッシュの色（アルファ値は光った瞬間の濃さ）")]
+    [SerializeField] Color killFlashColor = new Color(1.0f, 0.0f, 0.0f, 0.6f);
+    public Color KillFlashColor => killFlashColor;
+
+    [Tooltip("キルフラッシュが消えるまでの時間（秒）")]
+    [SerializeField] float killFlashFadeTime = 0.5f;
+    public float KillFlashFadeTime => killFlashFadeTime;
+
     [Header("ロード")]
     [Tooltip("ロード画面")]
     [SerializeField] Image panelLoading;
@@ -109,6 +122,9 @@ public class ScreenUIView : MonoBehaviour
 
         //スタミナ回復画像エフェクト
         imageStaminaHeal.color = Color.clear;
+
+        //キルフラッシュ画像
+        imageKillFlash.color = Color.clear;
 
         //セーブ表示用テキストを透明にする
         saveNowText.color = new Color(saveNowText.color.r, saveNowText.color.g, saveNowText.color.b, 0f);

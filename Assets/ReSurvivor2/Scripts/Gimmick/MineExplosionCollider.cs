@@ -18,11 +18,21 @@ public class MineExplosionCollider : MonoBehaviour
 	[SerializeField] float rangeSpeed = 2.0f;
 	[Tooltip("シネマシーンインパルス")]
 	[SerializeField] private CinemachineImpulseSource cinemachineImpulseSource;
+	[Tooltip("プレイヤーの攻撃による爆発か？（敵のグレネードやドローンの爆発はfalseのまま）")]
+	bool isPlayerAttack = false;
 
 	void Start()
 	{
 		localScale = explosionRangeScale;
 		this.transform.localScale = new Vector3(localScale, localScale, localScale);
+	}
+
+	/// <summary>
+	/// プレイヤーの攻撃による爆発にする
+	/// </summary>
+	public void SetPlayerAttack()
+	{
+		isPlayerAttack = true;
 	}
 
 	void FixedUpdate()
@@ -47,7 +57,12 @@ public class MineExplosionCollider : MonoBehaviour
 			IEnemy enemy = collider.transform.GetComponent<IEnemy>();
 			if (enemy != null)
 			{
-				enemy.GetHitPoint().Damage(damage);
+				bool isKill = enemy.GetHitPoint().Damage(damage);
+				if (isKill == true && isPlayerAttack == true)
+				{
+					//敵を倒した瞬間に画面のフチを光らせる
+					ScreenUIManagerPresenter.SingletonInstance.ShowKillFlash();
+				}
 			}
 		}
 

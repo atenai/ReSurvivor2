@@ -19,6 +19,14 @@ public class ScreenUIModel
     float hitReticuleSpeed = 10.0f;
     public float HitReticuleSpeed => hitReticuleSpeed;
 
+    /// <summary>キルフラッシュが消えるまでの残り時間（秒）</summary>
+    float killFlashTimer = 0.0f;
+    public float KillFlashTimer
+    {
+        get { return killFlashTimer; }
+        set { killFlashTimer = value; }
+    }
+
     /// <summary>フェードの速さ</summary>
     float fadeSpeed = 1.0f;
     public float FadeSpeed => fadeSpeed;

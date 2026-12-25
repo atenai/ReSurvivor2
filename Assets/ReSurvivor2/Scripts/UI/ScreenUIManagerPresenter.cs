@@ -94,6 +94,7 @@ public class ScreenUIManagerPresenter : MonoBehaviour
 		UpdateDamageEffect();
 		UpdateHpHealEffect();
 		UpdateStaminaHealEffect();
+		UpdateKillFlash();
 		UpdateWeaponQuickSelect();
 
 		if (Input.GetKeyDown(KeyCode.M) || Input.GetButtonDown("XInput Pause"))
@@ -172,6 +173,39 @@ public class ScreenUIManagerPresenter : MonoBehaviour
 		}
 
 		PlayerManagerPresenter.SingletonInstance.PlayerModel.IsStaminaHeal = false;
+	}
+
+	/// <summary>
+	/// キルフラッシュ（敵を倒した瞬間に画面のフチを光らせる）を表示する
+	/// 消える前にもう一度呼ばれたら、最初の濃さから光り直す
+	/// </summary>
+	public void ShowKillFlash()
+	{
+		screenUIModel.KillFlashTimer = screenUIView.KillFlashFadeTime;
+	}
+
+	/// <summary>
+	/// キルフラッシュを時間がたつほど薄くする
+	/// </summary>
+	void UpdateKillFlash()
+	{
+		//残り時間の最小値
+		const float Min_Timer = 0.0f;
+
+		//光っていない時は何もしない
+		if (screenUIModel.KillFlashTimer <= Min_Timer)
+		{
+			return;
+		}
+
+		screenUIModel.KillFlashTimer = Mathf.Max(screenUIModel.KillFlashTimer - Time.deltaTime, Min_Timer);
+
+		//残り時間の割合（1.0が光った瞬間、0.0が消えた時）
+		float timeRate = screenUIModel.KillFlashTimer / screenUIView.KillFlashFadeTime;
+		Color color = screenUIView.KillFlashColor;
+		//割合を2回かけると、最初は一気に薄くなり、最後はゆっくり消える
+		color.a = color.a * timeRate * timeRate;
+		screenUIView.ImageKillFlash.color = color;
 	}
 
 	/// <summary>

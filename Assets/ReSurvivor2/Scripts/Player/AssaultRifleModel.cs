@@ -172,7 +172,12 @@ public class AssaultRifleModel : GunModelBase
 				IEnemy enemy = hit.transform.GetComponent<IEnemy>();
 				if (enemy != null)
 				{
-					enemy.GetHitPoint().Damage(damage);
+					bool isKill = enemy.GetHitPoint().Damage(damage);
+					if (isKill == true)
+					{
+						//敵を倒した瞬間に画面のフチを光らせる
+						ScreenUIManagerPresenter.SingletonInstance.ShowKillFlash();
+					}
 				}
 
 				//着弾した物体を後ろに押す

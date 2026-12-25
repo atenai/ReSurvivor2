@@ -49,6 +49,8 @@ public class Mine : MonoBehaviour
         {
             //爆発のあたり判定オブジェクトを生成する	
             var mineExplosionCollider = Instantiate(mineExplosionColliderPrefab, this.gameObject.transform.position, Quaternion.identity);
+            //地雷を置くのはプレイヤーだけなので、プレイヤーの攻撃による爆発にする
+            mineExplosionCollider.GetComponent<MineExplosionCollider>().SetPlayerAttack();
             Destroy(mineExplosionCollider, mineExplosionColliderDestroyTime);
         }
 

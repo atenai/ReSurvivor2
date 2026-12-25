@@ -62,13 +62,17 @@ public class HitPoint
     /// ダメージ処理
     /// </summary>
     /// <param name="amount">ダメージ量</param>
-    public void Damage(float amount)
+    /// <returns>このダメージで倒したか？（すでに死んでいた時はfalse）</returns>
+    public bool Damage(float amount)
     {
         //無敵中はダメージを受けない
         if (isInvincible != null && isInvincible() == true)
         {
-            return;
+            return false;
         }
+
+        //ダメージを受ける前から死んでいたか？
+        bool isAlreadyDead = IsDead;
 
         currentHp = currentHp - amount;
 
@@ -78,6 +82,8 @@ public class HitPoint
         {
             dead?.Invoke();
         }
+
+        return isAlreadyDead == false && IsDead == true;
     }
 
     /// <summary>
