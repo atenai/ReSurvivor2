@@ -35,6 +35,16 @@ public class FlyingEnemyModel
     /// <summary>警戒体制か？（プレイヤーを追跡中で、倒されていない。追跡中か？のアラートイメージが出ている状態）</summary>
     public bool IsAlert => isChase == true && hp.IsDead == false;
 
+    [Header("観測")]
+    /// <summary>プレイヤーが見えなくなってからも、観測中とみなす時間（視界は上下に動いていて、見えていても一瞬外れるため）</summary>
+    float observeTime = 3.0f;
+    /// <summary>観測カウントタイマー</summary>
+    float observeCountTime = 0.0f;
+    /// <summary>観測がおわるタイマーの値</summary>
+    const float EndObserveCountTime = 0.0f;
+    /// <summary>このエネミー自身がプレイヤーを観測中か？（追跡中か？は、他のエネミーが見つけた時もtrueになる）</summary>
+    public bool IsObserving => EndObserveCountTime < observeCountTime;
+
     [Header("レイキャスト")]
     /// <summary>視界な長さ</summary>
     float rayDistance = 20.0f;
@@ -81,6 +91,25 @@ public class FlyingEnemyModel
             {
                 isChase = false;
             }
+        }
+    }
+
+    /// <summary>
+    /// 観測開始
+    /// </summary>
+    public void ObserveOn()
+    {
+        observeCountTime = observeTime;
+    }
+
+    /// <summary>
+    /// プレイヤーを観測中の処理
+    /// </summary>
+    public void ObservePlayer()
+    {
+        if (IsObserving == true)
+        {
+            observeCountTime -= Time.deltaTime;
         }
     }
 

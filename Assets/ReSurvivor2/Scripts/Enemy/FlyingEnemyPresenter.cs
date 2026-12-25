@@ -69,6 +69,8 @@ public class FlyingEnemyPresenter : MonoBehaviour, IEnemy
 	[SerializeField] DebugEnemy debugEnemy;
 
 	[Header("爆発")]
+	[Tooltip("プレイヤーを追跡中に、何かにぶつかったら自爆するか？（偵察ドローンは自爆しない）")]
+	[SerializeField] bool isSelfDestruct = true;
 	[Tooltip("爆発エフェクトのプレファブ")]
 	[SerializeField] GameObject mineExplosionEffectPrefab = null;
 	[Tooltip("爆発エフェクトの終了時間")]
@@ -236,9 +238,11 @@ public class FlyingEnemyPresenter : MonoBehaviour, IEnemy
 				EnemyIndicatorManager.SingletonInstance.ShowAlertIndicator(this);
 			}
 			EnemyManager.SingletonInstance.ChaseEvent.Invoke();
+			flyingEnemyModel.ObserveOn();
 		}
 		Alert();
 		flyingEnemyModel.ChasePlayer();
+		flyingEnemyModel.ObservePlayer();
 
 #if UNITY_EDITOR
 		//デバッグ関連の処理
@@ -353,7 +357,7 @@ public class FlyingEnemyPresenter : MonoBehaviour, IEnemy
 	{
 		// 	Debug.Log("<color=red>当たった！ : " + collision.gameObject.name + "</color>");
 
-		if (flyingEnemyModel.IsChase == true)
+		if (isSelfDestruct == true && flyingEnemyModel.IsChase == true)
 		{
 			flyingEnemyModel.HP.Damage(HitPoint.Max_Hp);
 		}
