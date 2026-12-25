@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// 照明弾
@@ -69,6 +70,8 @@ public class IlluminationFlare : MonoBehaviour
 	[SerializeField] IlluminationFlareLight stageLight;
 	[Tooltip("明るさに合わせて光らせるもの（落下傘、光のにじみ、煙）")]
 	[SerializeField] Renderer[] flareRenderers;
+	[Tooltip("カメラのレンズに映る、照明弾の光の筋")]
+	[SerializeField] LensFlareComponentSRP lensFlare;
 
 	[Header("パーティクル")]
 	[Tooltip("打ち上げの煙と火花")]
@@ -98,6 +101,8 @@ public class IlluminationFlare : MonoBehaviour
 	Vector3 launchPosition = Vector3.zero;
 	[Tooltip("燃えている間の音の元の音量")]
 	float burnAudioVolume = 0.0f;
+	[Tooltip("一番明るく燃えている時のレンズフレアの強さ")]
+	float lensFlareIntensity = 0.0f;
 	[Tooltip("照明弾ごとに揺れ方とちらつきを変えるための乱数")]
 	float randomSeed = 0.0f;
 	[Tooltip("着地した地面の高さ")]
@@ -151,6 +156,7 @@ public class IlluminationFlare : MonoBehaviour
 		launchPosition = transform.position;
 		randomSeed = Random.Range(0.0f, RandomSeedMax);
 		burnAudioVolume = burnAudio.volume;
+		lensFlareIntensity = lensFlare.intensity;
 
 		parachute.gameObject.SetActive(false);
 		ApplyPower(0.0f);
@@ -342,12 +348,13 @@ public class IlluminationFlare : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 明るさを、ステージの光・落下傘・光のにじみ・煙・音に反映する
+	/// 明るさを、ステージの光・落下傘・光のにじみ・煙・音・レンズフレアに反映する
 	/// </summary>
 	void ApplyPower(float power)
 	{
 		stageLight.SetPower(power);
 		burnAudio.volume = burnAudioVolume * power;
+		lensFlare.intensity = lensFlareIntensity * power;
 
 		propertyBlock.SetFloat(IntensityId, power);
 		propertyBlock.SetVector(FlarePositionId, burnPoint.position);
