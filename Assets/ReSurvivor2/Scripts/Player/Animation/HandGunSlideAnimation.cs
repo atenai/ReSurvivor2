@@ -7,7 +7,7 @@ using UnityEngine;
 /// ※ハンドガンのモデル（WeaponC1911）に付けて、ハンドガン専用のアニメーターコントローラー（HandGunAnimationController）を動かす
 ///   （スライドとハンマーの動きは、アニメーションクリップ（HandGunBlowback・HandGunHoldOpen）で作ってある）
 /// </summary>
-public class HandGunSlideAnimation : GunBodyAnimationBase
+public class HandGunSlideAnimation : MagazineGunBodyAnimationBase
 {
 	//※タイミングはどちらもリロードの進み具合（0がリロードの始まり、1が終わり）で決める
 	[Tooltip("弾の入った新しいマガジンを、腰のポーチから取り出すタイミング（ここで、隠していた弾を見せる）")]
@@ -28,13 +28,13 @@ public class HandGunSlideAnimation : GunBodyAnimationBase
 	/// <summary>
 	/// スライドを後ろで止めておくか？（弾を撃ち尽くしてから、リロードで左手がスライドを引くまで）
 	/// </summary>
+	/// <param name="gunState">銃の状態を読むための窓口</param>
 	/// <param name="isMagazineEmpty">マガジンが空か？</param>
 	/// <param name="isReload">ハンドガンがリロード中か？</param>
-	/// <param name="reloadProgress">リロードの進み具合</param>
 	/// <returns>後ろで止めておくか？</returns>
-	protected override bool IsHoldOpen(bool isMagazineEmpty, bool isReload, float reloadProgress)
+	protected override bool IsHoldOpen(IReadOnlyGunModel gunState, bool isMagazineEmpty, bool isReload)
 	{
-		bool isSlideReleased = isReload == true && SlideReleaseReloadProgress <= reloadProgress;
+		bool isSlideReleased = isReload == true && SlideReleaseReloadProgress <= gunState.ReloadProgress;
 		return isMagazineEmpty == true && isSlideReleased == false;
 	}
 }

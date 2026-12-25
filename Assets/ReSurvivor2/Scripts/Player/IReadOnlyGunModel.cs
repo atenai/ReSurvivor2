@@ -42,6 +42,11 @@ public interface IReadOnlyGunModel
 	EnumManager.ShotGunReloadPhaseTYPE GetShotGunReloadPhase(out float phaseProgress);
 
 	/// <summary>
+	/// ショットガンのリロードを始めた時に、弾が1発も入っていなかったか？
+	/// </summary>
+	bool IsShotGunEmptyAtReloadStart { get; }
+
+	/// <summary>
 	/// ハンドガンに持ち替えている間か？
 	/// </summary>
 	bool IsSideArmActive { get; }

@@ -12,23 +12,29 @@ public abstract class GunBodyAnimationBase : MonoBehaviour
 	[Tooltip("銃本体のアニメーター")]
 	[SerializeField] Animator animator;
 	protected Animator Animator => animator;
-	[Tooltip("マガジンに入っている弾のモデル（弾を撃ち尽くした時は、開いた排莢口から見えないように隠す）")]
-	[SerializeField] Renderer[] magazineCartridgeRenderers;
 
 	[Tooltip("撃ったか？（ブローバックを始めるトリガー）")]
 	static readonly int FireTriggerHash = Animator.StringToHash("t_fire");
 	[Tooltip("スライドやボルトを後ろで止めておくか？（ホールドオープン）")]
 	static readonly int IsHoldOpenHash = Animator.StringToHash("b_isHoldOpen");
+	[Tooltip("止まっている時のステート（スライドやボルトが前にある）")]
+	static readonly int IdleStateHash = Animator.StringToHash("Idle");
+	[Tooltip("ホールドオープンのステート（スライドやボルトを後ろで止めておく）")]
+	static readonly int HoldOpenStateHash = Animator.StringToHash("HoldOpen");
+	[Tooltip("銃本体のアニメーターのレイヤー")]
+	const int BaseLayerIndex = 0;
+	[Tooltip("アニメーションの終わり（ステートの進み具合）")]
+	const float StateEndTime = 1.0f;
+	[Tooltip("時間を進めずに、アニメーターの今の形だけを銃に反映する時の経過時間")]
+	const float NoElapsedTime = 0.0f;
+
+	[Tooltip("前のフレームで、銃を表示していたか？")]
+	bool isShownBefore = false;
 
 	/// <summary>
 	/// この銃の種類
 	/// </summary>
 	protected abstract EnumManager.GunTYPE GunTYPE { get; }
-
-	/// <summary>
-	/// 弾の入った新しいマガジンを、腰のポーチから取り出すタイミング（リロードの進み具合。0がリロードの始まり、1が終わり）（ここで、隠していた弾を見せる）
-	/// </summary>
-	protected abstract float NewMagazineReloadProgress { get; }
 
 	/// <summary>
 	/// 撃った時のブローバックを始める（スライドやボルトが後ろへ下がって、前へ戻る。最後の弾を撃った時は、後ろで止まる）
@@ -44,7 +50,7 @@ public abstract class GunBodyAnimationBase : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 銃の状態に合わせて、銃本体のアニメーションと、マガジンの弾の見せ方を決める（銃の更新処理の後に、毎フレーム呼ぶ）
+	/// 銃の状態に合わせて、銃本体のアニメーションを動かす（銃の更新処理の後に、毎フレーム呼ぶ）
 	/// </summary>
 	/// <param name="gunState">銃の状態を読むための窓口</param>
 	public void UpdateGunBody(IReadOnlyGunModel gunState)
@@ -52,45 +58,40 @@ public abstract class GunBodyAnimationBase : MonoBehaviour
 		//表示していない時（しまってある時・手に持っていない時）は、アニメーターが止まっている
 		if (animator.isActiveAndEnabled == false)
 		{
+			isShownBefore = false;
 			return;
 		}
 
-		//※弾の数はリロードの終わりに増えるので、リロード中は、リロードの進み具合で決める
 		bool isMagazineEmpty = gunState.IsMagazineEmpty(GunTYPE);
 		bool isReload = gunState.IsGunReloadTimeActive(GunTYPE);
-		bool isNewMagazine = isReload == true && NewMagazineReloadProgress <= gunState.ReloadProgress;
-		SetMagazineCartridgesVisible(isMagazineEmpty == false || isNewMagazine == true);
-		animator.SetBool(IsHoldOpenHash, IsHoldOpen(isMagazineEmpty, isReload, gunState.ReloadProgress));
-		UpdateReload(isReload, gunState.ReloadProgress);
+		bool isHoldOpen = IsHoldOpen(gunState, isMagazineEmpty, isReload);
+		animator.SetBool(IsHoldOpenHash, isHoldOpen);
+		if (isShownBefore == false)
+		{
+			//表示した瞬間は、スライドやボルトが動く途中を見せずに、今の銃の状態に合った形から始める
+			animator.Play(isHoldOpen == true ? HoldOpenStateHash : IdleStateHash, BaseLayerIndex, StateEndTime);
+			animator.Update(NoElapsedTime);
+			isShownBefore = true;
+		}
+		UpdateParts(gunState, isMagazineEmpty, isReload);
 	}
 
 	/// <summary>
 	/// スライドやボルトを後ろで止めておくか？（ホールドオープン）
 	/// </summary>
+	/// <param name="gunState">銃の状態を読むための窓口</param>
 	/// <param name="isMagazineEmpty">マガジンが空か？</param>
 	/// <param name="isReload">この銃がリロード中か？</param>
-	/// <param name="reloadProgress">リロードの進み具合</param>
 	/// <returns>後ろで止めておくか？</returns>
-	protected abstract bool IsHoldOpen(bool isMagazineEmpty, bool isReload, float reloadProgress);
+	protected abstract bool IsHoldOpen(IReadOnlyGunModel gunState, bool isMagazineEmpty, bool isReload);
 
 	/// <summary>
-	/// リロード中の、銃本体のアニメーションを動かす（リロードで銃本体を動かさない銃は、何もしない）
+	/// スライドやボルトのほかの部品を動かす・見せ方を決める（ほかに動かす部品がない銃は、何もしない）
 	/// </summary>
+	/// <param name="gunState">銃の状態を読むための窓口</param>
+	/// <param name="isMagazineEmpty">マガジンが空か？</param>
 	/// <param name="isReload">この銃がリロード中か？</param>
-	/// <param name="reloadProgress">リロードの進み具合</param>
-	protected virtual void UpdateReload(bool isReload, float reloadProgress)
+	protected virtual void UpdateParts(IReadOnlyGunModel gunState, bool isMagazineEmpty, bool isReload)
 	{
-	}
-
-	/// <summary>
-	/// マガジンに入っている弾を、見せる・隠す
-	/// </summary>
-	/// <param name="isVisible">見せるか？</param>
-	void SetMagazineCartridgesVisible(bool isVisible)
-	{
-		foreach (Renderer magazineCartridgeRenderer in magazineCartridgeRenderers)
-		{
-			magazineCartridgeRenderer.enabled = isVisible;
-		}
 	}
 }

@@ -277,6 +277,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9500000, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 27a9e086ac7e43241a523a5328243295, type: 2}
+    - target: {fileID: 9500000, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
+      propertyPath: m_CullingMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9500000, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
+      propertyPath: m_KeepAnimatorStateOnDisable
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -292,8 +304,29 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 400008, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7154911693238297087}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100004, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7737624107384280056}
   m_SourcePrefab: {fileID: 100100000, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
+--- !u!1 &8912993347114246024 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100004, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
+  m_PrefabInstance: {fileID: 8912993347114342700}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7737624107384280056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8912993347114246024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 796840ae0dea89440b0c70c4cc3601d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 8912993347123768396}
 --- !u!4 &8912993347114468260 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400008, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
@@ -307,5 +340,10 @@ Transform:
 --- !u!4 &8912993347114468266 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400006, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
+  m_PrefabInstance: {fileID: 8912993347114342700}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8912993347123768396 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 9500000, guid: 0b8e2685f06f8fd4990a4df2148883f3, type: 3}
   m_PrefabInstance: {fileID: 8912993347114342700}
   m_PrefabAsset: {fileID: 0}

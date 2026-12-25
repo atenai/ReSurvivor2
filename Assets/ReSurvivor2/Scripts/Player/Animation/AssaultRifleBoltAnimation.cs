@@ -7,7 +7,7 @@ using UnityEngine;
 /// ※アサルトライフルのモデル（WeaponMK18）に付けて、アサルトライフル専用のアニメーターコントローラー（AssaultRifleAnimationController）を動かす
 ///   （ボルトとチャージングハンドルの動きは、アニメーションクリップ（AssaultRifleBlowback・AssaultRifleHoldOpen・AssaultRifleReload・AssaultRifleReloadEmpty）で作ってある）
 /// </summary>
-public class AssaultRifleBoltAnimation : GunBodyAnimationBase
+public class AssaultRifleBoltAnimation : MagazineGunBodyAnimationBase
 {
 	[Tooltip("リロード中か？")]
 	static readonly int IsReloadHash = Animator.StringToHash("b_isReload");
@@ -31,29 +31,31 @@ public class AssaultRifleBoltAnimation : GunBodyAnimationBase
 	/// ボルトを後ろで止めておくか？（弾を撃ち尽くしてから、リロードが終わるまで）
 	/// ※リロード中にボルトを前へ戻す動きは、弾を撃ち尽くした時のリロードのアニメーションクリップ（AssaultRifleReloadEmpty）に入っている
 	/// </summary>
+	/// <param name="gunState">銃の状態を読むための窓口</param>
 	/// <param name="isMagazineEmpty">マガジンが空か？</param>
 	/// <param name="isReload">アサルトライフルがリロード中か？</param>
-	/// <param name="reloadProgress">リロードの進み具合</param>
 	/// <returns>後ろで止めておくか？</returns>
-	protected override bool IsHoldOpen(bool isMagazineEmpty, bool isReload, float reloadProgress)
+	protected override bool IsHoldOpen(IReadOnlyGunModel gunState, bool isMagazineEmpty, bool isReload)
 	{
 		return isMagazineEmpty;
 	}
 
 	/// <summary>
-	/// リロード中の、チャージングハンドルとボルトを動かす（再生位置をリロードの進み具合に合わせて、プレイヤーの左手の動きとそろえる）
+	/// マガジンの弾の見せ方を決めて、リロード中は、チャージングハンドルとボルトを動かす（再生位置をリロードの進み具合に合わせて、プレイヤーの左手の動きとそろえる）
 	/// ※リロードしていない時は再生位置を変えない（リロードが終わってアニメーションを抜ける間に、部品が急に動かないようにする）
 	/// </summary>
+	/// <param name="gunState">銃の状態を読むための窓口</param>
+	/// <param name="isMagazineEmpty">マガジンが空か？</param>
 	/// <param name="isReload">アサルトライフルがリロード中か？</param>
-	/// <param name="reloadProgress">リロードの進み具合</param>
-	protected override void UpdateReload(bool isReload, float reloadProgress)
+	protected override void UpdateParts(IReadOnlyGunModel gunState, bool isMagazineEmpty, bool isReload)
 	{
+		base.UpdateParts(gunState, isMagazineEmpty, isReload);
 		Animator.SetBool(IsReloadHash, isReload);
 		if (isReload == false)
 		{
 			return;
 		}
 
-		Animator.SetFloat(ReloadTimeHash, reloadProgress);
+		Animator.SetFloat(ReloadTimeHash, gunState.ReloadProgress);
 	}
 }

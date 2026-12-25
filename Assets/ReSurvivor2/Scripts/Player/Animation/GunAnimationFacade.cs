@@ -26,14 +26,10 @@ public class GunAnimationFacade
 	[Tooltip("ハンドガンへの持ち替えのアニメーション")]
 	readonly SideArmAnimation sideArmAnimation = new SideArmAnimation();
 	public SideArmAnimation SideArmAnimation => sideArmAnimation;
-	[Tooltip("手に持っているハンドガン本体のアニメーション（ブローバック・ホールドオープン）")]
-	GunBodyAnimationBase handGunBodyAnimation;
-	[Tooltip("ホルスターにしまってあるハンドガン本体のアニメーション（弾を撃ち尽くしたまましまった時は、スライドを後ろで止めたままにする）")]
-	GunBodyAnimationBase stowedHandGunBodyAnimation;
-	[Tooltip("手に持っているアサルトライフル本体のアニメーション（ブローバック・ホールドオープン・リロードで引くチャージングハンドル）")]
-	GunBodyAnimationBase assaultRifleBodyAnimation;
-	[Tooltip("腰にしまってあるアサルトライフル本体のアニメーション（弾を撃ち尽くしたまましまった時は、ボルトを後ろで止めたままにする）")]
-	GunBodyAnimationBase stowedAssaultRifleBodyAnimation;
+	[Tooltip("手に持っている銃本体のアニメーション（ブローバック・ホールドオープンなど）（銃の種類から探す）")]
+	readonly Dictionary<EnumManager.GunTYPE, GunBodyAnimationBase> gunBodyAnimations = new Dictionary<EnumManager.GunTYPE, GunBodyAnimationBase>();
+	[Tooltip("体にしまってある銃本体のアニメーション（弾を撃ち尽くしたまましまった時は、スライドやボルトを後ろで止めたままにする）（銃の種類から探す）")]
+	readonly Dictionary<EnumManager.GunTYPE, GunBodyAnimationBase> stowedGunBodyAnimations = new Dictionary<EnumManager.GunTYPE, GunBodyAnimationBase>();
 
 	[Tooltip("腰にしまっているアサルトライフルの留め具の位置（しまっている銃から見た位置。上側になる銃床寄りの機関部で、銃口側が揺れる）")]
 	static readonly Vector3 AssaultRifleStowPivot = new Vector3(0.0f, 0.0f, -0.38f);
@@ -62,10 +58,11 @@ public class GunAnimationFacade
 		sideArmAnimation.Initialize(gunViewFacade.HandGunView, leftHandAnimationPos, animator);
 		assaultRifleStowSway.Initialize(gunViewFacade.FindGunModelBodyDecorationTransform(EnumManager.GunTYPE.AssaultRifle));
 		shotGunStowSway.Initialize(gunViewFacade.FindGunModelBodyDecorationTransform(EnumManager.GunTYPE.ShotGun));
-		handGunBodyAnimation = gunViewFacade.FindGunModelTransform(EnumManager.GunTYPE.HandGun).GetComponent<GunBodyAnimationBase>();
-		stowedHandGunBodyAnimation = gunViewFacade.FindGunModelBodyDecorationTransform(EnumManager.GunTYPE.HandGun).GetComponent<GunBodyAnimationBase>();
-		assaultRifleBodyAnimation = gunViewFacade.FindGunModelTransform(EnumManager.GunTYPE.AssaultRifle).GetComponent<GunBodyAnimationBase>();
-		stowedAssaultRifleBodyAnimation = gunViewFacade.FindGunModelBodyDecorationTransform(EnumManager.GunTYPE.AssaultRifle).GetComponent<GunBodyAnimationBase>();
+		foreach (EnumManager.GunTYPE gunTYPE in System.Enum.GetValues(typeof(EnumManager.GunTYPE)))
+		{
+			gunBodyAnimations[gunTYPE] = gunViewFacade.FindGunModelTransform(gunTYPE).GetComponent<GunBodyAnimationBase>();
+			stowedGunBodyAnimations[gunTYPE] = gunViewFacade.FindGunModelBodyDecorationTransform(gunTYPE).GetComponent<GunBodyAnimationBase>();
+		}
 	}
 
 	/// <summary>
@@ -98,27 +95,23 @@ public class GunAnimationFacade
 		animator.SetFloat(PlayerAnimatorParameter.GunType, (float)gunState.GetGunTYPE);
 		reloadAnimation.UpdateAnimation(animator, gunState, shotGunAnimation);
 		weaponSwitchAnimation.UpdateAnimation(animator, gunState);
-		handGunBodyAnimation.UpdateGunBody(gunState);
-		stowedHandGunBodyAnimation.UpdateGunBody(gunState);
-		assaultRifleBodyAnimation.UpdateGunBody(gunState);
-		stowedAssaultRifleBodyAnimation.UpdateGunBody(gunState);
+		foreach (GunBodyAnimationBase gunBodyAnimation in gunBodyAnimations.Values)
+		{
+			gunBodyAnimation.UpdateGunBody(gunState);
+		}
+		foreach (GunBodyAnimationBase stowedGunBodyAnimation in stowedGunBodyAnimations.Values)
+		{
+			stowedGunBodyAnimation.UpdateGunBody(gunState);
+		}
 	}
 
 	/// <summary>
-	/// 撃った時の、銃本体のアニメーションを始める（ハンドガンとアサルトライフルのブローバック）
+	/// 撃った時の、銃本体のアニメーションを始める（ブローバック）
 	/// </summary>
 	/// <param name="gunTYPE">撃った銃の種類</param>
 	public void PlayFireAnimation(EnumManager.GunTYPE gunTYPE)
 	{
-		switch (gunTYPE)
-		{
-			case EnumManager.GunTYPE.HandGun:
-				handGunBodyAnimation.PlayFire();
-				return;
-			case EnumManager.GunTYPE.AssaultRifle:
-				assaultRifleBodyAnimation.PlayFire();
-				return;
-		}
+		gunBodyAnimations[gunTYPE].PlayFire();
 	}
 
 	/// <summary>

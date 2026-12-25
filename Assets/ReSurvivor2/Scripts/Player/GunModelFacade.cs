@@ -569,6 +569,11 @@ public class GunModelFacade : IReadOnlyGunModel
 	}
 
 	/// <summary>
+	/// ショットガンのリロードを始めた時に、弾が1発も入っていなかったか？
+	/// </summary>
+	public bool IsShotGunEmptyAtReloadStart => shotGunModel.IsEmptyAtReloadStart;
+
+	/// <summary>
 	/// 弾を取得
 	/// </summary>
 	/// <param name="gunTYPE">銃のタイプ</param>

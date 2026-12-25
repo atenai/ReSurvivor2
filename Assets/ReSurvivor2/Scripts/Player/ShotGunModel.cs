@@ -56,6 +56,7 @@ public class ShotGunModel : GunModelBase
 
 	[Tooltip("リロードを始めた時に、銃に弾が1発も入っていなかったか？（入っていなかった時は、最後の弾を込めた後に弾を送り込んだことを知らせる）")]
 	bool isEmptyAtReloadStart = false;
+	public bool IsEmptyAtReloadStart => isEmptyAtReloadStart;
 
 	[Tooltip("1回で込める弾の数")]
 	const int ShellCountPerLoad = 1;
