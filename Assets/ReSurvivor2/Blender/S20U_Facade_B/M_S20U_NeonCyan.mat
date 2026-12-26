@@ -8,18 +8,16 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_S20U_NeonCyan
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: 18c439f4460391144b42bb8f1eee8fa9, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _EMISSION
+  m_ValidKeywords: []
   m_InvalidKeywords: []
-  m_LightmapFlags: 0
+  m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
+  stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
@@ -90,7 +88,8 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _Cull: 2
+    - _CorePower: 0.8
+    - _Cull: 0
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
@@ -116,7 +115,10 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.56, g: 0.9, b: 1, a: 1}
     - _Color: {r: 0.56, g: 0.9, b: 1, a: 1}
+    - _CoreColor: {r: 0.2159, g: 1.1186, b: 1.7, a: 1}
     - _EmissionColor: {r: 0.288, g: 1.92, b: 2.4, a: 1}
+    - _Flicker: {r: 0, g: 9, b: 0, a: 0}
+    - _RimColor: {r: 0.0525, g: 1.085, b: 1.75, a: 1}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &7119302775027676017

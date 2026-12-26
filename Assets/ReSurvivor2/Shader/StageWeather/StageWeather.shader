@@ -5,6 +5,9 @@
 //   stage, without a script and without particles to simulate.
 // - _Roof0.._Roof7 (world x min, x max, z min, z max) keep the inside of buildings dry, _Hole0.._Hole7 (world x, z, radius)
 //   let it through again below a broken skylight.
+// - _NeonMap is a plan of the stage with the light of its neon signs (left half: near the ground, right half: high up).
+//   A drop takes the colour of the place it falls through; _NeonGain 0 (the other stages) leaves it out.
+// - _Sparkle makes a few drops bright and most of them faint.
 // - _Stretch 1 = streaks along the falling direction (rain), 0 = round flakes facing the camera (snow).
 Shader "ReSurvivor2/StageWeather"
 {
@@ -19,6 +22,11 @@ Shader "ReSurvivor2/StageWeather"
         _Sway("Sway: metres, speed", Vector) = (0, 1, 0, 0)
         [Toggle] _Stretch("Streaks (1) or flakes (0)", Float) = 1
         _NearFade("Fade in from the camera: start, end (m)", Vector) = (0.8, 2.5, 0, 0)
+        [NoScaleOffset] _NeonMap("Light of the neon signs (left: low, right: high)", 2D) = "black" {}
+        _NeonRect("Area of the neon map: x min, z min, 1 / width, 1 / depth", Vector) = (0, 0, 0.01, 0.01)
+        _NeonHeights("Heights of the two halves (m)", Vector) = (1.5, 7, 0, 0)
+        _NeonGain("Strength of the neon light", Range(0, 8)) = 0
+        _Sparkle("Difference in brightness between cards", Range(0, 1)) = 0
         _Roof0("Roof 0", Vector) = (0, 0, 0, 0)
         _Roof1("Roof 1", Vector) = (0, 0, 0, 0)
         _Roof2("Roof 2", Vector) = (0, 0, 0, 0)
@@ -67,6 +75,10 @@ Shader "ReSurvivor2/StageWeather"
                 float4 _Sway;
                 float _Stretch;
                 float4 _NearFade;
+                float4 _NeonRect;
+                float4 _NeonHeights;
+                float _NeonGain;
+                float _Sparkle;
                 float4 _Roof0;
                 float4 _Roof1;
                 float4 _Roof2;
@@ -84,6 +96,9 @@ Shader "ReSurvivor2/StageWeather"
                 float4 _Hole6;
                 float4 _Hole7;
             CBUFFER_END
+
+            TEXTURE2D(_NeonMap);
+            SAMPLER(sampler_NeonMap);
 
             // the cards fade out over this share of the half box at its border, so nobody sees them wrap round
             static const float BORDER_FADE = 0.25;
@@ -120,6 +135,16 @@ Shader "ReSurvivor2/StageWeather"
                 return saturate(1.0 - roof + hole * (1.0 + roof));
             }
 
+            half3 NeonLight(float3 positionWS)
+            {
+                float2 uv = saturate((positionWS.xz - _NeonRect.xy) * _NeonRect.zw);
+                uv.x = clamp(uv.x * 0.5, 0.002, 0.498);
+                half3 low = SAMPLE_TEXTURE2D_LOD(_NeonMap, sampler_NeonMap, uv, 0.0).rgb;
+                half3 high = SAMPLE_TEXTURE2D_LOD(_NeonMap, sampler_NeonMap, uv + float2(0.5, 0.0), 0.0).rgb;
+                float height = saturate((positionWS.y - _NeonHeights.x) / max(_NeonHeights.y - _NeonHeights.x, 0.001));
+                return lerp(low, high, height);
+            }
+
             Varyings Vert(Attributes input)
             {
                 Varyings output;
@@ -150,6 +175,9 @@ Shader "ReSurvivor2/StageWeather"
 
                 half3 ambient = SampleSH(half3(0.0, 1.0, 0.0));
                 output.color.rgb = _Color.rgb * lerp(half3(1.0, 1.0, 1.0), ambient, _AmbientShare);
+                output.color.rgb += NeonLight(center) * _NeonGain;
+                float spark = frac(input.random.x * 7.13 + input.random.y * 3.71);
+                output.color.rgb *= lerp(1.0, 0.25 + 3.0 * spark * spark * spark * spark, _Sparkle);
                 output.color.a = _Color.a * fade;
                 output.corner = input.corner;
                 // a card with nothing to show is thrown away as one point
