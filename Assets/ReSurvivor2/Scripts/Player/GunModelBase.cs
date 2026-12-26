@@ -35,6 +35,9 @@ public abstract class GunModelBase
 	[Tooltip("リロード時間用のカウントタイマー")]
 	protected float reloadCountTimer = 0.0f;
 
+	[Tooltip("弾が1発も入っていない時のマガジンの弾数")]
+	protected const int EmptyMagazineCount = 0;
+
 	[Tooltip("マガジンが空になってから経った時間（秒）（オートリロードを始めるまでの待ち時間を数える）")]
 	protected float emptyMagazineTimer = 0.0f;
 
@@ -85,6 +88,11 @@ public abstract class GunModelBase
 	public event UnityAction OnReloadStarted;
 
 	/// <summary>
+	/// リロードで弾を送り込む時の知らせ（スライドやボルトを前へ戻す動きを始めた時）
+	/// </summary>
+	public event UnityAction OnChambered;
+
+	/// <summary>
 	/// 弾を撃ったことを知らせる
 	/// </summary>
 	protected void NotifyFired()
@@ -98,6 +106,25 @@ public abstract class GunModelBase
 	protected void NotifyReloadStarted()
 	{
 		OnReloadStarted?.Invoke();
+	}
+
+	/// <summary>
+	/// リロードで弾を送り込むことを知らせる
+	/// </summary>
+	protected void NotifyChambered()
+	{
+		OnChambered?.Invoke();
+	}
+
+	/// <summary>
+	/// このフレームで、リロードの時間が、指定した時間を過ぎたか？
+	/// </summary>
+	/// <param name="previousReloadTime">このフレームで進める前の、リロードの時間（秒）</param>
+	/// <param name="time">過ぎたかを調べる時間（リロードを始めてからの秒数）</param>
+	/// <returns>過ぎたか？（過ぎたフレームだけtrue）</returns>
+	protected bool IsReloadTimePassed(float previousReloadTime, float time)
+	{
+		return previousReloadTime < time && time <= reloadCountTimer;
 	}
 
 	/// <summary>

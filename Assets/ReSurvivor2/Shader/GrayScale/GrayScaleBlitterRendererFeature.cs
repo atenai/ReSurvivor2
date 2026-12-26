@@ -31,6 +31,15 @@ public sealed class GrayScaleBlitterRendererFeature : ScriptableRendererFeature
 	private GrayScaleBlitterRenderPass _renderPass;
 
 	/// <summary>
+	/// シェーダーへ渡しているHPの割合（PlayerManagerPresenterが、ダメージと回復の時に渡している）
+	/// </summary>
+	private static readonly int HpRateId = Shader.PropertyToID("HP");
+	/// <summary>
+	/// HPが満タンの時の割合（この時はグレー化しても、画面の見た目が変わらない）
+	/// </summary>
+	private const float FullHpRate = 1.0f;
+
+	/// <summary>
 	/// シェーダーとレンダーパスの初期化（Unity公式の関数）（絶対必須！）
 	/// </summary>
 	public override void Create()
@@ -60,6 +69,12 @@ public sealed class GrayScaleBlitterRendererFeature : ScriptableRendererFeature
 	/// <param name="renderingData"></param>
 	public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
 	{
+		// HPが満タンの間と、ゲームを再生していない間は、画面全体のコピーをしない
+		if (Application.isPlaying == false || FullHpRate <= Shader.GetGlobalFloat(HpRateId))
+		{
+			return;
+		}
+
 		renderer.EnqueuePass(_renderPass);
 		// ConfigureInputはAddRenderPasses内で呼ぶこと
 		_renderPass.ConfigureInput(ScriptableRenderPassInput.Color);

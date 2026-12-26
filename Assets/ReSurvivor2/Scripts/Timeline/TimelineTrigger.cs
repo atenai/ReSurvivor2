@@ -1,44 +1,50 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Playables;
 
+/// <summary>
+/// プレイヤーが触れた時に、演出（カットシーン）を再生するトリガー
+/// </summary>
 public class TimelineTrigger : MonoBehaviour
 {
-    [SerializeField] private PlayableDirector playableDirector;
-    bool isTriggered = false;
+	[Tooltip("再生する演出")]
+	[SerializeField] CutscenePlayer cutscenePlayer;
+	[Tooltip("演出の名前（もう再生したかを覚えておくための名前。ほかの演出と同じ名前にしない）")]
+	[SerializeField] string cutsceneName = "";
+	[Tooltip("1回だけ再生するか？（オフにすると、触れるたびに毎回再生する。演出を何度も見て調整したい時はオフにする）")]
+	[SerializeField] bool isPlayOnlyOnce = true;
+	[Tooltip("ステージに着いた時だけ再生するか？（オンにすると、後から歩いて触れた時は再生しない）")]
+	[SerializeField] bool isPlayOnlyOnArrival = false;
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player") && isTriggered == false)
-        {
-            isTriggered = true;
-            Debug.Log("当たりました"); //確認用
-            PlayTimeline();
-        }
-    }
+	void OnTriggerEnter(Collider collider)
+	{
+		if (collider.CompareTag("Player") == false)
+		{
+			return;
+		}
 
-    //再生する
-    void PlayTimeline()
-    {
-        playableDirector.Play();
-    }
+		//ステージのシーンに置いてあるプレイヤーは、読み込んだ直後に消えるまでの一瞬だけ触れてしまうので、無視する（前のステージから来た本物のプレイヤーだけに反応する）
+		if (collider.gameObject != PlayerManagerPresenter.SingletonInstance.gameObject)
+		{
+			return;
+		}
 
-    //一時停止する
-    void PauseTimeline()
-    {
-        playableDirector.Pause();
-    }
+		//ほかの演出の再生中は、重ねて再生しない
+		if (InGameManager.SingletonInstance.IsCutscenePlaying == true)
+		{
+			return;
+		}
 
-    //一時停止を再開する
-    void ResumeTimeline()
-    {
-        playableDirector.Resume();
-    }
+		//ステージに着いた時は、画面が明るくなり終わるまで IsGamePlayReady が false になっている
+		if (isPlayOnlyOnArrival == true && InGameManager.SingletonInstance.IsGamePlayReady == true)
+		{
+			return;
+		}
 
-    //停止する
-    void StopTimeline()
-    {
-        playableDirector.Stop();
-    }
+		if (isPlayOnlyOnce == true && InGameManager.SingletonInstance.IsCutscenePlayed(cutsceneName) == true)
+		{
+			return;
+		}
+
+		InGameManager.SingletonInstance.AddPlayedCutscene(cutsceneName);
+		cutscenePlayer.Play();
+	}
 }

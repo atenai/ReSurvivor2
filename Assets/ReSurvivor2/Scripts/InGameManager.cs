@@ -36,6 +36,17 @@ public class InGameManager : MonoBehaviour
 		set { isPause = value; }
 	}
 
+	/// <summary> 演出（カットシーン）の再生中か？（再生中は、プレイヤーの操作を止めて、ダメージも受けないようにする）</summary>
+	bool isCutscenePlaying = false;
+	public bool IsCutscenePlaying
+	{
+		get { return isCutscenePlaying; }
+		set { isCutscenePlaying = value; }
+	}
+
+	/// <summary> もう再生した演出の名前（同じ演出を何度も再生しないため）</summary>
+	List<string> playedCutsceneNames = new List<string>();
+
 	[Header("キーアイテム")]
 
 	[Tooltip("キーアイテム1がアクティブか？どうか")]
@@ -69,6 +80,7 @@ public class InGameManager : MonoBehaviour
 	{
 		Debug.Log("<color=cyan>インゲームマネージャーセーブ</color>");
 		ES3.Save<bool>("KeyItem1", keyItem1);
+		ES3.Save<List<string>>("PlayedCutsceneNames", playedCutsceneNames);
 	}
 
 	/// <summary>
@@ -85,6 +97,31 @@ public class InGameManager : MonoBehaviour
 		//Debug.Log("<color=purple>インゲームマネージャーロード</color>");
 		keyItem1 = ES3.Load<bool>("KeyItem1", false);
 		//Debug.Log("<color=purple>キーアイテム1 : " + keyItem1 + "</color>");
+		playedCutsceneNames = ES3.Load<List<string>>("PlayedCutsceneNames", new List<string>());
+	}
+
+	/// <summary>
+	/// この演出をもう再生したか？
+	/// </summary>
+	/// <param name="cutsceneName">演出の名前</param>
+	/// <returns>もう再生していたらtrue</returns>
+	public bool IsCutscenePlayed(string cutsceneName)
+	{
+		return playedCutsceneNames.Contains(cutsceneName);
+	}
+
+	/// <summary>
+	/// この演出を再生したことを覚えておく（セーブすると、次に遊ぶ時も覚えている）
+	/// </summary>
+	/// <param name="cutsceneName">演出の名前</param>
+	public void AddPlayedCutscene(string cutsceneName)
+	{
+		if (IsCutscenePlayed(cutsceneName) == true)
+		{
+			return;
+		}
+
+		playedCutsceneNames.Add(cutsceneName);
 	}
 
 	void Update()
@@ -120,6 +157,13 @@ public class InGameManager : MonoBehaviour
 		//ポーズ中は切り上げる
 		if (isPause == true)
 		{
+			return;
+		}
+
+		//演出の再生中は切り上げる（プレイヤーをその場で止めておく。ミッションの残り時間も減らさない）
+		if (isCutscenePlaying == true)
+		{
+			PlayerManagerPresenter.SingletonInstance.ResetMove();
 			return;
 		}
 
@@ -162,6 +206,12 @@ public class InGameManager : MonoBehaviour
 			return;
 		}
 		//↓ロード中に動かせない処理
+
+		//演出の再生中は切り上げる（カメラの回転とプレイヤーの移動を止める）
+		if (isCutscenePlaying == true)
+		{
+			return;
+		}
 
 		PlayerCameraManager.SingletonInstance.AfterFixedUpdate();
 		PlayerManagerPresenter.SingletonInstance.AfterFixedUpdate();

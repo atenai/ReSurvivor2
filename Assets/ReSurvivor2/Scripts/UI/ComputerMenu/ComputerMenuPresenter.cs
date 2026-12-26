@@ -110,6 +110,12 @@ public class ComputerMenuPresenter : MonoBehaviour
 
     public void BeforeUpdate()//10
     {
+        //リザルト表示中はメニューの操作を受け付けない
+        if (computerMenuView.ResultImage.gameObject.activeSelf == true)
+        {
+            return;
+        }
+
         UpdateComputerMenuSystem();//11
         if (computerMenuModel.SkipYesNoDialogInput == true)
         {

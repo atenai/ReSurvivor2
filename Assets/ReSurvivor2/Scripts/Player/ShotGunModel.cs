@@ -56,22 +56,15 @@ public class ShotGunModel : GunModelBase
 
 	[Tooltip("リロードを始めた時に、銃に弾が1発も入っていなかったか？（入っていなかった時は、最後の弾を込めた後に弾を送り込んだことを知らせる）")]
 	bool isEmptyAtReloadStart = false;
+	public bool IsEmptyAtReloadStart => isEmptyAtReloadStart;
 
 	[Tooltip("1回で込める弾の数")]
 	const int ShellCountPerLoad = 1;
-
-	[Tooltip("弾が1発も入っていない時のマガジンの弾数")]
-	const int EmptyMagazineCount = 0;
 
 	/// <summary>
 	/// 弾を1発込めた時の知らせ
 	/// </summary>
 	public event UnityAction OnShellInserted;
-
-	/// <summary>
-	/// 空の銃に最後の弾まで込めて、弾を送り込んだ時の知らせ
-	/// </summary>
-	public event UnityAction OnChambered;
 
 	/// <summary>
 	/// リロードにかかる時間（秒）（込める弾の数で変わる）
@@ -184,7 +177,7 @@ public class ShotGunModel : GunModelBase
 		//空の銃に最後の弾まで込めたら、弾を送り込んだことを知らせる
 		if (loadedShellCount == shellCountToLoad && isEmptyAtReloadStart == true)
 		{
-			OnChambered?.Invoke();
+			NotifyChambered();
 		}
 	}
 
@@ -291,7 +284,12 @@ public class ShotGunModel : GunModelBase
 					IEnemy enemy = hit.transform.GetComponent<IEnemy>();
 					if (enemy != null)
 					{
-						enemy.GetHitPoint().Damage(damage);
+						bool isKill = enemy.GetHitPoint().Damage(damage);
+						if (isKill == true)
+						{
+							//敵を倒した瞬間に画面のフチを光らせる
+							ScreenUIManagerPresenter.SingletonInstance.ShowKillFlash();
+						}
 					}
 
 					//着弾した物体を後ろに押す
@@ -329,6 +327,11 @@ public class ShotGunModel : GunModelBase
 				}
 
 				EffectManager.SingletonInstance.ImpactEffect(hit);
+			}
+			else
+			{
+				//何にも当たらなかった弾が水面に入っていれば、水しぶきを上げる
+				EffectManager.SingletonInstance.PlayWaterImpactEffect(ray.origin, ray.GetPoint(PlayerCameraManager.SingletonInstance.RaycastRange));
 			}
 		}
 

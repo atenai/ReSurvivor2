@@ -135,6 +135,9 @@ public class GunModelFacade : IReadOnlyGunModel
 	/// </summary>
 	public EnumManager.GunTYPE SelectedGunTYPE => IsWeaponSwitching == true ? weaponSwitchTargetGunTYPE : gunTYPE;
 
+	[Tooltip("マガジンが空の時の弾の数")]
+	const int EmptyMagazineCount = 0;
+
 	/// <summary>
 	/// 今持っている銃がリロード中か？
 	/// </summary>
@@ -162,14 +165,14 @@ public class GunModelFacade : IReadOnlyGunModel
 	public event UnityAction<EnumManager.GunTYPE> OnGunReloadStarted;
 
 	/// <summary>
+	/// リロードで弾を送り込む時の知らせ（スライドやボルトを前へ戻す動きを始めた銃）
+	/// </summary>
+	public event UnityAction<EnumManager.GunTYPE> OnGunChambered;
+
+	/// <summary>
 	/// ショットガンに弾を1発込めた時の知らせ
 	/// </summary>
 	public event UnityAction OnShotGunShellInserted;
-
-	/// <summary>
-	/// 空のショットガンに最後の弾まで込めて、弾を送り込んだ時の知らせ
-	/// </summary>
-	public event UnityAction OnShotGunChambered;
 
 	/// <summary>
 	/// コンストラクタ
@@ -186,9 +189,9 @@ public class GunModelFacade : IReadOnlyGunModel
 			EnumManager.GunTYPE gunType = gun.GetGunType;
 			gun.OnFired += () => OnGunFired?.Invoke(gunType);
 			gun.OnReloadStarted += () => OnGunReloadStarted?.Invoke(gunType);
+			gun.OnChambered += () => OnGunChambered?.Invoke(gunType);
 		}
 		shotGunModel.OnShellInserted += () => OnShotGunShellInserted?.Invoke();
-		shotGunModel.OnChambered += () => OnShotGunChambered?.Invoke();
 	}
 
 	/// <summary>
@@ -546,6 +549,16 @@ public class GunModelFacade : IReadOnlyGunModel
 	}
 
 	/// <summary>
+	/// 指定した銃のマガジンが空か？
+	/// </summary>
+	/// <param name="gunTYPE">銃のタイプ</param>
+	/// <returns>マガジンが空か？</returns>
+	public bool IsMagazineEmpty(EnumManager.GunTYPE gunTYPE)
+	{
+		return FindGunBase(gunTYPE).CurrentMagazine <= EmptyMagazineCount;
+	}
+
+	/// <summary>
 	/// ショットガンのリロードの、今の段階と、その段階の進み具合を求める
 	/// </summary>
 	/// <param name="phaseProgress">今の段階の進み具合（0が始まり、1が終わり）</param>
@@ -554,6 +567,11 @@ public class GunModelFacade : IReadOnlyGunModel
 	{
 		return shotGunModel.GetReloadPhase(out phaseProgress);
 	}
+
+	/// <summary>
+	/// ショットガンのリロードを始めた時に、弾が1発も入っていなかったか？
+	/// </summary>
+	public bool IsShotGunEmptyAtReloadStart => shotGunModel.IsEmptyAtReloadStart;
 
 	/// <summary>
 	/// 弾を取得

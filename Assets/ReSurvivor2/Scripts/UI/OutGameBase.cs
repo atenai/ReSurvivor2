@@ -23,6 +23,10 @@ public class OutGameBase : MonoBehaviour
 	/// 次にロードするシーン名
 	/// </summary>
 	[SerializeField] protected string nextSceneName;
+	[Tooltip("ロード中だけ表示する「LOADING」の文字（文字を出さない画面は空のままにする）")]
+	[SerializeField] GameObject loadingText;
+	[Tooltip("シーンロードのバーが端まで伸びるのにかける最低の秒数（読み込みが一瞬で終わっても、伸びる所が見えるようにする。0の時は待たない）")]
+	[SerializeField] float minSceneLoadingBarTime = 0.0f;
 	bool isLoadOnce = false;
 
 	protected void Start()
@@ -120,6 +124,11 @@ public class OutGameBase : MonoBehaviour
 		//スライダーの値を最低にする
 		sliderSceneLoading.value = float.MinValue;
 
+		if (loadingText != null)
+		{
+			loadingText.SetActive(true);
+		}
+
 		//シーンをロード
 		AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(nextSceneName);
 		//シーンが勝手に切り替わらないようにする
@@ -127,12 +136,14 @@ public class OutGameBase : MonoBehaviour
 
 		//allowSceneActivation が false の時、読み込みが終わると progress はこの値で止まる（ここから先はシーンを切り替えると進む）
 		const float ActivationReadyProgress = 0.9f;
-		//ロード数値が0.9になる かつ シェーダーロードが終わる まで待つ（必ず両方の条件が揃ってから切り替える）
-		while (asyncOperation.progress < ActivationReadyProgress || IsShaderWarmupCompleted() == false)
+		float loadingTime = 0.0f;
+		//ロード数値が0.9になる かつ シェーダーロードが終わる かつ バーを見せる最低の秒数がたつ まで待つ（必ずすべての条件が揃ってから切り替える）
+		while (asyncOperation.progress < ActivationReadyProgress || IsShaderWarmupCompleted() == false || loadingTime < minSceneLoadingBarTime)
 		{
 			//ロード数値をスライダーに反映
-			sliderSceneLoading.value = asyncOperation.progress;
+			sliderSceneLoading.value = GetSceneLoadingBarValue(asyncOperation.progress / ActivationReadyProgress, loadingTime);
 			yield return null;
+			loadingTime += Time.unscaledDeltaTime;
 		}
 
 		//スライダーを満タンにして1フレーム表示する
@@ -143,6 +154,22 @@ public class OutGameBase : MonoBehaviour
 		asyncOperation.allowSceneActivation = true;
 	}
 
+	/// <summary>
+	/// シーンロードのバーの長さを返す
+	/// （読み込みの進み具合と、最低の秒数に対してたった時間の、短い方に合わせる）
+	/// </summary>
+	/// <param name="progressRate">読み込みの進み具合(0～1)</param>
+	/// <param name="loadingTime">読み込みを始めてからたった秒数</param>
+	/// <returns>バーの長さ(0～1)</returns>
+	float GetSceneLoadingBarValue(float progressRate, float loadingTime)
+	{
+		if (minSceneLoadingBarTime <= 0.0f)
+		{
+			return progressRate;
+		}
+
+		return Mathf.Min(progressRate, loadingTime / minSceneLoadingBarTime);
+	}
 
 	/// <summary>
 	/// シェーダーのウォームアップが終わったか？

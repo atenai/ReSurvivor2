@@ -84,6 +84,14 @@ public class HandGunView : MonoBehaviour
 	}
 
 	/// <summary>
+	/// ハンドガンのスライドSE（空の銃のリロードで、スライドを前へ戻して弾を送り込む音として鳴らす）
+	/// </summary>
+	public void HandGunSlideSE()
+	{
+		SoundManager.SingletonInstance.HandGunSlideSEPool.GetGameObject(handGunBulletCasingTransform);
+	}
+
+	/// <summary>
 	/// ハンドガンの薬莢SE
 	/// </summary>
 	void HandGunBulletCasingSE()

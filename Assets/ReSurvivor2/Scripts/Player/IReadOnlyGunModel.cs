@@ -28,11 +28,23 @@ public interface IReadOnlyGunModel
 	bool IsGunReloadTimeActive(EnumManager.GunTYPE gunTYPE);
 
 	/// <summary>
+	/// 指定した銃のマガジンが空か？
+	/// </summary>
+	/// <param name="gunTYPE">銃のタイプ</param>
+	/// <returns>マガジンが空か？</returns>
+	bool IsMagazineEmpty(EnumManager.GunTYPE gunTYPE);
+
+	/// <summary>
 	/// ショットガンのリロードの、今の段階と、その段階の進み具合を求める
 	/// </summary>
 	/// <param name="phaseProgress">今の段階の進み具合（0が始まり、1が終わり）</param>
 	/// <returns>今の段階</returns>
 	EnumManager.ShotGunReloadPhaseTYPE GetShotGunReloadPhase(out float phaseProgress);
+
+	/// <summary>
+	/// ショットガンのリロードを始めた時に、弾が1発も入っていなかったか？
+	/// </summary>
+	bool IsShotGunEmptyAtReloadStart { get; }
 
 	/// <summary>
 	/// ハンドガンに持ち替えている間か？

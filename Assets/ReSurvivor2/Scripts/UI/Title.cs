@@ -9,8 +9,8 @@ using UnityEditor;
 /// </summary>
 public class Title : OutGameBase
 {
-	[Tooltip("メニューオプションのイメージリスト")]
-	[SerializeField] Image[] menuOptions;
+	[Tooltip("メニューの項目リスト（左から START、CREDITS、OPTION、QUIT）")]
+	[SerializeField] TitleMenuItem[] menuOptions;
 	/// <summary>
 	/// 現在選択されているメニューのインデックス
 	/// </summary>
@@ -78,15 +78,7 @@ public class Title : OutGameBase
 		//メニューの見た目を更新
 		for (int i = 0; i < menuOptions.Length; i++)
 		{
-			if (i == currentSelectedIndex)
-			{
-				//選択中の項目の色を変更
-				menuOptions[i].color = new Color(menuOptions[i].color.r, menuOptions[i].color.g, menuOptions[i].color.b, 0.5f);
-			}
-			else
-			{
-				menuOptions[i].color = new Color(menuOptions[i].color.r, menuOptions[i].color.g, menuOptions[i].color.b, 0.0f);
-			}
+			menuOptions[i].SetSelected(i == currentSelectedIndex);
 		}
 	}
 

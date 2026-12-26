@@ -218,7 +218,7 @@ public class EnemyBullet : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 弾がプレイヤーをかすめたら風切り音を鳴らす（1発につき1回だけ）
+	/// 弾がプレイヤーをかすめたら風切り音を鳴らして、弾が飛んできた方向の画面をぼかす（1発につき1回だけ）
 	/// この区間の中でプレイヤーの頭に一番近づき、その距離が FlybyRadius 以内なら、一番近づいた位置で鳴らす
 	/// </summary>
 	void CheckFlyby(Vector3 from, Vector3 to)
@@ -256,6 +256,7 @@ public class EnemyBullet : MonoBehaviour
 
 		isFlybyPlayed = true;
 		SoundManager.SingletonInstance.BulletFlybySEPool.Play(closest);
+		PlayerManagerPresenter.SingletonInstance.BlurBulletDirection(-direction);
 	}
 
 	/// <summary>
@@ -397,6 +398,7 @@ public class EnemyBullet : MonoBehaviour
 			if (player != null)
 			{
 				player.PlayerModel.HP.Damage(damage);
+				player.BlurBulletDirection(-direction);
 
 				//撃ったエネミーがまだ居ればカメラを揺らして敵マーカーを表示
 				if (shooter != null)

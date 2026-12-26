@@ -53,6 +53,19 @@ public class ScreenUIView : MonoBehaviour
     [SerializeField] Image imageStaminaHeal;
     public Image ImageStaminaHeal => imageStaminaHeal;
 
+    [Header("キルフラッシュ")]
+    [Tooltip("キルフラッシュ画像（敵を倒した瞬間に画面のフチを光らせる）")]
+    [SerializeField] Image imageKillFlash;
+    public Image ImageKillFlash => imageKillFlash;
+
+    [Tooltip("キルフラッシュの色（アルファ値は光った瞬間の濃さ）")]
+    [SerializeField] Color killFlashColor = new Color(1.0f, 0.0f, 0.0f, 0.6f);
+    public Color KillFlashColor => killFlashColor;
+
+    [Tooltip("キルフラッシュが消えるまでの時間（秒）")]
+    [SerializeField] float killFlashFadeTime = 0.5f;
+    public float KillFlashFadeTime => killFlashFadeTime;
+
     [Header("ロード")]
     [Tooltip("ロード画面")]
     [SerializeField] Image panelLoading;
@@ -86,6 +99,10 @@ public class ScreenUIView : MonoBehaviour
     [SerializeField] ItemOutPutLog itemOutPutLog;
     public ItemOutPutLog ItemOutPutLog => itemOutPutLog;
 
+    [Header("演出中に隠すHUD")]
+    [Tooltip("敵の方向の表示・アイテム取得ログなど、演出（カットシーン）の間は隠すUI")]
+    [SerializeField] CanvasGroup[] hudCanvasGroups;
+
     [Header("セーブ")]
     [Tooltip("セーブテキスト")]
     [SerializeField] TextMeshProUGUI saveNowText;
@@ -110,8 +127,32 @@ public class ScreenUIView : MonoBehaviour
         //スタミナ回復画像エフェクト
         imageStaminaHeal.color = Color.clear;
 
+        //キルフラッシュ画像
+        imageKillFlash.color = Color.clear;
+
         //セーブ表示用テキストを透明にする
         saveNowText.color = new Color(saveNowText.color.r, saveNowText.color.g, saveNowText.color.b, 0f);
+    }
+
+    /// <summary>
+    /// 演出中に隠すHUDのアルファ値を、まとめて決める
+    /// </summary>
+    /// <param name="alpha">アルファ値</param>
+    public void SetHudAlpha(float alpha)
+    {
+        foreach (CanvasGroup hudCanvasGroup in hudCanvasGroups)
+        {
+            hudCanvasGroup.alpha = alpha;
+        }
+    }
+
+    /// <summary>
+    /// 照準とマップを隠す（構えたまま・マップを開いたまま演出が始まった時に、残らないようにする。照準は、構えている間は毎フレーム表示し直される）
+    /// </summary>
+    public void HideCrosshairAndMap()
+    {
+        imageCrosshair.gameObject.SetActive(false);
+        mapUI.HideMap();
     }
 
     /// <summary>

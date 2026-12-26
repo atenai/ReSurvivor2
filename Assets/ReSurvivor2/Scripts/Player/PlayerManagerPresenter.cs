@@ -41,6 +41,9 @@ public class PlayerManagerPresenter : MonoBehaviour
 	[Tooltip("カメラの揺れ")]
 	[SerializeField] CinemachineImpulseSource cinemachineImpulseSource;
 
+	[Tooltip("弾がかすめた方向だけ画面をぼかす")]
+	[SerializeField] BulletGrazeBlur bulletGrazeBlur = new BulletGrazeBlur();
+
 	void Awake()
 	{
 		//staticな変数instanceはメモリ領域は確保されていますが、初回では中身が入っていないので、中身を入れます。
@@ -109,15 +112,17 @@ public class PlayerManagerPresenter : MonoBehaviour
 	{
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunTYPEChanged += playerCharacterView.GunViewFacade.SwitchWeaponModel;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunFired += playerCharacterView.GunViewFacade.Fire;
+		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunFired += playerCharacterView.PlayFireAnimation;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunReloadStarted += playerCharacterView.GunViewFacade.ReloadStartSE;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunShellInserted += playerCharacterView.GunViewFacade.ShotGunView.ShotGunShellInsertSE;
-		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunChambered += playerCharacterView.GunViewFacade.ShotGunView.ShotGunReloadSE;
+		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunChambered += playerCharacterView.GunViewFacade.ChamberSE;
 		playerCharacterView.GunViewFacade.SwitchWeaponModel(PlayerCameraManager.SingletonInstance.GunModelFacade.GetGunTYPE);
 	}
 
 
 	void OnDestroy()
 	{
+		bulletGrazeBlur.Stop();
 		Unbind();
 	}
 
@@ -128,9 +133,10 @@ public class PlayerManagerPresenter : MonoBehaviour
 	{
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunTYPEChanged -= playerCharacterView.GunViewFacade.SwitchWeaponModel;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunFired -= playerCharacterView.GunViewFacade.Fire;
+		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunFired -= playerCharacterView.PlayFireAnimation;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunReloadStarted -= playerCharacterView.GunViewFacade.ReloadStartSE;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunShellInserted -= playerCharacterView.GunViewFacade.ShotGunView.ShotGunShellInsertSE;
-		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunChambered -= playerCharacterView.GunViewFacade.ShotGunView.ShotGunReloadSE;
+		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunChambered -= playerCharacterView.GunViewFacade.ChamberSE;
 	}
 
 	public void ResetMove()
@@ -146,12 +152,24 @@ public class PlayerManagerPresenter : MonoBehaviour
 	}
 
 	/// <summary>
+	/// プレイヤーとカメラを、同じ方向へ向ける（演出が終わった時に、進む方向を見ているようにする）
+	/// </summary>
+	/// <param name="direction">向ける方向</param>
+	public void LookInDirection(Vector3 direction)
+	{
+		//上下の向きは使わない（プレイヤーが傾かないようにする）
+		Quaternion rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(direction, Vector3.up));
+		this.transform.rotation = rotation;
+		PlayerCameraManager.SingletonInstance.SetNormalCamera(rotation);
+	}
+
+	/// <summary>
 	/// HPの初期化処理
 	/// </summary>
 	void InitHP()
 	{
-		//シーン切り替え中は無敵にする（切り替え中に死亡してゲームオーバー画面が割り込まないようにする）
-		playerModel.HP.Initialize(DamageEffect, ChangeSceneManager.SingletonInstance.GameOver, () => playerModel.UseArmorPlate((armorPlate) => playerUIView.StartTextArmorPlate(armorPlate)), HealEffect, () => SceneLoadManager.IsChangingScene);
+		//シーン切り替え中と演出の再生中は無敵にする（シーンの切り替え中や、操作できない間に死亡しないようにする）
+		playerModel.HP.Initialize(DamageEffect, ChangeSceneManager.SingletonInstance.GameOver, () => playerModel.UseArmorPlate((armorPlate) => playerUIView.StartTextArmorPlate(armorPlate)), HealEffect, () => SceneLoadManager.IsChangingScene == true || InGameManager.SingletonInstance.IsCutscenePlaying == true);
 		//シェーダーへ値を渡す（これだけでOK）
 		Shader.SetGlobalFloat("HP", PlayerModel.HP.CurrentHp / HitPoint.Max_Hp);
 	}
@@ -199,7 +217,6 @@ public class PlayerManagerPresenter : MonoBehaviour
 		Mine();
 
 		NormalMoveAnimation();
-		playerUIView.UpdateUITransform(playerModel.IsAim);
 		playerUIView.UpdateImageReload(PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.IsReloadTimeActive);
 		playerUIView.UpdateImageSideArm(PlayerCameraManager.SingletonInstance.GunModelFacade.IsSideArmDrawWindowOpen);
 		playerUIView.SetTextMagazine(PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.CurrentMagazine, PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.IsMagazineLow);
@@ -489,6 +506,9 @@ public class PlayerManagerPresenter : MonoBehaviour
 	{
 		//ボーンを曲げる際は必ずLateUpdateに書く必要がある！（これいつかメモする！）
 		playerCharacterView.UpdateAimBones(playerModel.IsAim);
+		//描画するカメラの向きが決まった後に、3DのUIの向きを合わせる
+		playerUIView.UpdateUITransform(playerModel.IsAim);
+		bulletGrazeBlur.Update(PlayerCameraManager.SingletonInstance.transform);
 	}
 
 	void OnCollisionEnter(Collision collision)
@@ -508,6 +528,15 @@ public class PlayerManagerPresenter : MonoBehaviour
 	void CameraShaker()
 	{
 		cinemachineImpulseSource.GenerateImpulse();
+	}
+
+	/// <summary>
+	/// 弾がかすめた時に、弾が飛んできた方向の画面をぼかす
+	/// </summary>
+	/// <param name="fromDirection">プレイヤーから見た、弾が飛んできた方向（ワールド座標）</param>
+	public void BlurBulletDirection(Vector3 fromDirection)
+	{
+		bulletGrazeBlur.Add(fromDirection);
 	}
 
 	/// <summary>

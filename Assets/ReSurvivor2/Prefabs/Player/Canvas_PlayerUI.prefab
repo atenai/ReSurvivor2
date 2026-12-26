@@ -1847,6 +1847,7 @@ GameObject:
   - component: {fileID: 7932259599774545155}
   - component: {fileID: 5366903531533414528}
   - component: {fileID: 5591687586437614605}
+  - component: {fileID: 3063785927126163854}
   m_Layer: 3
   m_Name: Canvas_PlayerUI
   m_TagString: Untagged
@@ -1950,6 +1951,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasPlayer: {fileID: 8456786551028744164}
+  canvasGroupPlayer: {fileID: 3063785927126163854}
   imageBG: {fileID: 578542274161758553}
   sliderHp: {fileID: 1171160645833624282}
   sliderStamina: {fileID: 4413802501588633010}
@@ -1965,6 +1967,18 @@ MonoBehaviour:
   textTimer: {fileID: 2349255284231022581}
   textNormalColor: {r: 1, g: 1, b: 1, a: 1}
   textLowColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!225 &3063785927126163854
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4559642799543623743}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &4648477664811871354
 GameObject:
   m_ObjectHideFlags: 0

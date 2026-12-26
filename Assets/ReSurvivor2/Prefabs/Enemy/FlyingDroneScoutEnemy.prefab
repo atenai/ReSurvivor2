@@ -1,0 +1,215 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5112559894068634570
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4724433592213500989}
+    m_Modifications:
+    - target: {fileID: 450740546647656571, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_Name
+      value: ReSurvivorDroneScoutModel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.137
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+--- !u!4 &1648064139515706664 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5777115261164986082, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+  m_PrefabInstance: {fileID: 5112559894068634570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4414815252224182886 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8914846007814138284, guid: 5737e2c224004c44eb3d7e468bd43a8c, type: 3}
+  m_PrefabInstance: {fileID: 5112559894068634570}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4803cd56c47524742b0600273255631b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &8242090810424240783
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 549200724540539983, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: mBehaviorSource.mTaskData.JSONSerialization
+      value: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(151.812363,-101.623779)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Repeater","NodeData":{"Offset":"(1.81236267,109.245781)"},"ID":1,"Name":"Repeater","Instant":true,"SharedIntcount":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0},"SharedBoolrepeatForever":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedBoolendOnFailure":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-4.104782,102.204315)"},"ID":2,"Name":"Sequence","Instant":true,"AbortTypeabortType":"Self","Children":[{"Type":"CanTestConditional","NodeData":{"Offset":"(-376.498322,145.543991)"},"ID":3,"Name":"Can
+        Test Conditional","Instant":true,"BooleanisTest":true},{"Type":"IsGamePlayReadyConditional","NodeData":{"Offset":"(-166.498535,154.493408)"},"ID":4,"Name":"Is
+        Game Play Ready Conditional","Instant":true},{"Type":"BehaviorDesigner.Runtime.Tasks.Selector","NodeData":{"Offset":"(0,147.33728)"},"ID":5,"Name":"Selector","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-405.750641,200.703766)"},"ID":6,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CanFlyingEnemyChaseConditional","NodeData":{"Offset":"(-405.71344,146.119339)"},"ID":7,"Name":"Can
+        Flying Enemy Chase Conditional","Instant":true},{"Type":"CanFlyingEnemyTrackingRangeConditional","NodeData":{"Offset":"(-111.308174,146.470184)"},"ID":8,"Name":"Can
+        Flying Enemy Tracking Range Conditional","Instant":true,"Singlerange":40},{"Type":"BehaviorDesigner.Runtime.Tasks.Selector","NodeData":{"Offset":"(114.515076,145.133)"},"ID":9,"Name":"Selector","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-4.438406,147.898056)"},"ID":10,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"FlyingEnemyObservePlayerAction","NodeData":{"Offset":"(0.978391647,149.0204)"},"ID":11,"Name":"Flying
+        Enemy Observe Player Action","Instant":true,"SingleminDistance":8,"SinglemaxDistance":14,"SinglemoveSpeed":3}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Selector","NodeData":{"Offset":"(154.012451,163.16037)"},"ID":12,"Name":"Selector","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-2.94067764,138.267975)"},"ID":13,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CanFlyingEnemyMovePatrolPointConditional","NodeData":{"Offset":"(-118.2092,110.539825)"},"ID":14,"Name":"Can
+        Flying Enemy Move Patrol Point Conditional","Instant":true},{"Type":"FlyingEnemyMovePatrolPointAction","NodeData":{"Offset":"(123.012268,113.59314)"},"ID":15,"Name":"Flying
+        Enemy Move Patrol Point Action","Instant":true,"SingleendPos":0.5}]}]}]}]}]},"DetachedTasks":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(2143.618,286.9574)"},"ID":16,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"FlyingEnemyRandomMoveAction1","NodeData":{"Offset":"(-84.10028,155.275391)"},"ID":17,"Name":"Flying
+        Enemy Random Move Action 1","Instant":true,"GameObjectobj":1,"SinglestopPos":0.1,"Int32xMoveRange":2,"Int32yMoveRange":2,"Int32zMoveRange":2},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(106.740517,155.13356)"},"ID":18,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(2493.615,276.9574)"},"ID":19,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"FlyingEnemySwayWaitAction1","NodeData":{"Offset":"(-47.0587158,177.717224)"},"ID":20,"Name":"Flying
+        Enemy Sway Wait Action 1","Instant":true,"GameObjectoriginPosObj":2,"GameObjecttargetPosObj":3,"SinglestopPos":0.001,"SinglexMoveRange":0.5,"SingleyMoveRange":0.5,"SinglezMoveRange":0.5},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(140,175.294128)"},"ID":21,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":0.01},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(1784.51709,291.160034)"},"ID":22,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"FlyingEnemyDynamicTrackingAction2","NodeData":{"Offset":"(-83.85449,172.232483)"},"ID":23,"Name":"Flying
+        Enemy Dynamic Tracking Action 2","Instant":true,"GameObjectobj":4,"SinglerotSpeed":2,"SinglestopPos":0.1,"SinglereTargetTime":0.5},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(100,170)"},"ID":24,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(903.649536,610.4516)"},"ID":25,"Name":"Sequence","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CanFlyingEnemyMoveForwardConditional","NodeData":{"Offset":"(-187.863174,208.456558)"},"ID":26,"Name":"Can
+        Flying Enemy Move Forward Conditional","Instant":true,"Int32checkCollisionIndex":0},{"Type":"FlyingEnemyMoveForwardAction1","NodeData":{"Offset":"(82.82782,210.199127)"},"ID":27,"Name":"Flying
+        Enemy Move Forward Action 1","Instant":true,"SinglestopPos":0.1,"GameObjectobj":5},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(285.866943,199.7287)"},"ID":28,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(849.3789,310)"},"ID":29,"Name":"Sequence","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CanFlyingEnemyRotateToDirectionPlayerConditional","NodeData":{"Offset":"(-129.1126,146.067444)"},"ID":30,"Name":"Can
+        Flying Enemy Rotate To Direction Player Conditional","Instant":true,"Int32checkCollisionIndex":3},{"Type":"FlyingEnemyRotateToDirectionPlayerAction","NodeData":{"Offset":"(121.65667,146.067474)"},"ID":31,"Name":"Flying
+        Enemy Rotate To Direction Player Action","Instant":true},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(298.777832,146.062347)"},"ID":32,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(848.8315,16.4826221)"},"ID":33,"Name":"Sequence","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CanFlyingEnemyMoveBackConditional","NodeData":{"Offset":"(-133.79425,139.620514)"},"ID":34,"Name":"Can
+        Flying Enemy Move Back Conditional","Instant":true,"Int32checkCollisionIndex":2},{"Type":"FlyingEnemyMoveBackAction1","NodeData":{"Offset":"(115.198395,140.769348)"},"ID":35,"Name":"Flying
+        Enemy Move Back Action 1","Instant":true,"SinglestopPos":0.1,"GameObjectobj":6},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(298.476868,135.155273)"},"ID":36,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}]}]}'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591948198769272564, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6477606098694973927, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_Name
+      value: FlyingDroneScoutEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8064469496346956863, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: isSelfDestruct
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8064469496346956863, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: flyingEnemyCharacterView
+      value: 
+      objectReference: {fileID: 4414815252224182886}
+    - target: {fileID: 8064469496346956863, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: mineExplosionColliderPrefab
+      value: 
+      objectReference: {fileID: 5952633979640247180, guid: 0e93821dfff422d52036bb7c3b6dd06b, type: 3}
+    - target: {fileID: 8770465991782172537, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      propertyPath: m_Name
+      value: FlyingDroneScoutEnemy
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 1808905623576055495, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3742850548741168818, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 1648064139515706664}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6477606098694973927, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8441668348364233862}
+  m_SourcePrefab: {fileID: 100100000, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+--- !u!114 &2128805883174649520 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8064469496346956863, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+  m_PrefabInstance: {fileID: 8242090810424240783}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3135874787654959976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d7754e0f3451b14ba0fa1e0f5e36f0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &3135874787654959976 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6477606098694973927, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+  m_PrefabInstance: {fileID: 8242090810424240783}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8441668348364233862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3135874787654959976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9982680ac87b804ba3455477d5cfbc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flyingEnemyPresenter: {fileID: 2128805883174649520}
+  mortarShellPrefab: {fileID: 2877887420292643539, guid: 0abde8338a5dd23418d6a5011a03751a, type: 3}
+  firstShellTime: 2
+  shellIntervalTime: 3
+  shellStartHeight: 60
+  shellStartDistance: 12
+  scatterRadius: 2
+--- !u!4 &4724433592213500989 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3742850548741168818, guid: 1e9fb7ed26d8d6b439791711123a56b3, type: 3}
+  m_PrefabInstance: {fileID: 8242090810424240783}
+  m_PrefabAsset: {fileID: 0}

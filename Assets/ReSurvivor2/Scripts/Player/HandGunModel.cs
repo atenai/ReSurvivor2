@@ -25,6 +25,9 @@ public class HandGunModel : GunModelBase
 	[Tooltip("ハンドガンのリロード時間")]
 	readonly float handGunReloadTimeDefine = 1.5f;
 
+	[Tooltip("ハンドガンのリロードを始めてから、弾を送り込む動き（左手でスライドを引いて前へ戻す）を始めるまでの時間（秒）")]
+	readonly float handGunChamberTimeDefine = 0.86f;
+
 	[Tooltip("ハンドガンのマガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）（ハンドガンは持ち替える銃がないので、すぐにリロードする）")]
 	readonly float handGunAutoReloadWaitTimeDefine = 0.0f;
 
@@ -124,7 +127,14 @@ public class HandGunModel : GunModelBase
 		}
 
 		//リロード中画像
+		float previousReloadTime = reloadCountTimer;
 		reloadCountTimer += Time.deltaTime;//リロードタイムをプラス
+
+		//弾を撃ち尽くして、スライドが後ろで止まっている時だけ、スライドを前へ戻して弾を送り込む（弾が残っている時は、スライドは前にあるまま）
+		if (currentMagazine == EmptyMagazineCount && IsReloadTimePassed(previousReloadTime, handGunChamberTimeDefine) == true)
+		{
+			NotifyChambered();
+		}
 
 		if (handGunReloadTimeDefine <= reloadCountTimer)//リロードタイムが10以上になったら
 		{
@@ -180,7 +190,12 @@ public class HandGunModel : GunModelBase
 				IEnemy enemy = hit.transform.GetComponent<IEnemy>();
 				if (enemy != null)
 				{
-					enemy.GetHitPoint().Damage(damage);
+					bool isKill = enemy.GetHitPoint().Damage(damage);
+					if (isKill == true)
+					{
+						//敵を倒した瞬間に画面のフチを光らせる
+						ScreenUIManagerPresenter.SingletonInstance.ShowKillFlash();
+					}
 				}
 
 				//着弾した物体を後ろに押す
@@ -217,6 +232,11 @@ public class HandGunModel : GunModelBase
 			}
 
 			EffectManager.SingletonInstance.ImpactEffect(hit);
+		}
+		else
+		{
+			//何にも当たらなかった弾が水面に入っていれば、水しぶきを上げる
+			EffectManager.SingletonInstance.PlayWaterImpactEffect(ray.origin, ray.GetPoint(PlayerCameraManager.SingletonInstance.RaycastRange));
 		}
 	}
 

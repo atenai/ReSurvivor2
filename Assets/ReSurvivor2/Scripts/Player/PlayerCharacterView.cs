@@ -140,6 +140,15 @@ public class PlayerCharacterView : MonoBehaviour
 	}
 
 	/// <summary>
+	/// 撃った時の、銃本体のアニメーションを始める（弾を撃った時の知らせを受け取って呼ばれる）
+	/// </summary>
+	/// <param name="gunTYPE">撃った銃の種類</param>
+	public void PlayFireAnimation(EnumManager.GunTYPE gunTYPE)
+	{
+		gunAnimationFacade.PlayFireAnimation(gunTYPE);
+	}
+
+	/// <summary>
 	/// 地雷を置く動きの段階に合わせて、地雷を置くアニメーションを動かす
 	/// </summary>
 	/// <param name="minePlacePhase">地雷を置く動きの段階</param>
