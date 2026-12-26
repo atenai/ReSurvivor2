@@ -295,6 +295,54 @@ MonoBehaviour:
   enemySpatialSetting:
     minDistance: 1.5
     maxDistance: 50
+--- !u!1 &2551517231351514041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8486680457653098914}
+  - component: {fileID: 1576105008755022126}
+  m_Layer: 0
+  m_Name: HandGunSlideSEPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8486680457653098914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2551517231351514041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5320057497165564513}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1576105008755022126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2551517231351514041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f077ad609975a749ab11c18e399104b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 8217214238848448886, guid: 21530cdb895529b4485b79348c09b6bc, type: 3}
+  playerSpatialSetting:
+    minDistance: 5
+    maxDistance: 50
 --- !u!1 &3397379584237891835
 GameObject:
   m_ObjectHideFlags: 0
@@ -584,6 +632,54 @@ MonoBehaviour:
   playerSpatialSetting:
     minDistance: 5
     maxDistance: 50
+--- !u!1 &7457761697972333316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3859493674444068218}
+  - component: {fileID: 8912476549697409481}
+  m_Layer: 0
+  m_Name: AssaultRifleBoltSEPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3859493674444068218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7457761697972333316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5320057497165564513}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8912476549697409481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7457761697972333316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9ec035701ce0be42854e967811885ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 8217214238848448886, guid: 819d84c9d5fea0541956bb30b88e5f47, type: 3}
+  playerSpatialSetting:
+    minDistance: 5
+    maxDistance: 50
 --- !u!1 &7975821016618174891
 GameObject:
   m_ObjectHideFlags: 0
@@ -678,6 +774,8 @@ Transform:
   - {fileID: 240551716402828175}
   - {fileID: 1443575963288869992}
   - {fileID: 16434974710387007}
+  - {fileID: 8486680457653098914}
+  - {fileID: 3859493674444068218}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7168354362244964980
@@ -696,9 +794,11 @@ MonoBehaviour:
   handGunShootSEPool: {fileID: 5434420519047794172}
   handGunBulletCasingSEPool: {fileID: 7397309471494743204}
   handGunReloadSEPool: {fileID: 2667691702052292538}
+  handGunSlideSEPool: {fileID: 1576105008755022126}
   assaultRifleShootSEPool: {fileID: 3098976577434010996}
   assaultRifleBulletCasingSEPool: {fileID: 7855272253474211099}
   assaultRifleReloadSEPool: {fileID: 6255249965193222303}
+  assaultRifleBoltSEPool: {fileID: 8912476549697409481}
   shotGunShootSEPool: {fileID: 2664597900110972759}
   shotGunBulletCasingSEPool: {fileID: 5805381124495327927}
   shotGunReloadSEPool: {fileID: 3438428315369706405}

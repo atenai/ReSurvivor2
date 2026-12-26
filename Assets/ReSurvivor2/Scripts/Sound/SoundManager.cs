@@ -24,6 +24,10 @@ public class SoundManager : MonoBehaviour
 	[SerializeField] HandGunReloadSEPool handGunReloadSEPool;
 	public HandGunReloadSEPool HandGunReloadSEPool => handGunReloadSEPool;
 
+	[Tooltip("ハンドガンのスライドのSE（空の銃のリロードで、スライドを前へ戻す時に鳴らす）")]
+	[SerializeField] HandGunSlideSEPool handGunSlideSEPool;
+	public HandGunSlideSEPool HandGunSlideSEPool => handGunSlideSEPool;
+
 	[SerializeField] AssaultRifleShootSEPool assaultRifleShootSEPool;
 	public AssaultRifleShootSEPool AssaultRifleShootSEPool => assaultRifleShootSEPool;
 
@@ -32,6 +36,10 @@ public class SoundManager : MonoBehaviour
 
 	[SerializeField] AssaultRifleReloadSEPool assaultRifleReloadSEPool;
 	public AssaultRifleReloadSEPool AssaultRifleReloadSEPool => assaultRifleReloadSEPool;
+
+	[Tooltip("アサルトライフルのボルトのSE（リロードで、チャージングハンドルを引いてボルトを前へ戻す時に鳴らす）")]
+	[SerializeField] AssaultRifleBoltSEPool assaultRifleBoltSEPool;
+	public AssaultRifleBoltSEPool AssaultRifleBoltSEPool => assaultRifleBoltSEPool;
 
 	[SerializeField] ShotGunShootSEPool shotGunShootSEPool;
 	public ShotGunShootSEPool ShotGunShootSEPool => shotGunShootSEPool;

@@ -112,7 +112,7 @@ public class PlayerManagerPresenter : MonoBehaviour
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunFired += playerCharacterView.PlayFireAnimation;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunReloadStarted += playerCharacterView.GunViewFacade.ReloadStartSE;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunShellInserted += playerCharacterView.GunViewFacade.ShotGunView.ShotGunShellInsertSE;
-		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunChambered += playerCharacterView.GunViewFacade.ShotGunView.ShotGunReloadSE;
+		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunChambered += playerCharacterView.GunViewFacade.ChamberSE;
 		playerCharacterView.GunViewFacade.SwitchWeaponModel(PlayerCameraManager.SingletonInstance.GunModelFacade.GetGunTYPE);
 	}
 
@@ -132,7 +132,7 @@ public class PlayerManagerPresenter : MonoBehaviour
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunFired -= playerCharacterView.PlayFireAnimation;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunReloadStarted -= playerCharacterView.GunViewFacade.ReloadStartSE;
 		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunShellInserted -= playerCharacterView.GunViewFacade.ShotGunView.ShotGunShellInsertSE;
-		PlayerCameraManager.SingletonInstance.GunModelFacade.OnShotGunChambered -= playerCharacterView.GunViewFacade.ShotGunView.ShotGunReloadSE;
+		PlayerCameraManager.SingletonInstance.GunModelFacade.OnGunChambered -= playerCharacterView.GunViewFacade.ChamberSE;
 	}
 
 	public void ResetMove()

@@ -28,6 +28,9 @@ public class AssaultRifleModel : GunModelBase
 	[Tooltip("アサルトライフルのリロード時間")]
 	readonly float assaultRifleReloadTimeDefine = 1.5f;
 
+	[Tooltip("アサルトライフルのリロードを始めてから、弾を送り込む動き（左手でチャージングハンドルを引いて前へ戻す）を始めるまでの時間（秒）")]
+	readonly float assaultRifleChamberTimeDefine = 1.02f;
+
 	[Tooltip("アサルトライフルのマガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）（この間に撃つボタンを押し直すと、ハンドガンに持ち替えて撃てる）（フルオートで撃ち続けてマガジンが空になった時は、撃つボタンを一度離してから押し直すので、ショットガンより長くする）")]
 	readonly float assaultRifleAutoReloadWaitTimeDefine = 1.0f;
 
@@ -112,7 +115,14 @@ public class AssaultRifleModel : GunModelBase
 		}
 
 		//リロード中画像
+		float previousReloadTime = reloadCountTimer;
 		reloadCountTimer += Time.deltaTime;//リロードタイムをプラス
+
+		//チャージングハンドルは、弾が残っている時のリロードでも引く
+		if (IsReloadTimePassed(previousReloadTime, assaultRifleChamberTimeDefine) == true)
+		{
+			NotifyChambered();
+		}
 
 		if (assaultRifleReloadTimeDefine <= reloadCountTimer)//リロードタイムが10以上になったら
 		{

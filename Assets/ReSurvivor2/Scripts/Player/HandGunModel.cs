@@ -25,6 +25,9 @@ public class HandGunModel : GunModelBase
 	[Tooltip("ハンドガンのリロード時間")]
 	readonly float handGunReloadTimeDefine = 1.5f;
 
+	[Tooltip("ハンドガンのリロードを始めてから、弾を送り込む動き（左手でスライドを引いて前へ戻す）を始めるまでの時間（秒）")]
+	readonly float handGunChamberTimeDefine = 0.86f;
+
 	[Tooltip("ハンドガンのマガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）（ハンドガンは持ち替える銃がないので、すぐにリロードする）")]
 	readonly float handGunAutoReloadWaitTimeDefine = 0.0f;
 
@@ -124,7 +127,14 @@ public class HandGunModel : GunModelBase
 		}
 
 		//リロード中画像
+		float previousReloadTime = reloadCountTimer;
 		reloadCountTimer += Time.deltaTime;//リロードタイムをプラス
+
+		//弾を撃ち尽くして、スライドが後ろで止まっている時だけ、スライドを前へ戻して弾を送り込む（弾が残っている時は、スライドは前にあるまま）
+		if (currentMagazine == EmptyMagazineCount && IsReloadTimePassed(previousReloadTime, handGunChamberTimeDefine) == true)
+		{
+			NotifyChambered();
+		}
 
 		if (handGunReloadTimeDefine <= reloadCountTimer)//リロードタイムが10以上になったら
 		{
