@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ポーズメニューの見た目
-/// 開いた時に、全体をフェードインしながら、左のメニューと右の操作説明を外側からスライドさせて表示する
+/// ポーズメニューの見た目（白い紙の作戦命令書）
+/// 開いた時に、全体をフェードインしながら、手前の紙を左から、後ろに重なる紙を右からスライドさせて表示する
+/// 紙が止まったら、選択中の項目のチェック欄に赤いチェックを書く
 /// ※ポーズ中はTime.timeScaleが0なので、ポーズ中も進む時間（Time.unscaledDeltaTime）で動かす
 /// </summary>
 public class PauseMenuView : MonoBehaviour
@@ -12,20 +13,20 @@ public class PauseMenuView : MonoBehaviour
 	[Header("UI")]
 	[Tooltip("ポーズメニュー全体（CanvasGroupのアルファ値でまとめてフェードする）")]
 	[SerializeField] CanvasGroup canvasGroup;
-	[Tooltip("左側のメニュー（見出しと項目）")]
-	[SerializeField] RectTransform menuColumn;
-	[Tooltip("右側の操作説明")]
-	[SerializeField] RectTransform controlsPanel;
+	[Tooltip("手前の紙（見出し・項目・操作説明は、すべてこの紙の子にする）")]
+	[SerializeField] RectTransform frontSheet;
+	[Tooltip("後ろに重なる紙")]
+	[SerializeField] RectTransform backSheet;
 	[Tooltip("メニューの項目（上から順に。ScreenUIManagerPresenterの選択番号と同じ順番）")]
 	[SerializeField] PauseMenuItem[] items;
 
 	[Header("開く時の動き")]
 	[Tooltip("フェードインとスライドにかける時間（秒）")]
 	[SerializeField] float openDuration;
-	[Tooltip("スライドする距離（左のメニューは左から、右の操作説明は右から入ってくる）")]
+	[Tooltip("スライドする距離（手前の紙は左から、後ろの紙は右から入ってくる）")]
 	[SerializeField] float slideDistance;
-	[Tooltip("右の操作説明が動き始めるまでの遅れ（秒）")]
-	[SerializeField] float controlsPanelDelay;
+	[Tooltip("後ろの紙が動き始めるまでの遅れ（秒）")]
+	[SerializeField] float backSheetDelay;
 
 	[Tooltip("開いた瞬間の時間")]
 	const float OpenStartTime = 0.0f;
@@ -41,10 +42,10 @@ public class PauseMenuView : MonoBehaviour
 	int selectedIndex = 0;
 	/// <summary>開いてからの時間（ポーズ中も進む時間）</summary>
 	float openTime = OpenStartTime;
-	/// <summary>左のメニューの、スライドし終わった時の位置</summary>
-	Vector2 menuColumnBasePosition;
-	/// <summary>右の操作説明の、スライドし終わった時の位置</summary>
-	Vector2 controlsPanelBasePosition;
+	/// <summary>手前の紙の、スライドし終わった時の位置</summary>
+	Vector2 frontSheetBasePosition;
+	/// <summary>後ろの紙の、スライドし終わった時の位置</summary>
+	Vector2 backSheetBasePosition;
 	/// <summary>スライドし終わった時の位置を覚えたか？</summary>
 	bool isBasePositionSaved = false;
 
@@ -56,8 +57,8 @@ public class PauseMenuView : MonoBehaviour
 	{
 		if (isBasePositionSaved == false)
 		{
-			menuColumnBasePosition = menuColumn.anchoredPosition;
-			controlsPanelBasePosition = controlsPanel.anchoredPosition;
+			frontSheetBasePosition = frontSheet.anchoredPosition;
+			backSheetBasePosition = backSheet.anchoredPosition;
 			isBasePositionSaved = true;
 		}
 
@@ -65,7 +66,7 @@ public class PauseMenuView : MonoBehaviour
 		openTime = OpenStartTime;
 		for (int i = 0; i < items.Length; i++)
 		{
-			items[i].SetSelectedImmediately(i == selectedIndex);
+			items[i].ClearCheckMark();
 		}
 		ApplyOpenAnimation();
 	}
@@ -88,9 +89,15 @@ public class PauseMenuView : MonoBehaviour
 		openTime = openTime + unscaledDeltaTime;
 		ApplyOpenAnimation();
 
+		//紙が止まるまでは、チェックを書かない
+		if (openTime < openDuration)
+		{
+			return;
+		}
+
 		for (int i = 0; i < items.Length; i++)
 		{
-			items[i].UpdateHighlight(i == selectedIndex, unscaledDeltaTime);
+			items[i].UpdateCheckMark(i == selectedIndex, unscaledDeltaTime);
 		}
 	}
 
@@ -99,13 +106,13 @@ public class PauseMenuView : MonoBehaviour
 	/// </summary>
 	void ApplyOpenAnimation()
 	{
-		float menuRate = EaseOut(openTime / openDuration);
-		float controlsRate = EaseOut((openTime - controlsPanelDelay) / openDuration);
+		float frontSheetRate = EaseOut(openTime / openDuration);
+		float backSheetRate = EaseOut((openTime - backSheetDelay) / openDuration);
 
-		canvasGroup.alpha = menuRate;
-		//左のメニューは左から、右の操作説明は右から、スライドし終わった位置へ入ってくる
-		menuColumn.anchoredPosition = menuColumnBasePosition + Vector2.left * slideDistance * (EndRate - menuRate);
-		controlsPanel.anchoredPosition = controlsPanelBasePosition + Vector2.right * slideDistance * (EndRate - controlsRate);
+		canvasGroup.alpha = frontSheetRate;
+		//手前の紙は左から、後ろの紙は右から、スライドし終わった位置へ入ってくる
+		frontSheet.anchoredPosition = frontSheetBasePosition + Vector2.left * slideDistance * (EndRate - frontSheetRate);
+		backSheet.anchoredPosition = backSheetBasePosition + Vector2.right * slideDistance * (EndRate - backSheetRate);
 	}
 
 	/// <summary>
