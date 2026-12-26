@@ -83,6 +83,14 @@ public class AssaultRifleView : MonoBehaviour
 	}
 
 	/// <summary>
+	/// アサルトライフルのボルトSE（リロードで、チャージングハンドルを引いてボルトを前へ戻し、弾を送り込む音として鳴らす）
+	/// </summary>
+	public void AssaultRifleBoltSE()
+	{
+		SoundManager.SingletonInstance.AssaultRifleBoltSEPool.GetGameObject(assaultRifleBulletCasingTransform);
+	}
+
+	/// <summary>
 	/// アサルトライフルの薬莢SE
 	/// </summary>
 	void AssaultRifleBulletCasingSE()

@@ -131,4 +131,24 @@ public class GunViewFacade
 				break;
 		}
 	}
+
+	/// <summary>
+	/// 弾を送り込む銃の、スライドやボルトが閉まるSEを鳴らす
+	/// </summary>
+	/// <param name="gunTYPE">弾を送り込む銃の種類</param>
+	public void ChamberSE(EnumManager.GunTYPE gunTYPE)
+	{
+		switch (gunTYPE)
+		{
+			case EnumManager.GunTYPE.HandGun:
+				handGunView.HandGunSlideSE();
+				break;
+			case EnumManager.GunTYPE.AssaultRifle:
+				assaultRifleView.AssaultRifleBoltSE();
+				break;
+			case EnumManager.GunTYPE.ShotGun:
+				shotGunView.ShotGunReloadSE();
+				break;
+		}
+	}
 }

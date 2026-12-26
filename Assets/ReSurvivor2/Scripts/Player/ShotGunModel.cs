@@ -61,18 +61,10 @@ public class ShotGunModel : GunModelBase
 	[Tooltip("1回で込める弾の数")]
 	const int ShellCountPerLoad = 1;
 
-	[Tooltip("弾が1発も入っていない時のマガジンの弾数")]
-	const int EmptyMagazineCount = 0;
-
 	/// <summary>
 	/// 弾を1発込めた時の知らせ
 	/// </summary>
 	public event UnityAction OnShellInserted;
-
-	/// <summary>
-	/// 空の銃に最後の弾まで込めて、弾を送り込んだ時の知らせ
-	/// </summary>
-	public event UnityAction OnChambered;
 
 	/// <summary>
 	/// リロードにかかる時間（秒）（込める弾の数で変わる）
@@ -185,7 +177,7 @@ public class ShotGunModel : GunModelBase
 		//空の銃に最後の弾まで込めたら、弾を送り込んだことを知らせる
 		if (loadedShellCount == shellCountToLoad && isEmptyAtReloadStart == true)
 		{
-			OnChambered?.Invoke();
+			NotifyChambered();
 		}
 	}
 

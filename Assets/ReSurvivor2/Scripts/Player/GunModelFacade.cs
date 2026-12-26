@@ -165,14 +165,14 @@ public class GunModelFacade : IReadOnlyGunModel
 	public event UnityAction<EnumManager.GunTYPE> OnGunReloadStarted;
 
 	/// <summary>
+	/// リロードで弾を送り込む時の知らせ（スライドやボルトを前へ戻す動きを始めた銃）
+	/// </summary>
+	public event UnityAction<EnumManager.GunTYPE> OnGunChambered;
+
+	/// <summary>
 	/// ショットガンに弾を1発込めた時の知らせ
 	/// </summary>
 	public event UnityAction OnShotGunShellInserted;
-
-	/// <summary>
-	/// 空のショットガンに最後の弾まで込めて、弾を送り込んだ時の知らせ
-	/// </summary>
-	public event UnityAction OnShotGunChambered;
 
 	/// <summary>
 	/// コンストラクタ
@@ -189,9 +189,9 @@ public class GunModelFacade : IReadOnlyGunModel
 			EnumManager.GunTYPE gunType = gun.GetGunType;
 			gun.OnFired += () => OnGunFired?.Invoke(gunType);
 			gun.OnReloadStarted += () => OnGunReloadStarted?.Invoke(gunType);
+			gun.OnChambered += () => OnGunChambered?.Invoke(gunType);
 		}
 		shotGunModel.OnShellInserted += () => OnShotGunShellInserted?.Invoke();
-		shotGunModel.OnChambered += () => OnShotGunChambered?.Invoke();
 	}
 
 	/// <summary>
