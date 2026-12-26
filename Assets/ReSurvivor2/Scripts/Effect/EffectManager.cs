@@ -29,6 +29,33 @@ public class EffectManager : MonoBehaviour
 	[Tooltip("岩の着弾エフェクト")]
 	[SerializeField] RockImpactEffectPool rockImpactEffectPool;
 	public RockImpactEffectPool RockImpactEffectPool => rockImpactEffectPool;
+	[Tooltip("コンクリートの着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool concreteImpactEffectPool;
+	[Tooltip("鉄（ステージの物）の着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool steelImpactEffectPool;
+	[Tooltip("レンガの着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool brickImpactEffectPool;
+	[Tooltip("アスファルトの着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool asphaltImpactEffectPool;
+	[Tooltip("タイルの着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool tileImpactEffectPool;
+	[Tooltip("ガラスの着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool glassImpactEffectPool;
+	[Tooltip("木の着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool woodImpactEffectPool;
+	[Tooltip("薄い板（合板・段ボール）の着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool plywoodImpactEffectPool;
+	[Tooltip("ぬかるみの着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool mudImpactEffectPool;
+	[Tooltip("砂の着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool sandImpactEffectPool;
+	[Tooltip("雪の着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool snowImpactEffectPool;
+	[Tooltip("水しぶき（川・海・水たまり）の着弾エフェクト")]
+	[SerializeField] SurfaceImpactEffectPool waterImpactEffectPool;
+
+	[Tooltip("弾が当たった場所の材質を調べるための表")]
+	[SerializeField] ImpactSurfaceTable impactSurfaceTable;
 
 	[Header("弾道")]
 	[Tooltip("エネミーの弾（弾道処理と弾道エフェクト）")]
@@ -69,19 +96,92 @@ public class EffectManager : MonoBehaviour
 			//Destroy(impactGameObject, 2.0f);
 			metalImpactEffectPool.GetGameObject(hit.point, Quaternion.LookRotation(hit.normal));
 		}
-		else if (hit.collider.gameObject.CompareTag("Ground"))
-		{
-			//groundImpactEffect
-			//GameObject impactGameObject = Instantiate(groundImpactEffect, hit.point, Quaternion.LookRotation(hit.normal));
-			//Destroy(impactGameObject, 2.0f);
-			groundImpactEffectPool.GetGameObject(hit.point, Quaternion.LookRotation(hit.normal));
-		}
 		else
 		{
-			//rockImpactEffect
-			//GameObject impactGameObject = Instantiate(rockImpactEffect, hit.point, Quaternion.LookRotation(hit.normal));
-			//Destroy(impactGameObject, 2.0f);
-			rockImpactEffectPool.GetGameObject(hit.point, Quaternion.LookRotation(hit.normal));
+			PlayStageImpactEffect(hit);
+		}
+	}
+
+	/// <summary>
+	/// ステージの物に当たった時の着弾エフェクト
+	/// </summary>
+	void PlayStageImpactEffect(RaycastHit hit)
+	{
+		//水の底に当たった時は、底の材質ではなく、水面に水しぶきを上げる
+		if (PlayWaterImpactEffect(PlayerCameraManager.SingletonInstance.transform.position, hit.point) == true)
+		{
+			return;
+		}
+
+		//弾が当たった場所の材質に合わせる
+		PlaySurfaceImpactEffect(impactSurfaceTable.FindSurface(hit), hit.point, Quaternion.LookRotation(hit.normal));
+	}
+
+	/// <summary>
+	/// 弾の通り道が水面に入っていれば、入った場所に水しぶきを上げる
+	/// （水には当たり判定が無く、川には底も無い。何にも当たらなかった弾も、ここで調べる）
+	/// </summary>
+	/// <param name="startPosition">弾の通り道の始まり</param>
+	/// <param name="endPosition">弾の通り道の終わり</param>
+	/// <returns>水しぶきを上げたか？</returns>
+	public bool PlayWaterImpactEffect(Vector3 startPosition, Vector3 endPosition)
+	{
+		Vector3 entryPoint;
+		if (WaterSurface.FindEntryPoint(startPosition, endPosition, out entryPoint) == false)
+		{
+			return false;
+		}
+
+		waterImpactEffectPool.GetGameObject(entryPoint, Quaternion.LookRotation(Vector3.up));
+		return true;
+	}
+
+	/// <summary>
+	/// 材質に合わせた着弾エフェクト
+	/// </summary>
+	void PlaySurfaceImpactEffect(ImpactSurface surface, Vector3 position, Quaternion rotation)
+	{
+		switch (surface)
+		{
+			case ImpactSurface.Rock:
+				rockImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Metal:
+				steelImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Soil:
+				groundImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Concrete:
+				concreteImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Brick:
+				brickImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Asphalt:
+				asphaltImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Tile:
+				tileImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Glass:
+				glassImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Wood:
+				woodImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Plywood:
+				plywoodImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Mud:
+				mudImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Sand:
+				sandImpactEffectPool.GetGameObject(position, rotation);
+				break;
+			case ImpactSurface.Snow:
+				snowImpactEffectPool.GetGameObject(position, rotation);
+				break;
 		}
 	}
 }
