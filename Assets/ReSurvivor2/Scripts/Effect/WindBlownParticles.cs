@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// 火の粉や灰など、風に乗って舞う粒（風は、強くなったり弱くなったりする）
-/// ※火元の上に置くプレハブ（FireEmbers, FlyingAsh）と、カメラのまわり一帯に舞うプレハブ（FireEmbers_Wide, FlyingAsh_Wide）で使う
+/// ※火元の上に置くプレハブ（EmberStorm, FlyingAsh）と、カメラのまわり一帯に舞うプレハブ（EmberStorm_Wide, FlyingAsh_Wide）で使う
 /// </summary>
 public class WindBlownParticles : MonoBehaviour
 {

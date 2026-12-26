@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_FX_FireEmber
+  m_Name: M_FX_EmberStormEmber
   m_Shader: {fileID: 4800000, guid: 836778ef8b1e96f46a2f9c05318527e6, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -22,22 +22,19 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - _FlakeMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+    m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _CameraFade: 0.8
-    - _CoolStart: 0.3
+    - _CameraFade: 0.6
+    - _CoolStart: 0.6
     - _Cover: 0.6
-    - _FarBrightness: 0.7
-    - _Flake: 0
-    - _Flicker: 0.55
-    - _FogRate: 0.5
-    - _Intensity: 3.6
-    - _MinPixels: 1.4
-    - _ShutterTime: 0.022
+    - _FarBrightness: 0.75
+    - _Flicker: 0.8
+    - _FogRate: 0.25
+    - _Halo: 0.5
+    - _Intensity: 6.5
+    - _MinPixels: 2.2
+    - _WrapForward: 8
+    - _WrapSize: 0
     m_Colors: []
   m_BuildTextureStacks: []
