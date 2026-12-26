@@ -41,6 +41,9 @@ public class PlayerManagerPresenter : MonoBehaviour
 	[Tooltip("カメラの揺れ")]
 	[SerializeField] CinemachineImpulseSource cinemachineImpulseSource;
 
+	[Tooltip("弾がかすめた方向だけ画面をぼかす")]
+	[SerializeField] BulletGrazeBlur bulletGrazeBlur = new BulletGrazeBlur();
+
 	void Awake()
 	{
 		//staticな変数instanceはメモリ領域は確保されていますが、初回では中身が入っていないので、中身を入れます。
@@ -119,6 +122,7 @@ public class PlayerManagerPresenter : MonoBehaviour
 
 	void OnDestroy()
 	{
+		bulletGrazeBlur.Stop();
 		Unbind();
 	}
 
@@ -504,6 +508,7 @@ public class PlayerManagerPresenter : MonoBehaviour
 		playerCharacterView.UpdateAimBones(playerModel.IsAim);
 		//描画するカメラの向きが決まった後に、3DのUIの向きを合わせる
 		playerUIView.UpdateUITransform(playerModel.IsAim);
+		bulletGrazeBlur.Update(PlayerCameraManager.SingletonInstance.transform);
 	}
 
 	void OnCollisionEnter(Collision collision)
@@ -523,6 +528,15 @@ public class PlayerManagerPresenter : MonoBehaviour
 	void CameraShaker()
 	{
 		cinemachineImpulseSource.GenerateImpulse();
+	}
+
+	/// <summary>
+	/// 弾がかすめた時に、弾が飛んできた方向の画面をぼかす
+	/// </summary>
+	/// <param name="fromDirection">プレイヤーから見た、弾が飛んできた方向（ワールド座標）</param>
+	public void BlurBulletDirection(Vector3 fromDirection)
+	{
+		bulletGrazeBlur.Add(fromDirection);
 	}
 
 	/// <summary>
