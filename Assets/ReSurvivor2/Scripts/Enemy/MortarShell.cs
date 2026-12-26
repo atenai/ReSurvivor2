@@ -11,6 +11,8 @@ public class MortarShell : MonoBehaviour
 	[SerializeField] float fallSpeed = 30.0f;
 	[Tooltip("着弾地点")]
 	Vector3 targetPosition;
+	[Tooltip("弾の後ろに残る煙の筋と火花（爆発した後も、消えるまで空に残す）")]
+	[SerializeField] ParticleSystem[] trailParticles;
 
 	[Header("爆発")]
 	[Tooltip("爆発エフェクトのプレファブ")]
@@ -79,6 +81,20 @@ public class MortarShell : MonoBehaviour
 		GameObject explosionCollider = Instantiate(explosionColliderPrefab, position, Quaternion.identity);
 		Destroy(explosionCollider, explosionColliderDestroyTime);
 
+		ReleaseTrail();
 		Destroy(this.gameObject);
+	}
+
+	/// <summary>
+	/// 煙の筋を砲弾から切り離して、砲弾が消えた後も空に残す
+	/// （新しい粒を止めるだけ。残った粒が全部消えると、パーティクルの Stop Action（Destroy）で自動で消える）
+	/// </summary>
+	void ReleaseTrail()
+	{
+		foreach (ParticleSystem trailParticle in trailParticles)
+		{
+			trailParticle.transform.SetParent(null);
+			trailParticle.Stop();
+		}
 	}
 }

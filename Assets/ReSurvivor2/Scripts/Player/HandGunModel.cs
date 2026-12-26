@@ -233,6 +233,11 @@ public class HandGunModel : GunModelBase
 
 			EffectManager.SingletonInstance.ImpactEffect(hit);
 		}
+		else
+		{
+			//何にも当たらなかった弾が水面に入っていれば、水しぶきを上げる
+			EffectManager.SingletonInstance.PlayWaterImpactEffect(ray.origin, ray.GetPoint(PlayerCameraManager.SingletonInstance.RaycastRange));
+		}
 	}
 
 	/// <summary>

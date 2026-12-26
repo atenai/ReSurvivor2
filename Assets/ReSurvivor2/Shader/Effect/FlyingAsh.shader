@@ -18,6 +18,7 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
         _FarCover("How solid an ash stays when it is thinner than that", Range(0, 1)) = 0.75
         _WrapSize("Repeats the ash around the camera in a square of this size (m, 0 = off)", Float) = 0
         _WrapForward("How far in front of the camera that square is (m)", Float) = 8
+        _NearBlur("Flakes closer than this look out of focus (m, 0 = off)", Range(0, 6)) = 0
         _CameraFade("Fades out when closer to the camera than this (m)", Range(0.05, 3)) = 0.7
     }
     SubShader
@@ -38,6 +39,7 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "WrapAroundCamera.hlsl"
 
             TEXTURE2D(_FlakeMap);
             SAMPLER(sampler_FlakeMap);
@@ -54,6 +56,7 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
                 float _ShutterTime;
                 float _MinPixels;
                 half _FarCover;
+                float _NearBlur;
                 float _CameraFade;
                 float _WrapSize;
                 float _WrapForward;
@@ -73,11 +76,12 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
             static const half FineEdge = 0.35;
             // 近くの明かりで明るくなる上限（炎のすぐ横でも、灰が火の粉のように光らないようにする）
             static const half AroundLimit = 0.55;
+            // カメラのすぐ前の灰を、どれだけ粗い絵で読んでぼかすか（ミップの段数）
+            static const half BlurMip = 5.0;
+            // ぼけた灰の、薄くなる割合（光が広がる分、向こう側が透ける）
+            static const half BlurThin = 0.4;
             // 白い灰の、濃さのむら（0 = 全部同じ白さ、1 = 燃えかすの黒まで混ざる）
             static const half ToneVariation = 0.5;
-
-            // 反対側に回る時に、急に出たり消えたりしないように、端で薄くする幅（m）
-            static const float WrapFade = 2.0;
 
             struct Attributes
             {
@@ -94,7 +98,7 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
                 float4 local : TEXCOORD0;    // 薄い灰：xy = 絵の UV、zw = 板の中の位置。細かい灰：xy = 粒の中の位置（半径が 1）、z = 線の長さの半分
                 half4 normalAndCover : TEXCOORD1; // xyz = 面の向き、w = 見える割合
                 half4 curlAndChar : TEXCOORD2;    // xyz = 反りの向き、w = 濃さ（0 = 白い灰、1 = 黒い燃えかす）
-                half3 sun : TEXCOORD3;       // 太陽の光（影の中では弱い）
+                half4 sunAndBlur : TEXCOORD3; // xyz = 太陽の光（影の中では弱い）、w = ぼけ（0 = くっきり、1 = 一番ぼける）
                 half4 aroundAndFog : TEXCOORD4;   // xyz = 近くの明かり、w = フォグ
             };
 
@@ -104,17 +108,6 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
                 float s, c;
                 sincos(angle, s, c);
                 return v * c + cross(axis, v) * s + axis * (dot(axis, v) * (1 - c));
-            }
-
-            // カメラのまわりの四角い範囲から出た灰を、反対側に回して見せる（走っても、灰の量が減らない）
-            float3 WrapAroundCamera(float3 positionWS, out half edgeFade)
-            {
-                float2 forward = -UNITY_MATRIX_V[2].xz;
-                float2 middle = GetCameraPositionWS().xz + forward * rcp(max(length(forward), 0.001)) * _WrapForward;
-                float2 offset = positionWS.xz - middle;
-                offset -= _WrapSize * round(offset / _WrapSize);
-                edgeFade = saturate((_WrapSize * 0.5 - max(abs(offset.x), abs(offset.y))) / WrapFade);
-                return float3(middle.x + offset.x, positionWS.y, middle.y + offset.y);
             }
 
             // その場所に届く太陽の光（影の中でも、明るい壁や煙から回り込む光を、少し残す）
@@ -159,7 +152,7 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
 
                 if (0 < _WrapSize)
                 {
-                    centerWS = WrapAroundCamera(centerWS, edgeFade);
+                    centerWS = WrapAroundCamera(centerWS, _WrapSize, _WrapForward, edgeFade);
                 }
 
                 if (0.5 < _Flake)
@@ -226,7 +219,8 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
                 output.positionCS = TransformWorldToHClip(positionWS);
                 half nearFade = saturate(distance(centerWS, GetCameraPositionWS()) / _CameraFade * 2 - 1);
                 output.normalAndCover.w = cover * input.color.a * nearFade * edgeFade;
-                output.sun = SunLight(centerWS);
+                half blur = 0 < _NearBlur ? saturate(1 - distance(centerWS, GetCameraPositionWS()) / _NearBlur) : 0;
+                output.sunAndBlur = half4(SunLight(centerWS), blur);
                 output.aroundAndFog = half4(AroundLight(centerWS), ComputeFogFactor(output.positionCS.z));
                 return output;
             }
@@ -241,8 +235,16 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
 
                 if (0.5 < _Flake)
                 {
-                    half3 flake = SAMPLE_TEXTURE2D(_FlakeMap, sampler_FlakeMap, input.local.xy).rgb;
-                    cover *= flake.g;
+                    half blur = input.sunAndBlur.w;
+                    half3 flake = SAMPLE_TEXTURE2D_BIAS(_FlakeMap, sampler_FlakeMap, input.local.xy, blur * BlurMip).rgb;
+                    cover *= flake.g * (1 - blur * BlurThin);
+
+                    if (0 < blur)
+                    {
+                        // 粗い絵では隣のコマがにじんでくるので、板の端に向かって消す
+                        cover *= saturate((1 - max(abs(input.local.z), abs(input.local.w))) * 4);
+                    }
+
                     half3 pale = _AshColor.rgb * (0.35 + 0.75 * flake.r);
                     half3 charred = lerp(_CharColor.rgb, _AshColor.rgb, flake.b * 0.65);
                     albedo = lerp(pale, charred, input.curlAndChar.w);
@@ -262,7 +264,7 @@ Shader "ReSurvivor2/Effect/FlyingAsh"
                     sun = lerp(_Translucency, 0.8, saturate(dot(normal, toSun) * 0.5 + 0.5));
                 }
 
-                half3 light = input.sun * sun + max(SampleSH(normal), 0) + input.aroundAndFog.xyz;
+                half3 light = input.sunAndBlur.xyz * sun + max(SampleSH(normal), 0) + input.aroundAndFog.xyz;
                 half3 color = MixFog(albedo * light * _Brightness, input.aroundAndFog.w);
                 return half4(color * cover, cover);
             }

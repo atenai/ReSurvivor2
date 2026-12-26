@@ -222,6 +222,11 @@ public class AssaultRifleModel : GunModelBase
 
 			EffectManager.SingletonInstance.ImpactEffect(hit);
 		}
+		else
+		{
+			//何にも当たらなかった弾が水面に入っていれば、水しぶきを上げる
+			EffectManager.SingletonInstance.PlayWaterImpactEffect(ray.origin, ray.GetPoint(PlayerCameraManager.SingletonInstance.RaycastRange));
+		}
 
 		//追跡開始（銃声で敵全員に気づかれる）
 		EnemyManager.SingletonInstance.ChaseByGunshot();
