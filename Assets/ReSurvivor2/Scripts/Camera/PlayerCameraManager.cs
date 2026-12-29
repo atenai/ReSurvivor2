@@ -23,19 +23,12 @@ public class PlayerCameraManager : MonoBehaviour
 
 	[Header("カメラ")]
 
-	[Tooltip("子の近距離カメラ")]
-	[SerializeField] CinemachineVirtualCamera childMainShortDistanceVirtualCamera;
-
 	[Tooltip("子の中距離カメラ")]
 	[SerializeField] CinemachineVirtualCamera childMainMidDistanceVirtualCamera;
 
 	[Tooltip("子の遠距離カメラ")]
 	[SerializeField] CinemachineVirtualCamera childMainLongDistanceVirtualCamera;
 
-	[Tooltip("近距離カメラの高優先度")]
-	int shortDistanceCameraHighPriority = 200;
-	[Tooltip("近距離カメラの通常優先度")]
-	int shortDistanceCameraNormalPriority = 50;
 	[Tooltip("遠距離カメラの高優先度")]
 	int longDistanceCameraHighPriority = 150;
 	[Tooltip("遠距離カメラの通常優先度")]
@@ -90,10 +83,23 @@ public class PlayerCameraManager : MonoBehaviour
 		set { isCinemachineActive = value; }
 	}
 
+	[Header("壁よけ")]
+	[Tooltip("カメラをさえぎる壁と見なすレイヤー（プレイヤーや敵や弾のレイヤーは入れない）")]
+	[SerializeField] LayerMask wallLayerMask;
+	[Tooltip("中距離カメラを壁の手前まで近づける処理")]
+	CameraWallAvoidance midDistanceWallAvoidance;
+	[Tooltip("遠距離カメラを壁の手前まで近づける処理")]
+	CameraWallAvoidance longDistanceWallAvoidance;
+	[Tooltip("構えている時の肩越しカメラを、壁の手前に置く処理")]
+	AimCameraWallAvoidance aimWallAvoidance;
+
 	[Header("レイキャスト")]
 	[Tooltip("レイの長さ")]
 	[SerializeField] float raycastRange = 100.0f;
 	public float RaycastRange => raycastRange;
+	[Tooltip("プレイヤーの弾が当たるレイヤー（プレイヤー自身のレイヤーは入れない。壁ぎわでカメラがプレイヤーのすぐ後ろへ来た時に、弾が自分の体に当たって止まらないようにするため）")]
+	[SerializeField] LayerMask bulletLayerMask;
+	public LayerMask BulletLayerMask => bulletLayerMask;
 	[Tooltip("スフィアレイキャストの半径")]
 	[Range(0.5f, 1.0f)] float sphereRayCastRadius = 1.0f;
 
@@ -139,6 +145,12 @@ public class PlayerCameraManager : MonoBehaviour
 		{
 			Destroy(this.gameObject);//中身がすでに入っていた場合、自身のインスタンスがくっついているゲームオブジェクトを破棄します。
 		}
+
+		//中距離カメラと遠距離カメラに、壁よけの処理を付ける
+		midDistanceWallAvoidance = new CameraWallAvoidance(childMainMidDistanceVirtualCamera, wallLayerMask);
+		longDistanceWallAvoidance = new CameraWallAvoidance(childMainLongDistanceVirtualCamera, wallLayerMask);
+		//構えている時の肩越しカメラに、壁よけの処理を付ける
+		aimWallAvoidance = new AimCameraWallAvoidance(wallLayerMask);
 
 		Load();
 	}
@@ -204,6 +216,8 @@ public class PlayerCameraManager : MonoBehaviour
 	public void AfterFixedUpdate()
 	{
 		CameraRot();
+		//回転でカメラが動いたので、壁の手前にいるかをもう一度調べる
+		CameraOcclusion();
 		UpdateIsEnemyClose();
 	}
 
@@ -233,8 +247,8 @@ public class PlayerCameraManager : MonoBehaviour
 	/// </summary>
 	void CameraAimMove()
 	{
-		//肩越しカメラ位置をプレイヤーの座標位置から計算
-		Vector3 cameraPos = PlayerManagerPresenter.SingletonInstance.transform.position + (PlayerManagerPresenter.SingletonInstance.transform.right * aimRightPos) + (Vector3.up * aimUpPos) + (this.transform.forward * aimForwardPos);
+		//肩越しカメラ位置をプレイヤーの座標位置から計算（壁がある時は、壁の手前まで近づける）
+		Vector3 cameraPos = aimWallAvoidance.GetTargetPosition(GetHeadPosition(aimUpPos), PlayerManagerPresenter.SingletonInstance.transform.right, -this.transform.forward, aimRightPos, -aimForwardPos);
 		//カメラの位置を移動させる
 		this.transform.position = Vector3.Lerp(transform.localPosition, cameraPos, PlayerManagerPresenter.SingletonInstance.PlayerModel.WeaponMoveSpeed * 10 * Time.deltaTime);
 	}
@@ -271,7 +285,7 @@ public class PlayerCameraManager : MonoBehaviour
 			Ray ray = new Ray(this.transform.position, this.transform.forward);
 			Debug.DrawRay(ray.origin, ray.direction * raycastRange, Color.red, 1.0f);
 			RaycastHit hit;
-			if (Physics.Raycast(ray, out hit, raycastRange) == true) // もしRayを投射して何らかのコライダーに衝突したら
+			if (Physics.Raycast(ray, out hit, raycastRange, bulletLayerMask) == true) // もしRayを投射して何らかのコライダーに衝突したら
 			{
 				if (hit.collider.gameObject.CompareTag("Enemy") || hit.collider.gameObject.CompareTag("FlyingEnemy") || hit.collider.gameObject.CompareTag("GroundEnemy"))//※間違ってオブジェクトの設定にレイヤーとタグを間違えるなよおれｗ
 				{
@@ -353,7 +367,7 @@ public class PlayerCameraManager : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 閉塞カメラ
+	/// 閉塞カメラ（プレイヤーとカメラの間に壁がある時に、カメラを壁の手前まで近づける）
 	/// </summary>
 	void CameraOcclusion()
 	{
@@ -362,34 +376,30 @@ public class PlayerCameraManager : MonoBehaviour
 			return;
 		}
 
+		//構えている時は、弾もこの親の位置から飛ぶので、子カメラだけでなく親ごと壁の手前へ動かす
 		if (PlayerManagerPresenter.SingletonInstance.PlayerModel.IsAim == true)
 		{
-			childMainShortDistanceVirtualCamera.Priority = shortDistanceCameraNormalPriority;
+			this.transform.position = aimWallAvoidance.GetLimitedPosition(GetHeadPosition(aimUpPos), this.transform);
+			//親がもう壁の手前にいるので、子カメラは親に付けたまま動かさない
+			midDistanceWallAvoidance.ResetCamera();
+			longDistanceWallAvoidance.ResetCamera();
 			return;
 		}
 
-		Vector3 origin = childMainMidDistanceVirtualCamera.transform.position;
-		Vector3 targetPosition = PlayerManagerPresenter.SingletonInstance.transform.position;
-		Vector3 direction = targetPosition - origin;
-		float distance = direction.magnitude;
-		if (distance <= 0.001f)
-		{
-			return;
-		}
+		//ふだんの中距離カメラと、ダッシュ中の遠距離カメラを、それぞれ壁の手前に置く
+		Vector3 head = GetHeadPosition(normalUpPos);
+		midDistanceWallAvoidance.PlaceCamera(head);
+		longDistanceWallAvoidance.PlaceCamera(head);
+	}
 
-		Ray ray = new Ray(origin, direction.normalized);
-		RaycastHit hit;
-		if (Physics.Raycast(ray, out hit, distance) == true)
-		{
-			if (IsPlayerCollider(hit.collider) == false)
-			{
-				childMainShortDistanceVirtualCamera.Priority = shortDistanceCameraHighPriority;
-				//Debug.Log("<color=cyan>カメラのオクルージョン発生</color>");
-				return;
-			}
-		}
-
-		childMainShortDistanceVirtualCamera.Priority = shortDistanceCameraNormalPriority;
+	/// <summary>
+	/// プレイヤーの頭の位置（カメラと同じ高さ）を求める
+	/// </summary>
+	/// <param name="height">足元からの高さ（m）</param>
+	/// <returns>プレイヤーの頭の位置</returns>
+	Vector3 GetHeadPosition(float height)
+	{
+		return PlayerManagerPresenter.SingletonInstance.transform.position + (Vector3.up * height);
 	}
 
 	/// <summary>

@@ -171,7 +171,7 @@ public class AssaultRifleModel : GunModelBase
 		Ray ray = new Ray(PlayerCameraManager.SingletonInstance.transform.position, direction);
 		Debug.DrawRay(ray.origin, ray.direction * PlayerCameraManager.SingletonInstance.RaycastRange, Color.red, 10.0f);
 		RaycastHit hit;
-		if (Physics.Raycast(ray, out hit, PlayerCameraManager.SingletonInstance.RaycastRange) == true) // もしRayを投射して何らかのコライダーに衝突したら
+		if (Physics.Raycast(ray, out hit, PlayerCameraManager.SingletonInstance.RaycastRange, PlayerCameraManager.SingletonInstance.BulletLayerMask) == true) // もしRayを投射して何らかのコライダーに衝突したら（BulletLayerMaskに入っていない、プレイヤー自身には当たらない）
 		{
 #if UNITY_EDITOR//Unityエディター上での処理
 			PlayerCameraManager.SingletonInstance.HitName = hit.collider.gameObject.name; // 衝突した相手オブジェクトの名前を取得
