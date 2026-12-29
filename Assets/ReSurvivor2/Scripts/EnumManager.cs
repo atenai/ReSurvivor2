@@ -99,5 +99,6 @@ public static class EnumManager
 		Stage18 = 18,
 		Stage19 = 19,
 		Stage20 = 20,
+		Stage21 = 21,
 	}
 }

@@ -31,6 +31,7 @@ Shader "ReSurvivor2/Stage11Ukraine/Water"
         _SwellSpeed("Swell speed", Range(0, 2)) = 1
         _SwellArea("Swell lifts vertices in world x min, x max, z min, z max", Vector) = (-100, 100, -100, 66)
         _SwellFade("Swell lift fade at the area border (m)", Float) = 15
+        _SwellTurn("Swell turned around the vertical (degrees, 0 = toward the Stage11 quay)", Range(-180, 180)) = 0
         _FoamMask("Hull foam distance mask", 2D) = "black" {}
         _FoamMaskRect("Hull foam mask world rectangle (x, z, size x, size z)", Vector) = (0, 0, 1, 1)
         _FoamMaskRange("Hull foam mask range (m)", Float) = 4
@@ -41,6 +42,8 @@ Shader "ReSurvivor2/Stage11Ukraine/Water"
         _FoamSpeed("Foam drift (m/s)", Float) = 0.1
         _FoamWash("Foam wash in and out", Range(0, 1)) = 0.35
         _FoamSmoothness("Foam smoothness", Range(0, 1)) = 0.35
+        _CapAmount("White caps on the crests and wind streaks in open water (0 = none)", Range(0, 1)) = 0
+        _WindAngle("Direction the wind streaks run in (degrees, 0 = world +X)", Range(-180, 180)) = 180
         [HDR] _FireColor("Fire mirror colour", Color) = (4, 1.6, 0.5, 1)
         _Fire0("Fire 0 (xyz world, w strength)", Vector) = (0, 0, 0, 0)
         _Fire1("Fire 1 (xyz world, w strength)", Vector) = (0, 0, 0, 0)
@@ -74,6 +77,7 @@ Shader "ReSurvivor2/Stage11Ukraine/Water"
         float _SwellSpeed;
         float4 _SwellArea;
         float _SwellFade;
+        float _SwellTurn;
         float4 _FoamMask_ST;
         float4 _FoamMaskRect;
         float _FoamMaskRange;
@@ -84,6 +88,8 @@ Shader "ReSurvivor2/Stage11Ukraine/Water"
         float _FoamSpeed;
         half _FoamWash;
         half _FoamSmoothness;
+        half _CapAmount;
+        float _WindAngle;
         half4 _FireColor;
         float4 _Fire0;
         float4 _Fire1;
@@ -120,7 +126,7 @@ Shader "ReSurvivor2/Stage11Ukraine/Water"
         for (int i = 0; i < SWELL_WAVE_COUNT; i++)
         {
             float4 wave = SWELL_WAVES[i];
-            float angle = radians(wave.x);
+            float angle = radians(wave.x + _SwellTurn);
             float2 direction = float2(cos(angle), sin(angle));
             float k = TWO_PI / wave.y;
             float omega = sqrt(GRAVITY * k);
@@ -209,6 +215,21 @@ Shader "ReSurvivor2/Stage11Ukraine/Water"
                 return output;
             }
 
+            // storm: torn white caps where the crests are high, and thin foam streaks drawn out along the wind (0..1)
+            half StormFoam(float2 xz, float swell, float time)
+            {
+                float angle = radians(_WindAngle);
+                float2 wind = float2(cos(angle), sin(angle));
+                float2 local = float2(dot(xz, wind), dot(xz, float2(-wind.y, wind.x)));
+                float tiling = max(_FoamTiling, 0.001);
+                local.x -= time * _SwellSpeed * 1.2;
+                half capLace = SAMPLE_TEXTURE2D(_FoamMap, sampler_FoamMap, local / (tiling * float2(1.6, 2.6))).r;
+                half capPatches = SAMPLE_TEXTURE2D(_FoamMap, sampler_FoamMap, local / (tiling * float2(5.0, 9.0))).g;
+                half caps = smoothstep(0.75, 1.75, swell + capPatches * 0.9 - 0.35) * saturate((capLace * (0.5 + capPatches) - 0.18) * 3.0);
+                half streaks = SAMPLE_TEXTURE2D(_FoamMap, sampler_FoamMap, local / (tiling * float2(9.0, 1.3))).r * capPatches;
+                return saturate(caps + saturate((streaks - 0.22) * 1.6) * 0.45);
+            }
+
             // one drifting ripple layer as a tangent-space normal (x = world X, y = world Z, z = up)
             half3 Ripple(float2 xz, float4 layer, float time)
             {
@@ -295,6 +316,11 @@ Shader "ReSurvivor2/Stage11Ukraine/Water"
                 half patches = SAMPLE_TEXTURE2D(_FoamMap, sampler_FoamMap, foamUV * 0.19 + float2(drift * 0.2, -drift * 0.3)).g;
                 half foamPattern = saturate(lace * (0.55 + 0.7 * patches));
                 half foam = saturate((foamPattern - (1.0 - edge * wash)) * 3.0 + edge * edge * edge * wash * 0.9);
+
+                if (0.0 < _CapAmount)
+                {
+                    foam = max(foam, StormFoam(xz, swell, time) * _CapAmount);
+                }
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = positionWS;
