@@ -249,7 +249,7 @@ public class PlayerManagerPresenter : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 地雷の設置
+	/// 地雷の設置（ボタンを押している間しゃがんでいき、設置にかかる時間が終わったら、ボタンを離さなくても自動で地雷を置く）
 	/// </summary>
 	void Mine()
 	{
@@ -258,33 +258,44 @@ public class PlayerManagerPresenter : MonoBehaviour
 		{
 			PlacingMine();
 		}
-
-		//離した瞬間を判定
-		if (Input.GetKeyUp(KeyCode.Alpha4) || Input.GetKeyUp(KeyCode.G) || XInputManager.SingletonInstance.XInputDPadHandler.UpUp)
+		else
 		{
-			PlacedMine();
+			//ボタンを離している間の処理（ポーズ中に離した時も、ポーズが終わった後にここを通る）
+			ReleaseMineButton();
 		}
 
 		StandUpFromMine();
 	}
 
 	/// <summary>
-	/// 地雷を設置中（ボタンを押している間、しゃがんで左手を地面へ下ろしていく）
+	/// 地雷を設置中（ボタンを押している間、しゃがんで左手を地面へ下ろしていき、設置にかかる時間が終わったら地雷を置く）
 	/// </summary>
 	void PlacingMine()
 	{
+		//地雷を置いた後は、ボタンを一度離すまで、次の地雷を置き始めない（押したままでも、続けて置いてしまわないようにする）
+		if (playerModel.IsMineButtonReleaseWait == true)
+		{
+			return;
+		}
+
 		//地雷を置いた後（置くのをやめた後）に立ち上がっている間は、次の地雷を置き始めない
 		if (playerModel.MinePlacePhase == EnumManager.MinePlacePhaseTYPE.StandUp || playerModel.MinePlacePhase == EnumManager.MinePlacePhaseTYPE.Cancel)
 		{
 			return;
 		}
 
-		//地雷を持っていない時と、リロード中と、ハンドガンに持ち替えている間と、武器を切り替えている間は、地雷を置き始めない
+		//リロード中は、地雷を置き始めない（しゃがんでいる途中でリロードが始まった時は、この後のStandUpFromMineで、置くのをやめる）
+		GunModelFacade gunModelFacade = PlayerCameraManager.SingletonInstance.GunModelFacade;
+		if (gunModelFacade.GunModelBase.IsReloadTimeActive == true)
+		{
+			return;
+		}
+
+		//地雷を持っていない時と、ハンドガンに持ち替えている間と、武器を切り替えている間は、地雷を置き始めない
 		//（リロードやハンドガンの持ち替えや武器の切り替えの上半身の動きと、しゃがむ動きが重ならないようにする）
 		if (playerModel.MinePlacePhase == EnumManager.MinePlacePhaseTYPE.None)
 		{
-			GunModelFacade gunModelFacade = PlayerCameraManager.SingletonInstance.GunModelFacade;
-			if (playerModel.CurrentMine <= 0 || gunModelFacade.GunModelBase.IsReloadTimeActive == true || gunModelFacade.IsSideArmActive == true || gunModelFacade.IsWeaponSwitching == true)
+			if (playerModel.CurrentMine <= 0 || gunModelFacade.IsSideArmActive == true || gunModelFacade.IsWeaponSwitching == true)
 			{
 				return;
 			}
@@ -292,36 +303,49 @@ public class PlayerManagerPresenter : MonoBehaviour
 
 		playerModel.MinePlacePhase = EnumManager.MinePlacePhaseTYPE.Crouch;
 		playerModel.MineSpawnCount = playerModel.MineSpawnCount + Time.deltaTime;
+
+		//設置にかかる時間が終わったら、ボタンを押したままでも、自動で地雷を置く
+		if (PlayerModel.Mine_Hold_Time <= playerModel.MineSpawnCount)
+		{
+			PlacedMine();
+			return;
+		}
+
 		playerUIView.SetMinePlacingFillAmount(playerModel.MineSpawnCount / PlayerModel.Mine_Hold_Time);
 		Debug.Log("押しているフレーム数 : " + playerModel.MineSpawnCount);
 	}
 
 	/// <summary>
-	/// 地雷を設置した（ボタンを離した）
+	/// 地雷を設置した（設置にかかる時間が終わった）
 	/// </summary>
 	void PlacedMine()
 	{
+		Debug.Log("長押し");
+		CreateMine();
+		//地雷を置いたので、立ち上がる
+		playerModel.MineSpawnCount = 0.0f;
+		playerModel.MineStandUpCount = 0.0f;
+		playerModel.MinePlacePhase = EnumManager.MinePlacePhaseTYPE.StandUp;
+		//ボタンはまだ押したままなので、一度離すまで、次の地雷を置き始めないようにする
+		playerModel.IsMineButtonReleaseWait = true;
+		playerUIView.SetMinePlacingFillAmount(0.0f);
+	}
+
+	/// <summary>
+	/// 地雷を置くボタンを離している間の処理（しゃがんでいる途中で離した時は、地雷を置くのをやめる）
+	/// </summary>
+	void ReleaseMineButton()
+	{
+		//ボタンを離したので、次に押した時は、また地雷を置けるようにする
+		playerModel.IsMineButtonReleaseWait = false;
+
 		if (playerModel.MinePlacePhase != EnumManager.MinePlacePhaseTYPE.Crouch)
 		{
 			return;
 		}
 
-		//長押しを判定
-		if (PlayerModel.Mine_Hold_Time <= playerModel.MineSpawnCount)
-		{
-			Debug.Log("長押し");
-			CreateMine();
-			//地雷を置いたので、立ち上がる
-			playerModel.MineSpawnCount = 0.0f;
-			playerModel.MineStandUpCount = 0.0f;
-			playerModel.MinePlacePhase = EnumManager.MinePlacePhaseTYPE.StandUp;
-		}
-		else
-		{
-			//長押しの途中で離したので、地雷を置くのをやめて、しゃがんだ分だけ戻す（長押しした時間を、同じ速さで0まで戻す）
-			playerModel.MinePlacePhase = EnumManager.MinePlacePhaseTYPE.Cancel;
-		}
-
+		//設置にかかる時間が終わる前に離したので、地雷を置くのをやめて、しゃがんだ分だけ戻す（押していた時間を、同じ速さで0まで戻す）
+		playerModel.MinePlacePhase = EnumManager.MinePlacePhaseTYPE.Cancel;
 		playerUIView.SetMinePlacingFillAmount(0.0f);
 	}
 
@@ -334,10 +358,8 @@ public class PlayerManagerPresenter : MonoBehaviour
 		{
 			case EnumManager.MinePlacePhaseTYPE.Crouch:
 				//しゃがんでいる途中でリロードが始まった時は、地雷を置くのをやめる
-				//（長押しを続けて手が地面に着いた後なら、手が地面に着くまでの時間だけかけて戻す）
 				if (PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.IsReloadTimeActive == true)
 				{
-					playerModel.MineSpawnCount = Mathf.Min(playerModel.MineSpawnCount, PlayerModel.Mine_Hold_Time);
 					playerModel.MinePlacePhase = EnumManager.MinePlacePhaseTYPE.Cancel;
 					playerUIView.SetMinePlacingFillAmount(0.0f);
 				}

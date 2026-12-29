@@ -164,7 +164,7 @@ public class PlayerModel
 	[Tooltip("キャラクターからの地雷の生成距離")]
 	float mineSpawnDistance = 1.0f;
 	public float MineSpawnDistance => mineSpawnDistance;
-	/// <summary>地雷を生成する際に長押しと判定する間隔、例：0.5秒なら（30フレーム ÷ 60fps = 0.5秒）に設定（60fpsの場合）</summary>
+	/// <summary>地雷を置くボタンを押し続けてから、自動で地雷を置くまでの時間（秒）、例：0.5秒なら（30フレーム ÷ 60fps = 0.5秒）に設定（60fpsの場合）</summary>
 	public static readonly float Mine_Hold_Time = 30.0f / 60.0f;
 	[Tooltip("地雷が再生成できるまでのカウント")]
 	float mineSpawnCount = 0.0f;
@@ -191,6 +191,13 @@ public class PlayerModel
 	{
 		get { return minePlacePhase; }
 		set { minePlacePhase = value; }
+	}
+	[Tooltip("地雷を置いた後、地雷を置くボタンを離すのを待っているか？（ボタンを押したままでも、次の地雷を続けて置かないようにする）")]
+	bool isMineButtonReleaseWait = false;
+	public bool IsMineButtonReleaseWait
+	{
+		get { return isMineButtonReleaseWait; }
+		set { isMineButtonReleaseWait = value; }
 	}
 	[Tooltip("地雷を置いた後、立ち上がり始めてからの時間（秒）")]
 	float mineStandUpCount = 0.0f;
