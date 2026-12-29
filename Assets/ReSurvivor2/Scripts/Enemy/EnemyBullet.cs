@@ -207,14 +207,33 @@ public class EnemyBullet : MonoBehaviour
 			return;
 		}
 
-		CheckFlyby(head, head + direction * distance);
-		head = head + direction * distance;
+		//何にも当たらなかったので、この区間の終わりまで進む
+		Vector3 nextHead = head + direction * distance;
+		CheckFlyby(head, nextHead);
+		bool isInWater = SplashWater(head, nextHead);
+		head = nextHead;
 		remainingRange = remainingRange - distance;
-		if (remainingRange <= 0.0f)
+		if (isInWater == true || remainingRange <= 0.0f)
 		{
-			//射程の終わりまで飛んだ
+			//水に入った、または射程の終わりまで飛んだ
 			isFlying = false;
 		}
+	}
+
+	/// <summary>
+	/// この区間で弾が水面に入っていれば、入った場所に水しぶきを上げる
+	/// （水には当たり判定が無く、川には底も無いので、何にも当たらなかった区間もここで調べる）
+	/// </summary>
+	/// <param name="from">区間の始まり</param>
+	/// <param name="to">区間の終わり</param>
+	/// <returns>水面に入ったか？</returns>
+	bool SplashWater(Vector3 from, Vector3 to)
+	{
+		if (EffectManager.SingletonInstance == null)
+		{
+			return false;
+		}
+		return EffectManager.SingletonInstance.PlayWaterImpactEffect(from, to);
 	}
 
 	/// <summary>
@@ -316,12 +335,15 @@ public class EnemyBullet : MonoBehaviour
 				continue;
 			}
 
-			overlapCollider = collider;
 			Ray ray = new Ray(head - direction * BacktrackDistance, direction);
-			if (collider.Raycast(ray, out hit, BacktrackDistance + BacktrackMargin) == true)
+			hasHitInfo = collider.Raycast(ray, out hit, BacktrackDistance + BacktrackMargin);
+			if (hasHitInfo == false && head != origin)
 			{
-				hasHitInfo = true;
+				//飛んでいる途中で、地面や壁や体のすれすれを通っただけなので、まだ当たっていない
+				//（ここで止めると、着弾エフェクトが出ないまま弾が消えてしまう。本当に当たる場所は、この後のレイで見つかる）
+				continue;
 			}
+			overlapCollider = collider;
 			return true;
 		}
 		return false;
@@ -355,10 +377,10 @@ public class EnemyBullet : MonoBehaviour
 		DamagePlayer(hit.collider);
 		CheckNearImpact(hit);
 
-		//着弾エフェクト
+		//着弾エフェクト（水面を通ったかを正しく調べるために、弾の発射位置も渡す）
 		if (EffectManager.SingletonInstance != null)
 		{
-			EffectManager.SingletonInstance.ImpactEffect(hit);
+			EffectManager.SingletonInstance.ImpactEffect(hit, origin);
 		}
 	}
 
