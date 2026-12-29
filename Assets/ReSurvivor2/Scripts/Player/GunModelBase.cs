@@ -53,6 +53,11 @@ public abstract class GunModelBase
 	protected abstract float AutoReloadWaitTime { get; }
 
 	/// <summary>
+	/// 1回撃つごとに、弾が近くをかすめた敵にたまる弾幕の量（決まった量までたまると、敵が制圧中になって動けなくなる）
+	/// </summary>
+	protected abstract float SuppressionPower { get; }
+
+	/// <summary>
 	/// リロードの進み具合（0がリロードの始まり、1が終わり）
 	/// </summary>
 	public float ReloadProgress => Mathf.Clamp01(reloadCountTimer / ReloadTime);
@@ -263,6 +268,30 @@ public abstract class GunModelBase
 	/// 弾を発射
 	/// </summary> 
 	protected abstract void Fire();
+
+	/// <summary>
+	/// 弾が近くをかすめた敵に、制圧の弾幕の量をためる
+	/// </summary>
+	/// <param name="direction">弾を撃った向き（長さ1）</param>
+	protected void SuppressEnemies(Vector3 direction)
+	{
+		//弾が通る線の始まり（プレイヤーの銃は、カメラの位置から弾を飛ばしている）
+		Vector3 start = PlayerCameraManager.SingletonInstance.transform.position;
+		//弾が届く距離（m）
+		float range = PlayerCameraManager.SingletonInstance.RaycastRange;
+		//弾が通る線の終わり（何にも当たらない時は、弾が届く一番遠い位置）
+		Vector3 end = start + direction * range;
+		//弾が当たった物の情報（Raycastは、線が何かに当たるとtrueを返し、当たった位置などをここに入れる）
+		RaycastHit hit;
+		if (Physics.Raycast(start, direction, out hit, range) == true)
+		{
+			//何かに当たった弾は、その先へは飛ばない
+			end = hit.point;
+		}
+
+		//弾が通った線を敵全員に知らせる（近くにいた敵にだけ、弾幕の量がたまる）
+		EnemyManager.SingletonInstance.SuppressByBullet(start, end, SuppressionPower);
+	}
 
 	/// <summary>
 	/// 弾を取得

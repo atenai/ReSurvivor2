@@ -78,6 +78,12 @@ public class GroundEnemyModel
 		set { currentGrenade = value; }
 	}
 
+	[Header("制圧")]
+	[Tooltip("制圧（弾幕を浴びせられて動けなくなる状態）")]
+	[SerializeField] Suppression suppression = new Suppression();
+	/// <summary>制圧（弾が近くをかすめたことを知らせたり、今制圧中か？を調べたりする時に使う）</summary>
+	public Suppression Suppression => suppression;
+
 	/// <summary>
 	/// リスポーンした際の初期化処理
 	/// </summary>
@@ -87,6 +93,8 @@ public class GroundEnemyModel
 		//各種パラメーターを初期化
 		InitChase();
 		InitGunMagazine();
+		//たまった弾幕の量と、制圧中の残り時間を0に戻す
+		suppression.Initialize();
 	}
 
 	/// <summary>

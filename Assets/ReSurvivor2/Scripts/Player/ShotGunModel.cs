@@ -66,6 +66,9 @@ public class ShotGunModel : GunModelBase
 	/// </summary>
 	public event UnityAction OnShellInserted;
 
+	[Tooltip("ショットガンを1回撃つごとに、弾が近くをかすめた敵にたまる弾幕の量")]
+	readonly float shotGunSuppressionPower = 3.0f;
+
 	/// <summary>
 	/// リロードにかかる時間（秒）（込める弾の数で変わる）
 	/// </summary>
@@ -75,6 +78,11 @@ public class ShotGunModel : GunModelBase
 	/// マガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）
 	/// </summary>
 	protected override float AutoReloadWaitTime => shotGunAutoReloadWaitTimeDefine;
+
+	/// <summary>
+	/// 1回撃つごとに、弾が近くをかすめた敵にたまる弾幕の量
+	/// </summary>
+	protected override float SuppressionPower => shotGunSuppressionPower;
 
 	/// <summary>
 	/// マガジンに入る弾の数
@@ -263,6 +271,9 @@ public class ShotGunModel : GunModelBase
 		//撃ったことを知らせる（マズルフラッシュ・硝煙・射撃音・薬莢の音は、知らせを受け取った見た目の側が出す）
 		NotifyFired();
 		bool isOnceShotGunHitSE = false;
+
+		//弾が近くをかすめた敵に、制圧の弾幕の量をためる（散らばる弾の真ん中の線で調べる）
+		SuppressEnemies(PlayerCameraManager.SingletonInstance.transform.forward);
 
 		for (int i = 0; i < shotGunBullet; i++)
 		{

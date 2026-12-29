@@ -119,6 +119,18 @@ public class GroundEnemyPresenter : MonoBehaviour, IEnemy
 	[Tooltip("プレイヤーとの水平距離がこれより近ければ、正面に撃つ")]
 	const float MinAimDistance = 0.01f;
 
+	[Header("制圧")]
+	[Tooltip("体の中心からこの距離（m）の中を弾が通ったら、弾がかすめたことにする")]
+	[SerializeField] float suppressedRadius = 2.0f;
+	[Tooltip("身をかがめている時の、エネミー本体のコライダーの高さ（立っている時に対する割合。0.75で1.35mになり、前に傾いた頭が全部入る）")]
+	const float CrouchHeightRate = 0.75f;
+	[Tooltip("エネミー本体のカプセルコライダー（身をかがめる時に低くする）")]
+	CapsuleCollider bodyCollider;
+	[Tooltip("立っている時の、エネミー本体のコライダーの高さ")]
+	float standColliderHeight;
+	[Tooltip("立っている時の、エネミー本体のコライダーの中心")]
+	Vector3 standColliderCenter;
+
 	/// <summary>エネミーのゲームオブジェクトを取得する</summary>
 	public GameObject GetEnemyGameObject()
 	{
@@ -157,6 +169,8 @@ public class GroundEnemyPresenter : MonoBehaviour, IEnemy
 	{
 		//Debug.Log("<color=orange>GroundEnemyクラスを初期化</color>");
 		InitSensorCollider();
+		//身をかがめた後に元の高さへ戻せるように、最初の大きさを覚えておく
+		InitBodyCollider();
 		Initialize();
 	}
 
@@ -172,6 +186,16 @@ public class GroundEnemyPresenter : MonoBehaviour, IEnemy
 			i.OnTriggerEnterEvent.AddListener(OnTriggerEnterHit);
 			i.OnTriggerExitEvent.AddListener(OnTriggerExitHit);
 		}
+	}
+
+	/// <summary>
+	/// 立っている時の、エネミー本体のコライダーの大きさを覚えておく
+	/// </summary>
+	void InitBodyCollider()
+	{
+		bodyCollider = enemyCollider.GetComponent<CapsuleCollider>();
+		standColliderHeight = bodyCollider.height;
+		standColliderCenter = bodyCollider.center;
 	}
 
 	/// <summary>
@@ -289,6 +313,9 @@ public class GroundEnemyPresenter : MonoBehaviour, IEnemy
 		}
 		Alert();
 		groundEnemyModel.ChasePlayer();
+		//制圧の時間を進めてから、頭の上の制圧中の表示（SUPPRESSED）を今の状態に合わせる
+		groundEnemyModel.Suppression.UpdateTime(Time.deltaTime);
+		SuppressedImage();
 
 #if UNITY_EDITOR
 		//デバッグ関連の処理
@@ -309,6 +336,69 @@ public class GroundEnemyPresenter : MonoBehaviour, IEnemy
 		{
 			groundEnemyUIView.Alert.gameObject.SetActive(false);
 		}
+	}
+
+	/// <summary>
+	/// 制圧中の表示・非表示（倒された敵には表示しない）
+	/// </summary>
+	void SuppressedImage()
+	{
+		//制圧中の表示を出すか？（制圧中で、まだ倒されていない時だけ表示する）
+		bool isSuppressed = groundEnemyModel.Suppression.IsSuppressed == true && groundEnemyModel.HP.IsDead == false;
+		groundEnemyUIView.Suppressed.SetActive(isSuppressed);
+	}
+
+	/// <summary>
+	/// プレイヤーの撃った弾が体の近くをかすめたら、制圧の弾幕の量をためる
+	/// </summary>
+	/// <param name="start">弾が通った線の始まり</param>
+	/// <param name="end">弾が通った線の終わり（着弾した位置）</param>
+	/// <param name="power">たまる弾幕の量</param>
+	public void SuppressByBullet(Vector3 start, Vector3 end, float power)
+	{
+		//倒された敵には、弾幕の量をためない
+		if (groundEnemyModel.HP.IsDead == true)
+		{
+			return;
+		}
+
+		//弾が通った線の上で、体の中心に一番近い位置を求める
+		//Projectは、第1引数のベクトルを第2引数の向きに投影した（真横から光を当てた影のような）ベクトルを返す
+		Vector3 bodyCenter = this.transform.position + Vector3.up * bodyCenterHeight;
+		Vector3 line = end - start;
+		Vector3 toBody = Vector3.Project(bodyCenter - start, line);
+		//線の始まりより後ろにいる敵には、かすめない
+		if (Vector3.Dot(toBody, line) <= 0.0f)
+		{
+			return;
+		}
+		//着弾した位置より先へは、弾は飛ばない（ClampMagnitudeは、ベクトルの長さを第2引数までにする）
+		Vector3 nearestPosition = start + Vector3.ClampMagnitude(toBody, line.magnitude);
+
+		//体の中心から決めた距離の中を通っていたら、かすめたことにして弾幕の量をためる
+		if (Vector3.Distance(nearestPosition, bodyCenter) <= suppressedRadius)
+		{
+			groundEnemyModel.Suppression.AddBullet(power);
+		}
+	}
+
+	/// <summary>
+	/// 身をかがめている間、エネミー本体のコライダーを低くする（足元の高さは変えない）
+	/// </summary>
+	/// <param name="isCrouch">身をかがめているか？</param>
+	public void SetCrouchCollider(bool isCrouch)
+	{
+		//これから設定するコライダーの高さ（立っている時は元の高さ、身をかがめている時は決めた割合の高さ）
+		float height = standColliderHeight;
+		if (isCrouch == true)
+		{
+			height = standColliderHeight * CrouchHeightRate;
+		}
+
+		//低くした分の半分だけ中心を下げると、コライダーの下の端の高さは変わらない
+		const float half = 0.5f;
+		bodyCollider.height = height;
+		bodyCollider.center = standColliderCenter + Vector3.down * (standColliderHeight - height) * half;
 	}
 
 	/// <summary>
