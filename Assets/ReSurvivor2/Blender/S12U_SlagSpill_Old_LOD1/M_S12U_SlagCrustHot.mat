@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_S12U_SlagCrustHot
+  m_Shader: {fileID: 4800000, guid: f89e595ce2bbdb141bab019f6e8b335d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CrustMap:
+        m_Texture: {fileID: 2800000, guid: c86975e2df2552e4eb65fb64e34d3f73, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CrustNormal:
+        m_Texture: {fileID: 2800000, guid: 5aab53552337de641a441c975bdb759a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NoiseMap:
+        m_Texture: {fileID: 2800000, guid: 2be761d1755574f4189986d6b5721b2a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Brightness: 2.2
+    - _CrustEdge: 0.07
+    - _CrustHeat: 0.18
+    - _CrustOffset: 0
+    - _CrustRim: 0.22
+    - _CrustSize: 1.6
+    - _Cull: 2
+    - _Fall: 0
+    - _FallCut: 0.8
+    - _FlowCycle: 3.2
+    - _FlowSpeed: 0
+    - _HeatOffset: 0
+    - _HeatVariation: 0.4
+    - _PlateSize: 2.6
+    - _Pulse: 0.09
+    - _SwirlSize: 2.2
+    - _WaveHeight: 0
+    m_Colors:
+    - _CrustColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _GlowTint: {r: 1, g: 1, b: 1, a: 1}
+    - _StreakSize: {r: 1.2, g: 3, b: 0, a: 0}
+  m_BuildTextureStacks: []
