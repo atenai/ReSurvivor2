@@ -25,6 +25,11 @@ public class GroundEnemyUIView : MonoBehaviour
     [SerializeField] GameObject alert;
     public GameObject Alert => alert;
 
+    [Tooltip("制圧中の表示（アイコンと「SUPPRESSED」の文字）")]
+    [SerializeField] GameObject suppressed;
+    /// <summary>制圧中の表示（GroundEnemyPresenterが、制圧中の間だけ表示する）</summary>
+    public GameObject Suppressed => suppressed;
+
     /// <summary>
     /// 常にキャンバスをメインカメラの方を向かせる
     /// </summary>

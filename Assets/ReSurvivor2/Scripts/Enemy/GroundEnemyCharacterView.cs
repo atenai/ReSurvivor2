@@ -37,6 +37,8 @@ public class GroundEnemyCharacterView : MonoBehaviour
 	const float WeaponHoldMoveSpeed = 0.8f;
 	[Tooltip("持ち替えた銃を握る向きまで回す速さ（度/秒）")]
 	const float WeaponHoldRotateSpeed = 200.0f;
+	[Tooltip("制圧中に銃を手に戻す速さの倍率（グレネードを構えている途中で制圧されると急いで身をかがめるので、普段の速さだと銃が体の後ろに取り残されて見えるため）")]
+	const float SuppressedWeaponHoldSpeedRate = 5.0f;
 	[Tooltip("銃を右手に持っている時の親（右手の骨）")]
 	Transform weaponRightHandParent;
 	[Tooltip("銃を右手に持っている時の位置（親から見た位置）")]
@@ -68,10 +70,16 @@ public class GroundEnemyCharacterView : MonoBehaviour
 	const string FireStateName = "Fire";
 	[Tooltip("アニメーターの待機・移動ステートの名前")]
 	const string IdleAndWalkStateName = "IdleAndWalk";
+	[Tooltip("アニメーターの制圧中（身をかがめる）ステートの名前")]
+	const string SuppressedStateName = "Suppressed";
+	[Tooltip("アニメーターの、制圧中か？のパラメーターの名前")]
+	const string IsSuppressedParameterName = "b_isSuppressed";
 	[Tooltip("今の射撃中の手のIKの効き具合（0でアニメーションのまま、1で目印にぴったり合わせる）")]
 	float fireHandIKWeight = 0.0f;
 	[Tooltip("今の待機・移動中の手のIKの効き具合（0でアニメーションのまま、1で銃を体から離して両手でぴったり握る）")]
 	float idleHandIKWeight = 0.0f;
+	[Tooltip("今の制圧中の左手のIKの効き具合（0でアニメーションのまま、1で銃の前側をぴったり握る）")]
+	float suppressedHandIKWeight = 0.0f;
 
 	[Header("待機・移動中の腕のめり込み対策")]
 	//※待機・移動のアニメーションは体の細いキャラクター用に作られたもので、そのままでは腕と銃が体の装備（ベストや腰のポーチ）にめり込むため、
@@ -341,9 +349,16 @@ public class GroundEnemyCharacterView : MonoBehaviour
 			targetRotation = Quaternion.identity;
 		}
 
+		//このフレームで銃を動かす時間（制圧中は倍率をかけて、速く手に戻す）
+		float moveTime = Time.deltaTime;
+		if (IsAnimatorState(SuppressedStateName) == true)
+		{
+			moveTime = Time.deltaTime * SuppressedWeaponHoldSpeedRate;
+		}
+
 		//MoveTowards・RotateTowardsは、今の値から目標の値へ、第3引数の量だけ近づけた値を返す（目標を通り越さない）
-		weaponModel.localPosition = Vector3.MoveTowards(weaponModel.localPosition, targetPosition, WeaponHoldMoveSpeed * Time.deltaTime);
-		weaponModel.localRotation = Quaternion.RotateTowards(weaponModel.localRotation, targetRotation, WeaponHoldRotateSpeed * Time.deltaTime);
+		weaponModel.localPosition = Vector3.MoveTowards(weaponModel.localPosition, targetPosition, WeaponHoldMoveSpeed * moveTime);
+		weaponModel.localRotation = Quaternion.RotateTowards(weaponModel.localRotation, targetRotation, WeaponHoldRotateSpeed * moveTime);
 	}
 
 	/// <summary>
@@ -356,6 +371,8 @@ public class GroundEnemyCharacterView : MonoBehaviour
 	{
 		fireHandIKWeight = MoveHandIKWeight(fireHandIKWeight, IsAnimatorState(FireStateName));
 		idleHandIKWeight = MoveHandIKWeight(idleHandIKWeight, IsAnimatorState(IdleAndWalkStateName));
+		//制圧中のステートの間だけ、左手で銃を握るIKの効き具合を1へ近づける
+		suppressedHandIKWeight = MoveHandIKWeight(suppressedHandIKWeight, IsAnimatorState(SuppressedStateName));
 		reloadIKWeight = MoveHandIKWeight(reloadIKWeight, IsAnimatorState(ReloadStateName));
 
 		//OnAnimatorIKが呼ばれる時点では、骨はまだIKをかける前の今のアニメーションどおりの位置にあるので、
@@ -397,12 +414,12 @@ public class GroundEnemyCharacterView : MonoBehaviour
 		animator.SetIKPosition(AvatarIKGoal.RightHand, rightHandPosition);
 		animator.SetIKRotation(AvatarIKGoal.RightHand, rightHandRotation);
 
-		//左手は、射撃中も待機・移動中も、右手から見て銃の前側を握る位置・向きに合わせる
+		//左手は、射撃中も待機・移動中も制圧中も、右手から見て銃の前側を握る位置・向きに合わせる
 		//（左手の目印は右手の目印の子なので、目印のローカルの位置・向きがそのまま「右手から見た左手の位置・向き」になる）
 		//こうすると、待機と射撃が切り替わって銃が動いている間も、左手が銃から離れない
 		Vector3 gripLeftHandPosition = rightHandPosition + rightHandRotation * leftHandGripPos.localPosition;
 		Quaternion gripLeftHandRotation = rightHandRotation * leftHandGripPos.localRotation;
-		float gripLeftHandWeight = idleHandIKWeight + fireHandIKWeight;
+		float gripLeftHandWeight = idleHandIKWeight + fireHandIKWeight + suppressedHandIKWeight;
 
 		//リロード中は、左手をリロード中の銃の前側を握る位置に合わせる
 		//（リロード用の左手の目印はweaponReloadHoldPosの子なので、目印のローカルの位置・向きがそのまま「銃から見た左手の位置・向き」になる）
@@ -574,8 +591,19 @@ public class GroundEnemyCharacterView : MonoBehaviour
 		animator.SetBool("b_isReload", false);
 		animator.SetBool("b_isRifleFire", false);
 		animator.SetBool("b_isGrenadeEquip", false);
+		//制圧中（身をかがめる）のアニメーションも止める
+		animator.SetBool(IsSuppressedParameterName, false);
 		//使われずに残っているトリガーを消す（残っていると次にグレネードを構えた瞬間に投げてしまう）
 		animator.ResetTrigger("t_isGrenadeThrow");
+	}
+
+	/// <summary>
+	/// 制圧中のアニメーション（身をかがめる）を再生する
+	/// </summary>
+	public void PlaySuppressedAnimation()
+	{
+		//アニメーターのパラメーターをオンにすると、どのステートからでも「Suppressed」に切り替わる
+		animator.SetBool(IsSuppressedParameterName, true);
 	}
 
 	/// <summary>

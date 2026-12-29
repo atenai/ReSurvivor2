@@ -31,6 +31,9 @@ public class HandGunModel : GunModelBase
 	[Tooltip("ハンドガンのマガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）（ハンドガンは持ち替える銃がないので、すぐにリロードする）")]
 	readonly float handGunAutoReloadWaitTimeDefine = 0.0f;
 
+	[Tooltip("ハンドガンを1回撃つごとに、弾が近くをかすめた敵にたまる弾幕の量")]
+	readonly float handGunSuppressionPower = 1.5f;
+
 	/// <summary>
 	/// リロードにかかる時間（秒）
 	/// </summary>
@@ -40,6 +43,11 @@ public class HandGunModel : GunModelBase
 	/// マガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）
 	/// </summary>
 	protected override float AutoReloadWaitTime => handGunAutoReloadWaitTimeDefine;
+
+	/// <summary>
+	/// 1回撃つごとに、弾が近くをかすめた敵にたまる弾幕の量
+	/// </summary>
+	protected override float SuppressionPower => handGunSuppressionPower;
 
 	/// <summary>
 	/// マガジンに入る弾の数
@@ -175,6 +183,9 @@ public class HandGunModel : GunModelBase
 	{
 		//撃ったことを知らせる（マズルフラッシュ・硝煙・射撃音・薬莢の音は、知らせを受け取った見た目の側が出す）
 		NotifyFired();
+
+		//弾が近くをかすめた敵に、制圧の弾幕の量をためる
+		SuppressEnemies(PlayerCameraManager.SingletonInstance.transform.forward);
 
 		Ray ray = new Ray(PlayerCameraManager.SingletonInstance.transform.position, PlayerCameraManager.SingletonInstance.transform.forward);
 		Debug.DrawRay(ray.origin, ray.direction * PlayerCameraManager.SingletonInstance.RaycastRange, Color.red, 10.0f);

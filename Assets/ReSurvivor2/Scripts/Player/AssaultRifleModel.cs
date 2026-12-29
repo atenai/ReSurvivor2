@@ -34,6 +34,9 @@ public class AssaultRifleModel : GunModelBase
 	[Tooltip("アサルトライフルのマガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）（この間に撃つボタンを押し直すと、ハンドガンに持ち替えて撃てる）（フルオートで撃ち続けてマガジンが空になった時は、撃つボタンを一度離してから押し直すので、ショットガンより長くする）")]
 	readonly float assaultRifleAutoReloadWaitTimeDefine = 1.0f;
 
+	[Tooltip("アサルトライフルを1回撃つごとに、弾が近くをかすめた敵にたまる弾幕の量")]
+	readonly float assaultRifleSuppressionPower = 1.0f;
+
 	/// <summary>
 	/// リロードにかかる時間（秒）
 	/// </summary>
@@ -43,6 +46,11 @@ public class AssaultRifleModel : GunModelBase
 	/// マガジンが空になってから、オートリロードを始めるまでの待ち時間（秒）
 	/// </summary>
 	protected override float AutoReloadWaitTime => assaultRifleAutoReloadWaitTimeDefine;
+
+	/// <summary>
+	/// 1回撃つごとに、弾が近くをかすめた敵にたまる弾幕の量
+	/// </summary>
+	protected override float SuppressionPower => assaultRifleSuppressionPower;
 
 	/// <summary>
 	/// マガジンに入る弾の数
@@ -167,6 +175,9 @@ public class AssaultRifleModel : GunModelBase
 		Vector3 direction = PlayerCameraManager.SingletonInstance.transform.forward;
 		direction = Quaternion.AngleAxis(UnityEngine.Random.Range(-assaultRifleRandomAngle, assaultRifleRandomAngle), PlayerCameraManager.SingletonInstance.transform.up) * direction;
 		direction = Quaternion.AngleAxis(UnityEngine.Random.Range(-assaultRifleRandomAngle, assaultRifleRandomAngle), PlayerCameraManager.SingletonInstance.transform.right) * direction;
+
+		//弾が近くをかすめた敵に、制圧の弾幕の量をためる
+		SuppressEnemies(direction);
 
 		Ray ray = new Ray(PlayerCameraManager.SingletonInstance.transform.position, direction);
 		Debug.DrawRay(ray.origin, ray.direction * PlayerCameraManager.SingletonInstance.RaycastRange, Color.red, 10.0f);

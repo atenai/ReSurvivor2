@@ -80,6 +80,32 @@ public class EnemyManager : MonoBehaviour
 	}
 
 	/// <summary>
+	/// プレイヤーの撃った弾が近くをかすめた地上敵に、制圧の弾幕の量をためる
+	/// </summary>
+	/// <param name="start">弾が通った線の始まり</param>
+	/// <param name="end">弾が通った線の終わり（着弾した位置）</param>
+	/// <param name="power">たまる弾幕の量</param>
+	public void SuppressByBullet(Vector3 start, Vector3 end, float power)
+	{
+		//敵を1体ずつ調べる（弾がかすめたか？は、それぞれの敵が自分で調べる）
+		foreach (GameObject enemy in enemies)
+		{
+			//飛行する敵・的は、倒されると消えるので数えない
+			if (enemy == null)
+			{
+				continue;
+			}
+
+			//地上敵だけが制圧される（ドローンや的には、GroundEnemyPresenterが付いていないのでnullになる）
+			GroundEnemyPresenter groundEnemy = enemy.GetComponentInChildren<GroundEnemyPresenter>();
+			if (groundEnemy != null)
+			{
+				groundEnemy.SuppressByBullet(start, end, power);
+			}
+		}
+	}
+
+	/// <summary>
 	/// プレイヤーに一番近い、警戒体制の敵を探す
 	/// </summary>
 	/// <returns>一番近い警戒体制の敵（いない時はnull）</returns>
