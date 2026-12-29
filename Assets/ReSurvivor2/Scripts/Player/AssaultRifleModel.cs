@@ -187,7 +187,7 @@ public class AssaultRifleModel : GunModelBase
 #if UNITY_EDITOR//Unityエディター上での処理
 			PlayerCameraManager.SingletonInstance.HitName = hit.collider.gameObject.name; // 衝突した相手オブジェクトの名前を取得
 #endif //終了 
-			if (hit.collider.gameObject.CompareTag("Enemy") || hit.collider.gameObject.CompareTag("FlyingEnemy") || hit.collider.gameObject.CompareTag("GroundEnemy") || hit.collider.gameObject.CompareTag("Mine") || hit.collider.gameObject.CompareTag("Grenade"))//※間違ってオブジェクトの設定にレイヤーとタグを間違えるなよおれｗ
+			if (hit.collider.gameObject.CompareTag("Enemy") || hit.collider.gameObject.CompareTag("FlyingEnemy") || hit.collider.gameObject.CompareTag("GroundEnemy") || hit.collider.gameObject.CompareTag("Mine") || hit.collider.gameObject.CompareTag("Grenade") || hit.collider.gameObject.CompareTag("ExplosiveDrum"))//※間違ってオブジェクトの設定にレイヤーとタグを間違えるなよおれｗ
 			{
 				//ダメージ
 				IEnemy enemy = hit.transform.GetComponent<IEnemy>();
@@ -228,6 +228,13 @@ public class AssaultRifleModel : GunModelBase
 				if (grenade != null)
 				{
 					grenade.Explosion();
+				}
+
+				//ドラム缶を爆破（弾が当たった物にドラム缶の部品が付いていれば、爆発させる）
+				ExplosiveDrum explosiveDrum = hit.transform.GetComponent<ExplosiveDrum>();
+				if (explosiveDrum != null)
+				{
+					explosiveDrum.Explosion();
 				}
 			}
 
