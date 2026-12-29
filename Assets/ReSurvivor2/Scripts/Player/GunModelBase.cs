@@ -281,9 +281,9 @@ public abstract class GunModelBase
 		float range = PlayerCameraManager.SingletonInstance.RaycastRange;
 		//弾が通る線の終わり（何にも当たらない時は、弾が届く一番遠い位置）
 		Vector3 end = start + direction * range;
-		//弾が当たった物の情報（Raycastは、線が何かに当たるとtrueを返し、当たった位置などをここに入れる）
+		//弾が当たった物の情報（Raycastは、線が何かに当たるとtrueを返し、当たった位置などをここに入れる。BulletLayerMaskに入っていない、プレイヤー自身には当たらない）
 		RaycastHit hit;
-		if (Physics.Raycast(start, direction, out hit, range) == true)
+		if (Physics.Raycast(start, direction, out hit, range, PlayerCameraManager.SingletonInstance.BulletLayerMask) == true)
 		{
 			//何かに当たった弾は、その先へは飛ばない
 			end = hit.point;
