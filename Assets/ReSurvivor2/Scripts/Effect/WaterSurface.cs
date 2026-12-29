@@ -8,6 +8,8 @@ public class WaterSurface : MonoBehaviour
 {
 	[Tooltip("水面の高さ（m、部品の原点から。大きさを変えた部品では、その倍率も掛かる）")]
 	[SerializeField] float surfaceHeight;
+	[Tooltip("丸い水たまりの半径（m、部品の原点から。大きさを変えた部品では、その倍率も掛かる）。0 なら丸くない水面で、部品を囲む四角の中をすべて水にする")]
+	[SerializeField] float roundRadius;
 
 	[Tooltip("今のステージにある水面")]
 	static readonly List<WaterSurface> waterSurfaces = new List<WaterSurface>();
@@ -59,6 +61,23 @@ public class WaterSurface : MonoBehaviour
 		}
 
 		entryPoint = Vector3.Lerp(startPosition, endPosition, (startPosition.y - height) / (startPosition.y - endPosition.y));
+		//丸い水たまりは、四角ではなく丸い範囲で調べる
+		if (0.0f < roundRadius)
+		{
+			return IsInRoundWater(entryPoint);
+		}
 		return bounds.min.x <= entryPoint.x && entryPoint.x <= bounds.max.x && bounds.min.z <= entryPoint.z && entryPoint.z <= bounds.max.z;
+	}
+
+	/// <summary>
+	/// 丸い水たまりの水の中か？（水たまりの部品は、まわりに土の縁があるので、四角の範囲で調べると土も水になってしまう）
+	/// </summary>
+	/// <param name="position">調べる場所</param>
+	bool IsInRoundWater(Vector3 position)
+	{
+		//部品から見た場所に直して、原点からの水平な距離を半径と比べる（部品の向きと大きさは、ここで合わせてくれる）
+		Vector3 localPosition = this.transform.InverseTransformPoint(position);
+		localPosition.y = 0.0f;
+		return localPosition.magnitude <= roundRadius;
 	}
 }

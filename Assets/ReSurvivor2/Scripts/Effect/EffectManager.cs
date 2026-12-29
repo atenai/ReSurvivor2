@@ -78,10 +78,21 @@ public class EffectManager : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 着弾エフェクト
+	/// プレイヤーの弾の着弾エフェクト（プレイヤーの弾は、カメラの位置からまっすぐ飛ぶ）
 	/// </summary> 
 	public void ImpactEffect(RaycastHit hit)
 	{
+		ImpactEffect(hit, PlayerCameraManager.SingletonInstance.transform.position);
+	}
+
+	/// <summary>
+	/// 着弾エフェクト（当たった物に合わせて出し分ける）
+	/// </summary>
+	/// <param name="hit">弾が当たった場所</param>
+	/// <param name="startPosition">弾の通り道の始まり（プレイヤーの弾はカメラの位置、敵の弾は銃口の位置）</param>
+	public void ImpactEffect(RaycastHit hit, Vector3 startPosition)
+	{
+		//敵の兵士に当たった時は、血を出す（プレイヤーに当たった時は、下の else に進んで砂ぼこりを出す）
 		if (hit.collider.gameObject.CompareTag("Enemy") || hit.collider.gameObject.CompareTag("GroundEnemy"))//※間違ってオブジェクトの設定にレイヤーとタグを間違えるなよおれｗ
 		{
 			//bloodImpactEffect
@@ -98,17 +109,19 @@ public class EffectManager : MonoBehaviour
 		}
 		else
 		{
-			PlayStageImpactEffect(hit);
+			PlayStageImpactEffect(hit, startPosition);
 		}
 	}
 
 	/// <summary>
 	/// ステージの物に当たった時の着弾エフェクト
 	/// </summary>
-	void PlayStageImpactEffect(RaycastHit hit)
+	/// <param name="hit">弾が当たった場所</param>
+	/// <param name="startPosition">弾の通り道の始まり</param>
+	void PlayStageImpactEffect(RaycastHit hit, Vector3 startPosition)
 	{
 		//水の底に当たった時は、底の材質ではなく、水面に水しぶきを上げる
-		if (PlayWaterImpactEffect(PlayerCameraManager.SingletonInstance.transform.position, hit.point) == true)
+		if (PlayWaterImpactEffect(startPosition, hit.point) == true)
 		{
 			return;
 		}
