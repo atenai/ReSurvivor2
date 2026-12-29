@@ -24,6 +24,8 @@ public class HandGunAmmo : MonoBehaviour
 	void DestroySelf()
 	{
 		ScreenUIManagerPresenter.SingletonInstance.ScreenUIView.ItemOutPutLog.OutputLog("+HandGunAmmo");
+		//アイテムをポーチにしまう音を、プレイヤーの位置で鳴らす（アイテムはこの後で消えるので、プレイヤーから鳴らす）
+		SoundManager.SingletonInstance.ItemAcquireSEPool.GetGameObject(PlayerManagerPresenter.SingletonInstance.transform);
 		Destroy(this.gameObject);
 	}
 }
