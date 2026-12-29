@@ -202,7 +202,10 @@ public class PlayerManagerPresenter : MonoBehaviour
 
 	public void AfterUpdate()
 	{
+		//構えた瞬間を見つけるために、入力を調べる前の構えの状態を覚えておく
+		bool wasAim = playerModel.IsAim;
 		playerModel.AfterUpdate();
+		PlayAimSound(wasAim);
 
 		if (Input.GetKeyDown(KeyCode.Alpha5) || Input.GetKeyDown(KeyCode.E) || Input.GetButtonDown("XInput RB"))
 		{
@@ -223,6 +226,22 @@ public class PlayerManagerPresenter : MonoBehaviour
 		playerUIView.SetTextAmmo(PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.CurrentAmmo, PlayerCameraManager.SingletonInstance.GunModelFacade.GunModelBase.IsAmmoLow);
 	}
 
+
+	/// <summary>
+	/// 銃を構えた瞬間に、持っている銃の「構える音」を1回鳴らす（構え続けている間は鳴らさない）
+	/// </summary>
+	/// <param name="wasAim">入力を調べる前に、もう構えていたか？</param>
+	void PlayAimSound(bool wasAim)
+	{
+		//もう構えていた時と、構えていない時は鳴らさない
+		if (wasAim == true || playerModel.IsAim == false)
+		{
+			return;
+		}
+
+		//武器を切り替えている間に構えた時は、これから持つ銃の音を鳴らす
+		SoundManager.SingletonInstance.AimSEPool.GetGameObject(this.transform, PlayerCameraManager.SingletonInstance.GunModelFacade.SelectedGunTYPE);
+	}
 
 	/// <summary>
 	/// 移動アニメーション（プレイヤーの状態を、プレイヤーキャラクタービューに渡す）
@@ -581,6 +600,8 @@ public class PlayerManagerPresenter : MonoBehaviour
 		//シェーダーへ値を渡す（これだけでOK）
 		Shader.SetGlobalFloat("HP", playerModel.HP.CurrentHp / HitPoint.Max_Hp);
 		playerModel.IsHpHeal = true;
+		//ベストのジッパーを閉めて、上からたたく音を、プレイヤーの位置で鳴らす
+		SoundManager.SingletonInstance.ArmorHealSEPool.GetGameObject(this.transform);
 	}
 
 	/// <summary>
@@ -598,6 +619,8 @@ public class PlayerManagerPresenter : MonoBehaviour
 	{
 		playerUIView.SliderStamina.value = (float)playerModel.Stamina.CurrentStamina / (float)Stamina.Max_Stamina;
 		playerModel.IsStaminaHeal = true;
+		//食料を食べる音を、プレイヤーの位置で鳴らす
+		SoundManager.SingletonInstance.StaminaHealSEPool.GetGameObject(this.transform);
 	}
 
 	void OnGUI()

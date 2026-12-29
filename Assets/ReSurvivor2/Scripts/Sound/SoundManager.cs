@@ -62,6 +62,26 @@ public class SoundManager : MonoBehaviour
 	[SerializeField] BulletImpactSEPool bulletImpactSEPool;
 	public BulletImpactSEPool BulletImpactSEPool => bulletImpactSEPool;
 
+	[Tooltip("アーマー回復のSE（アーマープレートを使って回復した時に鳴らす）")]
+	[SerializeField] ArmorHealSEPool armorHealSEPool;
+	/// <summary>アーマー回復のSE（アーマープレートを使って回復した時に鳴らす）</summary>
+	public ArmorHealSEPool ArmorHealSEPool => armorHealSEPool;
+
+	[Tooltip("スタミナ回復のSE（食料を食べて回復した時に鳴らす）")]
+	[SerializeField] StaminaHealSEPool staminaHealSEPool;
+	/// <summary>スタミナ回復のSE（食料を食べて回復した時に鳴らす）</summary>
+	public StaminaHealSEPool StaminaHealSEPool => staminaHealSEPool;
+
+	[Tooltip("アイテム取得のSE（アイテムを拾った時に鳴らす）")]
+	[SerializeField] ItemAcquireSEPool itemAcquireSEPool;
+	/// <summary>アイテム取得のSE（アイテムを拾った時に鳴らす）</summary>
+	public ItemAcquireSEPool ItemAcquireSEPool => itemAcquireSEPool;
+
+	[Tooltip("銃を構えた時のSE（プレイヤーが銃を構えた瞬間に鳴らす）")]
+	[SerializeField] AimSEPool aimSEPool;
+	/// <summary>銃を構えた時のSE（プレイヤーが銃を構えた瞬間に鳴らす）</summary>
+	public AimSEPool AimSEPool => aimSEPool;
+
 	void Awake()
 	{
 		//staticな変数instanceはメモリ領域は確保されていますが、初回では中身が入っていないので、中身を入れます。
