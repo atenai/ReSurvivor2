@@ -134,12 +134,12 @@ public class GunAnimationFacade
 	/// <param name="leftHand">左手の骨</param>
 	public void UpdateModels(IReadOnlyGunModel gunState, GunViewFacade gunViewFacade, Transform leftHand)
 	{
-		//リロード中のマガジンを、銃ごとに動かす（抜き取る → 左手で持つ → 差し込む）
+		//リロード中のマガジンを、銃ごとに動かす（抜き取る → 手で持つ → 差し込む）
 		float reloadAnimationTime = reloadAnimation.ReloadAnimationTime;
 		bool isReloadAnimationForward = reloadAnimation.IsReloadAnimationForward;
-		handGunAnimation.UpdateReloadMagazine(gunState.IsGunReloadTimeActive(EnumManager.GunTYPE.HandGun), reloadAnimationTime, isReloadAnimationForward, leftHand);
-		assaultRifleAnimation.UpdateReloadMagazine(gunState.IsGunReloadTimeActive(EnumManager.GunTYPE.AssaultRifle), reloadAnimationTime, isReloadAnimationForward, leftHand);
-		shotGunAnimation.UpdateReloadMagazine(gunState.IsGunReloadTimeActive(EnumManager.GunTYPE.ShotGun), reloadAnimationTime, isReloadAnimationForward, leftHand);
+		handGunAnimation.UpdateReloadMagazine(gunState.IsGunReloadTimeActive(EnumManager.GunTYPE.HandGun), reloadAnimationTime, isReloadAnimationForward);
+		assaultRifleAnimation.UpdateReloadMagazine(gunState.IsGunReloadTimeActive(EnumManager.GunTYPE.AssaultRifle), reloadAnimationTime, isReloadAnimationForward);
+		shotGunAnimation.UpdateReloadMagazine(gunState.IsGunReloadTimeActive(EnumManager.GunTYPE.ShotGun), reloadAnimationTime, isReloadAnimationForward);
 		//ハンドガンに持ち替える時の、銃のモデルを持ち替える
 		sideArmAnimation.UpdateModels(gunState, gunViewFacade, leftHand);
 		//体にしまっている銃（腰のアサルトライフル・背中のショットガン）を、移動に合わせて少しだけ揺らす

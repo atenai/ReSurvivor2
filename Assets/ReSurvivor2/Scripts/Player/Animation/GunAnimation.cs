@@ -21,12 +21,14 @@ public class GunAnimation
 	//  その間はマガジンを左手の子にして、左手と一緒に動かす
 	//  （ショットガンは、右手で腰のポーチから弾を取って装填口に込めるので、その間は弾を右手の子にする）
 	//※手の動きはリロードのアニメーションクリップに焼き込んである（マガジンを抜く瞬間・差し込む瞬間に、左手がマガジンを持つ位置に来る）
+	//※フレームレートが落ちると、抜く瞬間・差し込む瞬間より遅れて処理が動き、その時には手がもう別の場所へ動いている。
+	//  そのため、処理が動いた時の手の位置は使わずに、手に持たせる時は手の目印に、差し込む時は銃の元の位置に、直接合わせる
 	//※タイミングはどれもリロードアニメーションの再生位置（0がアニメーションの始まり、1が終わり）で決める
-	[Tooltip("リロード中に手で抜き取って差し込むマガジンのモデル（マガジンと一緒に動かす弾も入れる。ショットガンは込める弾）")]
+	[Tooltip("リロード中に手で抜き取って差し込むマガジンのモデル（1つ目はマガジン本体。2つ目からは、マガジンと一緒に動かす中の弾。ショットガンは込める弾）")]
 	[SerializeField] Transform[] magazineModels;
 	[Tooltip("手に持っている間だけ見せるか？（ショットガンの弾のように、銃に入っている時は見えない物はオンにする）")]
 	[SerializeField] bool isMagazineShownOnlyInHand;
-	[Tooltip("マガジンを手に持たせる位置・向き（手の骨の子に置いた目印。ショットガンの弾は右手）。空の場合は、抜き取った時の位置・向きのまま左手に持たせる")]
+	[Tooltip("マガジンを手に持たせる位置・向き（手の骨の子に置いた目印。ハンドガン・アサルトライフルのマガジンは左手、ショットガンの弾は右手）。マガジンのモデルの1つ目を、この目印に合わせる")]
 	[SerializeField] Transform magazineHandPos;
 	[Tooltip("左手でマガジンを抜き取るタイミング（リロードアニメーションの再生位置）。ショットガンは右手がポーチに着いて弾を取るタイミング")]
 	[SerializeField] float magazineOutTime;
@@ -34,16 +36,22 @@ public class GunAnimation
 	[Tooltip("マガジンを銃に差し込むタイミング（リロードアニメーションの再生位置）")]
 	[SerializeField] float magazineInTime;
 	public float MagazineInTime => magazineInTime;
-	[Tooltip("差し込んだマガジンを銃の元の位置まで動かす速さ（m/秒）")]
-	const float MagazineMoveSpeed = 0.8f;
-	[Tooltip("差し込んだマガジンを銃の元の向きまで回す速さ（度/秒）")]
-	const float MagazineRotateSpeed = 360.0f;
+	[Tooltip("ショットガンの弾を、手から銃の中まで動かす速さ（m/秒）")]
+	const float ShellMoveSpeed = 0.8f;
+	[Tooltip("ショットガンの弾を、銃の中での向きまで回す速さ（度/秒）")]
+	const float ShellRotateSpeed = 360.0f;
+	[Tooltip("マガジンのモデルの1つ目（マガジン本体）の番号")]
+	const int MagazineBodyIndex = 0;
 	[Tooltip("マガジンを銃に付けている時の親")]
 	Transform[] magazineParents;
 	[Tooltip("マガジンを銃に付けている時の位置（親から見た位置）")]
 	Vector3[] magazineLocalPositions;
 	[Tooltip("マガジンを銃に付けている時の向き（親から見た向き）")]
 	Quaternion[] magazineLocalRotations;
+	[Tooltip("マガジン本体から見た、それぞれのモデルの位置（m）（手に持っている間も、マガジンと中の弾の並びを崩さないために使う）")]
+	Vector3[] magazinePositionOffsets;
+	[Tooltip("マガジン本体から見た、それぞれのモデルの向き（手に持っている間も、マガジンと中の弾の並びを崩さないために使う）")]
+	Quaternion[] magazineRotationOffsets;
 	[Tooltip("マガジンを手に持っているか？")]
 	bool isMagazineInHand = false;
 
@@ -85,18 +93,28 @@ public class GunAnimation
 	public float SideArmCarryFingerCurl => sideArmCarryFingerCurl;
 
 	/// <summary>
-	/// マガジンを銃に付けている時の親・位置・向きを覚えておく（差し込む時に元に戻すため）
+	/// マガジンを銃に付けている時の親・位置・向きと、マガジン本体と中の弾の並びを覚えておく（差し込む時に元に戻すためと、手に持たせる時に並びを保つため）
 	/// </summary>
 	public void Initialize()
 	{
 		magazineParents = new Transform[magazineModels.Length];
 		magazineLocalPositions = new Vector3[magazineModels.Length];
 		magazineLocalRotations = new Quaternion[magazineModels.Length];
+		magazinePositionOffsets = new Vector3[magazineModels.Length];
+		magazineRotationOffsets = new Quaternion[magazineModels.Length];
 		for (int i = 0; i < magazineModels.Length; i++)
 		{
+			//銃に付けている時の親・位置・向き
 			magazineParents[i] = magazineModels[i].parent;
 			magazineLocalPositions[i] = magazineModels[i].localPosition;
 			magazineLocalRotations[i] = magazineModels[i].localRotation;
+
+			//マガジン本体から見た位置・向き
+			//※Quaternion.Inverseは、逆向きの回転を返す（ワールドでの向きを、マガジン本体から見た向きに直すのに使う）
+			Transform magazineBody = magazineModels[MagazineBodyIndex];
+			Quaternion worldToMagazineBody = Quaternion.Inverse(magazineBody.rotation);
+			magazinePositionOffsets[i] = worldToMagazineBody * (magazineModels[i].position - magazineBody.position);
+			magazineRotationOffsets[i] = worldToMagazineBody * magazineModels[i].rotation;
 		}
 	}
 
@@ -106,50 +124,42 @@ public class GunAnimation
 	/// <param name="isReloadTimeActive">この銃がリロード中か？</param>
 	/// <param name="reloadAnimationTime">リロードアニメーションの再生位置（0がアニメーションの始まり、1が終わり）</param>
 	/// <param name="isReloadAnimationForward">リロードアニメーションを前へ進めているか？（巻き戻している間はfalse）</param>
-	/// <param name="hand_l">左手の骨</param>
-	public void UpdateReloadMagazine(bool isReloadTimeActive, float reloadAnimationTime, bool isReloadAnimationForward, Transform hand_l)
+	public void UpdateReloadMagazine(bool isReloadTimeActive, float reloadAnimationTime, bool isReloadAnimationForward)
 	{
 		//アニメーションを巻き戻している間（ショットガンが次の弾を取りにポーチへ戻る間）は、手に何も持たない
 		bool isMagazineOut = isReloadTimeActive == true && isReloadAnimationForward == true && magazineOutTime <= reloadAnimationTime && reloadAnimationTime < magazineInTime;
 		if (isMagazineOut == true && isMagazineInHand == false)
 		{
-			TakeOutMagazine(hand_l);
+			TakeOutMagazine();
 		}
 		else if (isMagazineOut == false && isMagazineInHand == true)
 		{
 			PutInMagazine();
 		}
 
-		MoveMagazineToGun();
+		MoveShellIntoGun();
 	}
 
 	/// <summary>
 	/// マガジンを銃から抜き取って手に持たせる（ショットガンの弾は、ポーチから取って右手に持たせる）
+	/// ※フレームレートが落ちて遅れて呼ばれても、いつも同じ持ち方になるように、呼ばれた時のマガジンの位置・向きは使わずに、手の目印に合わせる
 	/// </summary>
-	/// <param name="hand_l">左手の骨</param>
-	void TakeOutMagazine(Transform hand_l)
+	void TakeOutMagazine()
 	{
 		isMagazineInHand = true;
-		foreach (Transform magazineModel in magazineModels)
+		for (int i = 0; i < magazineModels.Length; i++)
 		{
-			if (magazineHandPos != null)
-			{
-				//手に持たせる目印の位置・向きで持たせる
-				magazineModel.SetParent(magazineHandPos, false);
-				magazineModel.localPosition = Vector3.zero;
-				magazineModel.localRotation = Quaternion.identity;
-			}
-			else
-			{
-				//抜き取った時の位置・向きのまま左手の子にする（以後は左手と一緒に動く）
-				magazineModel.SetParent(hand_l, true);
-			}
-			magazineModel.gameObject.SetActive(true);
+			//手の目印の子にする（以後は手と一緒に動く）
+			magazineModels[i].SetParent(magazineHandPos, true);
+			//マガジン本体を目印にぴったり合わせて、中の弾は、マガジン本体との並びを保って置く
+			magazineModels[i].localPosition = magazinePositionOffsets[i];
+			magazineModels[i].localRotation = magazineRotationOffsets[i];
+			magazineModels[i].gameObject.SetActive(true);
 		}
 	}
 
 	/// <summary>
-	/// 手に持っているマガジンを銃に差し込む（銃の子に戻す。元の位置へはMoveMagazineToGunで少しずつ動かす）
+	/// 手に持っているマガジンを銃に差し込む（銃の子に戻して、銃の元の位置・向きに付ける。ショットガンの弾は、MoveShellIntoGunで少しずつ銃の中へ動かす）
 	/// </summary>
 	void PutInMagazine()
 	{
@@ -157,25 +167,34 @@ public class GunAnimation
 		for (int i = 0; i < magazineModels.Length; i++)
 		{
 			magazineModels[i].SetParent(magazineParents[i], true);
+			//マガジンは、差し込む瞬間に手が銃の元の位置まで運んでいるので、銃の元の位置・向きにそのまま付ける
+			//（フレームレートが落ちて遅れて呼ばれると、手はもう銃から離れているので、手の位置から少しずつ動かすと、マガジンが宙に浮いて見えてしまう）
+			if (isMagazineShownOnlyInHand == false)
+			{
+				magazineModels[i].localPosition = magazineLocalPositions[i];
+				magazineModels[i].localRotation = magazineLocalRotations[i];
+			}
 		}
 	}
 
 	/// <summary>
-	/// 差し込んだマガジンを銃の元の位置・向きまで動かす（手の位置と元の位置のずれを、差し込む動きに見せる）
+	/// ショットガンに込めた弾を、手の位置から銃の中まで少しずつ動かして、中まで入ったら隠す（装填口に押し込む動きに見せる）
+	/// ※マガジンは、差し込んだ時に銃の元の位置に付け終わっているので、何もしない
 	/// </summary>
-	void MoveMagazineToGun()
+	void MoveShellIntoGun()
 	{
-		if (isMagazineInHand == true)
+		if (isMagazineInHand == true || isMagazineShownOnlyInHand == false)
 		{
 			return;
 		}
 
 		for (int i = 0; i < magazineModels.Length; i++)
 		{
-			magazineModels[i].localPosition = Vector3.MoveTowards(magazineModels[i].localPosition, magazineLocalPositions[i], MagazineMoveSpeed * Time.deltaTime);
-			magazineModels[i].localRotation = Quaternion.RotateTowards(magazineModels[i].localRotation, magazineLocalRotations[i], MagazineRotateSpeed * Time.deltaTime);
-			//銃に入っている時は見えない物は、元の位置まで入ったら隠す
-			if (isMagazineShownOnlyInHand == true && magazineModels[i].localPosition == magazineLocalPositions[i])
+			//※MoveTowards・RotateTowardsは、目標を通り過ぎないように、決めた量だけ目標へ近づけた位置・向きを返す
+			magazineModels[i].localPosition = Vector3.MoveTowards(magazineModels[i].localPosition, magazineLocalPositions[i], ShellMoveSpeed * Time.deltaTime);
+			magazineModels[i].localRotation = Quaternion.RotateTowards(magazineModels[i].localRotation, magazineLocalRotations[i], ShellRotateSpeed * Time.deltaTime);
+			//銃の中まで入ったら隠す
+			if (magazineModels[i].localPosition == magazineLocalPositions[i])
 			{
 				magazineModels[i].gameObject.SetActive(false);
 			}
