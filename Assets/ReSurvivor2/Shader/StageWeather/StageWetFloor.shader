@@ -2,13 +2,15 @@
 // - Drawn on a thin mesh just above the ground, after the opaque things: it darkens the ground and adds the mirror picture.
 // - Nothing is rendered twice: every sign is a rectangle and every lamp a ball in the material (_Sign.., _Lamp..), and the
 //   mirrored view ray of each pixel is tested against them. So signs outside the screen are mirrored as well.
+// - Lamps 0 and 1 may be big far lights (Stage21: the burning oil tank). The alpha of the water picture says from where on the
+//   ground they are seen, so that they are not mirrored through a building. A picture without alpha shows them everywhere.
 // - Rough film: water beads tilt the ray, which breaks the signs into thousands of glints. Puddles: only the rings of the
 //   rain drops tilt it, so the letters can be read. Further away both turn into long upright streaks of colour.
 Shader "ReSurvivor2/StageWetFloor"
 {
     Properties
     {
-        [NoScaleOffset] _WetMask("Water: R film, G puddles, B open to the rain", 2D) = "white" {}
+        [NoScaleOffset] _WetMask("Water: R film, G puddles, B open to the rain, A sees lamps 0 and 1", 2D) = "white" {}
         _WetRect("Area of the water picture: x min, z min, 1 / width, 1 / depth", Vector) = (0, 0, 0.01, 0.01)
         [NoScaleOffset] _SignAtlas("Pictures of the signs (4 columns, 16 rows)", 2D) = "white" {}
         [NoScaleOffset][Normal] _BeadNormal("Water beads normal", 2D) = "bump" {}
@@ -402,8 +404,8 @@ Shader "ReSurvivor2/StageWetFloor"
                 light += SignLight(positionWS, ray, blur, _SignA9, _SignB9, _SignC9) * Shown(_SignD9, border);
                 light += SignLight(positionWS, ray, blur, _SignA10, _SignB10, _SignC10) * Shown(_SignD10, border);
                 light += SignLight(positionWS, ray, blur, _SignA11, _SignB11, _SignC11) * Shown(_SignD11, border);
-                light += LampLight(positionWS, ray, blur.y, _LampA0, _LampB0) * Shown(_LampC0, border);
-                light += LampLight(positionWS, ray, blur.y, _LampA1, _LampB1) * Shown(_LampC1, border);
+                light += LampLight(positionWS, ray, blur.y, _LampA0, _LampB0) * Shown(_LampC0, border) * water.a;
+                light += LampLight(positionWS, ray, blur.y, _LampA1, _LampB1) * Shown(_LampC1, border) * water.a;
                 light += LampLight(positionWS, ray, blur.y, _LampA2, _LampB2) * Shown(_LampC2, border);
                 light += LampLight(positionWS, ray, blur.y, _LampA3, _LampB3) * Shown(_LampC3, border);
                 light += LampLight(positionWS, ray, blur.y, _LampA4, _LampB4) * Shown(_LampC4, border);
