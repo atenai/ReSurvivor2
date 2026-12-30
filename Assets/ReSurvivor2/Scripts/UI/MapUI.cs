@@ -406,6 +406,15 @@ public class MapUI : MonoBehaviour
 	}
 
 	/// <summary>
+	/// 現在地のエリアを取得（コンピューターのメール画面が、今いるエリアの名前を出すのに使う）
+	/// </summary>
+	/// <returns>現在地のエリア（マップにないステージは null）</returns>
+	public AreaNode GetCurrentAreaNode()
+	{
+		return GetAreaNode(currentStageNumber);
+	}
+
+	/// <summary>
 	/// 2つのエリアをつなぐ道を取得
 	/// </summary>
 	/// <param name="stageNumber1">ステージ番号（片方）</param>
