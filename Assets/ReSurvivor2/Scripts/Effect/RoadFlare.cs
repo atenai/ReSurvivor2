@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 /// 発煙筒
 /// 地面に置かれた筒の先が赤く燃えて、炎・火花・赤い煙を出し、まわりを赤く照らす。カメラのレンズにも赤い光が映る
 /// プレファブを地面の位置に Instantiate するだけで、点火から燃え尽きて消えるまで自動で動く（筒の先は、プレファブの前の向き）
+/// ステージに置いて使う時は、RoadFlareAlwaysBurning プレファブを使う（isAlwaysBurning がオンなので、始めから燃えていて、ずっと燃え続ける）
 /// </summary>
 public class RoadFlare : MonoBehaviour
 {
@@ -25,6 +26,12 @@ public class RoadFlare : MonoBehaviour
 		/// <summary>地面に沈んで消える</summary>
 		Sink,
 	}
+
+	[Header("ずっと燃え続ける（ステージに置いて使う時）")]
+	[Tooltip("ずっと燃え続けるかどうか（オン = 始めから燃えていて、燃え尽きない。オフ = 点火から消えるまで自動で進む）")]
+	[SerializeField] bool isAlwaysBurning = false;
+	[Tooltip("ずっと燃え続ける時の、燃えた割合（0 = 点火した時、1 = 燃え尽きた時。紙の筒の短さと、灰の跡の濃さが決まる）")]
+	[SerializeField] float alwaysBurningBurnRate = 0.4f;
 
 	[Header("時間")]
 	[Tooltip("点火してから、いちばん明るくなるまでの時間（秒）")]
@@ -154,6 +161,8 @@ public class RoadFlare : MonoBehaviour
 	const float SinkTime = 1.5f;
 	[Tooltip("地面に沈む速さ（m/秒）")]
 	const float SinkSpeed = 0.05f;
+	[Tooltip("ずっと燃え続ける時に、始めに進めておく煙の時間（秒）。ステージに入った時から、煙が上まで立ちのぼっているようにする")]
+	const float SmokePrewarmTime = 6.0f;
 
 	void Start()
 	{
@@ -171,12 +180,40 @@ public class RoadFlare : MonoBehaviour
 		float sunIntensity = RenderSettings.sun == null ? 0.0f : RenderSettings.sun.intensity;
 		smokeAmbientRate = Mathf.Lerp(noSunSmokeAmbientRate, 1.0f, Mathf.InverseLerp(0.0f, enoughSunIntensity, sunIntensity));
 
-		//点火する前の見た目にしてから、火花と音を出す
+		if (isAlwaysBurning)
+		{
+			StartAlwaysBurning();
+		}
+		else
+		{
+			StartIgnite();
+		}
+	}
+
+	/// <summary>
+	/// 点火から始める：点火する前の見た目にしてから、火花と音を出す
+	/// </summary>
+	void StartIgnite()
+	{
 		ApplyBurnRate(0.0f);
 		ApplyPower(0.0f);
 		igniteParticle.Play();
 		burnParticle.Play();
 		igniteAudio.Play();
+		burnAudio.Play();
+	}
+
+	/// <summary>
+	/// 燃えている所から始める：点火の火花と音は出さず、煙がもう立ちのぼっている見た目にする
+	/// </summary>
+	void StartAlwaysBurning()
+	{
+		ApplyBurnRate(alwaysBurningBurnRate);
+		ChangeState(FlareState.Burn);
+
+		//Simulate は、パーティクルの時間を一気に進める。進めた後は止まっているので、Play で続きを動かす
+		burnParticle.Simulate(SmokePrewarmTime);
+		burnParticle.Play();
 		burnAudio.Play();
 	}
 
@@ -235,6 +272,13 @@ public class RoadFlare : MonoBehaviour
 	/// </summary>
 	void UpdateBurn()
 	{
+		//ずっと燃え続ける時は、ちらつくだけ。筒は短くならず、燃え尽きる状態へも進まない
+		if (isAlwaysBurning)
+		{
+			ApplyPower(GetFlicker(flickerStrength));
+			return;
+		}
+
 		ApplyBurnRate(Mathf.Clamp01(stateElapsedTime / burnTime));
 		ApplyPower(GetFlicker(flickerStrength));
 
