@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_S11U_WetFloor_D
+  m_Shader: {fileID: 4800000, guid: 9af2ea2ad78d6724aa0b08578c0a256a, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BeadNormal:
+        m_Texture: {fileID: 2800000, guid: b4b1884b8c32fb245a31888c8de4394a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NeonMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SignAtlas:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WetMask:
+        m_Texture: {fileID: 2800000, guid: 84b3e802da8ce3bd7d222c32c6aa6f85, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BeadTilt: 0.36
+    - _Darken: 0.5
+    - _Gain: 1
+    - _Glints: 2.4
+    - _Halo: 0
+    - _Spill: 0
+    - _ZoneFade: 5
+    m_Colors:
+    - _BeadSize: {r: 1.1, g: 3.2, b: 0, a: 0}
+    - _FilmBlur: {r: 0.05, g: 0.2, b: 0, a: 0}
+    - _LampA0: {r: 511.4416, g: 262.2246, b: 399.582, a: 24}
+    - _LampA1: {r: 0, g: 0, b: 0, a: 0}
+    - _LampA2: {r: 12.2, g: 5.03, b: -15.04, a: 0.42}
+    - _LampA3: {r: 30, g: 2.36, b: -12.59, a: 0.42}
+    - _LampA4: {r: -4.5, g: 5.02, b: 8.75, a: 0.42}
+    - _LampA5: {r: 8, g: 0.9, b: 2.6, a: 0.7}
+    - _LampA6: {r: 17, g: 23.6, b: -1.6, a: 1}
+    - _LampA7: {r: 22.2, g: 7, b: 18.6, a: 1.1}
+    - _LampB0: {r: 6.2, g: 7.9, b: 8.4, a: 9000}
+    - _LampB1: {r: 0, g: 0, b: 0, a: 0}
+    - _LampB2: {r: 4.4, g: 5.6, b: 5.8, a: 36}
+    - _LampB3: {r: 4.4, g: 5.6, b: 5.8, a: 36}
+    - _LampB4: {r: 4.4, g: 5.6, b: 5.8, a: 36}
+    - _LampB5: {r: 4.4, g: 1.75, b: 0.45, a: 26}
+    - _LampB6: {r: 4.6, g: 5.7, b: 6, a: 80}
+    - _LampB7: {r: 4.4, g: 1.75, b: 0.45, a: 44}
+    - _LampC0: {r: 0, g: 0, b: 0, a: 0}
+    - _LampC1: {r: 0, g: 0, b: 0, a: 0}
+    - _LampC2: {r: 1, g: 0, b: 0, a: 0}
+    - _LampC3: {r: 1, g: 0, b: 0, a: 0}
+    - _LampC4: {r: 0, g: 1, b: 0, a: 0}
+    - _LampC5: {r: 1, g: 1, b: 0, a: 0}
+    - _LampC6: {r: 1, g: 0, b: 0, a: 0}
+    - _LampC7: {r: 1, g: 0, b: 0, a: 0}
+    - _Mirror: {r: 0.42, g: 1.2, b: 0, a: 0}
+    - _NeonRect: {r: 0, g: 0, b: 0.01, a: 0.01}
+    - _PuddleBlur: {r: 0.008, g: 0.04, b: 0, a: 0}
+    - _Rings: {r: 0.42, g: 1.6, b: 0.35, a: 0}
+    - _SignA0: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA1: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA10: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA11: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA2: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA3: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA4: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA5: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA6: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA7: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA8: {r: 0, g: 0, b: 0, a: 0}
+    - _SignA9: {r: 0, g: 0, b: 0, a: 0}
+    - _SignB0: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB1: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB10: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB11: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB2: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB3: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB4: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB5: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB6: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB7: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB8: {r: 1, g: 0, b: 0, a: 0}
+    - _SignB9: {r: 1, g: 0, b: 0, a: 0}
+    - _SignC0: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC1: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC10: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC11: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC2: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC3: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC4: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC5: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC6: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC7: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC8: {r: 0, g: 0, b: 0, a: 0}
+    - _SignC9: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD0: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD1: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD10: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD11: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD2: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD3: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD4: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD5: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD6: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD7: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD8: {r: 0, g: 0, b: 0, a: 0}
+    - _SignD9: {r: 0, g: 0, b: 0, a: 0}
+    - _SkyColor: {r: 0.055, g: 0.075, b: 0.085, a: 1}
+    - _WetRect: {r: -110, g: -42, b: 0.004545454545454545, a: 0.016666666666666666}
+    - _Zone: {r: 2, g: 26, b: -42, a: 18}
+  m_BuildTextureStacks: []
