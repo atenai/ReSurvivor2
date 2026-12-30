@@ -57,9 +57,11 @@ public class ComputerMenuPresenter : MonoBehaviour
     {
         for (int i = 0; i < computerMenuModel.MissionList.Count; i++)
         {
+            MasterMissionEntity mission = computerMenuModel.MissionList[i];
             //プレハブをInstantiateしてContentの子オブジェクトに配置
             Mail mailGameObject = UnityEngine.Object.Instantiate(computerMenuView.MailPrefab, new Vector3(0, 0, 0), Quaternion.identity, computerMenuView.MailListContent.transform).GetComponent<Mail>();
-            mailGameObject.Initialize(computerMenuModel.MissionList[i].MissionID, computerMenuModel.MissionList[i].MissionName);
+            //目的地のエリアの名前は、マップと同じものを使う
+            mailGameObject.Initialize(mission, ScreenUIManagerPresenter.SingletonInstance.ScreenUIView.MapUI.GetAreaNode((int)mission.EndComputerStageNumber));
             computerMenuView.MailListContentList.Add(mailGameObject);
         }
     }
@@ -71,21 +73,43 @@ public class ComputerMenuPresenter : MonoBehaviour
     {
         computerMenuModel.CurrentMailListSelectedIndex = 0;
         ChangeColorMailListContentImage();//9
-
-        if (computerMenuModel.MissionList.Count != 0)
-        {
-            //メールメッセージ
-            computerMenuView.MailTitleMessage.text = computerMenuModel.MissionList[computerMenuModel.CurrentMailListSelectedIndex].MailTitleMessage;
-            computerMenuView.MailMainMessage.text = computerMenuModel.MissionList[computerMenuModel.CurrentMailListSelectedIndex].MailMainMessage;
-        }
-        else
-        {
-            computerMenuView.MailTitleMessage.text = "-----";
-            computerMenuView.MailMainMessage.text = "-----";
-        }
+        ShowSelectedMail();
 
         computerMenuModel.IsComputerMenuActive = true;
         computerMenuView.PanelComputerMenu.gameObject.SetActive(true);
+    }
+
+    /// <summary>
+    /// 選んでいるメールの中身（題名・本文・目的地・制限時間）を、画面の右側に表示する
+    /// </summary>
+    void ShowSelectedMail()
+    {
+        //エリアの名前は、マップと同じものを使う
+        MapUI mapUI = ScreenUIManagerPresenter.SingletonInstance.ScreenUIView.MapUI;
+        computerMenuView.ShowCurrentArea(mapUI.GetCurrentAreaNode());
+
+        //メールが1通もない時は、送り主・目的地のカード・ACCEPT MISSION のボタンを隠す
+        bool isMissionExist = computerMenuModel.MissionList.Count != 0;
+        computerMenuView.MissionParts.SetActive(isMissionExist);
+        if (isMissionExist == false)
+        {
+            computerMenuView.MailTitleMessage.text = "-----";
+            computerMenuView.MailMainMessage.text = "-----";
+            return;
+        }
+
+        //メールメッセージ
+        MasterMissionEntity mission = computerMenuModel.MissionList[computerMenuModel.CurrentMailListSelectedIndex];
+        computerMenuView.MailTitleMessage.text = mission.MailTitleMessage;
+        computerMenuView.MailMainMessage.text = mission.MailMainMessage;
+
+        //目的地と制限時間（右側のカードと、「ミッションを開始しますか？」のダイアログの両方に出す）
+        MapUI.AreaNode targetArea = mapUI.GetAreaNode((int)mission.EndComputerStageNumber);
+        computerMenuView.MissionCard.Show(mission, targetArea);
+        computerMenuView.YesNoDialogMissionText.text = MissionTextFormatter.GetAreaCode(targetArea) + " " + MissionTextFormatter.GetAreaNameJapanese(targetArea) + "　LIMIT " + MissionTextFormatter.GetLimitTime(mission);
+
+        //選んでいるメールが、リストの見える範囲に入るようにする
+        computerMenuView.ScrollToMail(computerMenuModel.CurrentMailListSelectedIndex);
     }
 
     /// <summary>
@@ -96,16 +120,8 @@ public class ComputerMenuPresenter : MonoBehaviour
         //メニューの見た目を更新
         for (int i = 0; i < computerMenuModel.MissionList.Count; i++)
         {
-            if (i == computerMenuModel.CurrentMailListSelectedIndex)
-            {
-                //選択中の項目の色を変更
-                computerMenuView.MailListContentList[i].ImageMailBG.color = new Color32(0, 100, 255, 120);
-            }
-            else
-            {
-                //選択中でない項目の色を変更
-                computerMenuView.MailListContentList[i].ImageMailBG.color = new Color32(100, 100, 100, 120);
-            }
+            //選択中の項目だけ赤くする
+            computerMenuView.MailListContentList[i].SetSelected(i == computerMenuModel.CurrentMailListSelectedIndex);
         }
     }
 
@@ -168,8 +184,7 @@ public class ComputerMenuPresenter : MonoBehaviour
                 computerMenuModel.CurrentMailListSelectedIndex = computerMenuModel.MissionList.Count - 1;
             }
             ChangeColorMailListContentImage();
-            computerMenuView.MailTitleMessage.text = computerMenuModel.MissionList[computerMenuModel.CurrentMailListSelectedIndex].MailTitleMessage;
-            computerMenuView.MailMainMessage.text = computerMenuModel.MissionList[computerMenuModel.CurrentMailListSelectedIndex].MailMainMessage;
+            ShowSelectedMail();
         }
         else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S) || XInputManager.SingletonInstance.XInputDPadHandler.DownDown)
         {
@@ -179,8 +194,7 @@ public class ComputerMenuPresenter : MonoBehaviour
                 computerMenuModel.CurrentMailListSelectedIndex = 0;
             }
             ChangeColorMailListContentImage();
-            computerMenuView.MailTitleMessage.text = computerMenuModel.MissionList[computerMenuModel.CurrentMailListSelectedIndex].MailTitleMessage;
-            computerMenuView.MailMainMessage.text = computerMenuModel.MissionList[computerMenuModel.CurrentMailListSelectedIndex].MailMainMessage;
+            ShowSelectedMail();
         }
 
         //Enterキーで選択を確定
@@ -199,6 +213,8 @@ public class ComputerMenuPresenter : MonoBehaviour
     void ShowYesNoDialog()//12
     {
         computerMenuModel.CurrentYesNoDialogSelectedIndex = 0;
+        //前に開いた時の色が一瞬残らないように、表示する前に NO を選んだ見た目へ戻す
+        ChangeYesNoDialogButton();
         computerMenuView.YesNoDialogImage.gameObject.SetActive(true);
         // ダイアログ表示直後のフレームでの決定入力を無視する
         computerMenuModel.SkipYesNoDialogInput = true;
@@ -220,13 +236,13 @@ public class ComputerMenuPresenter : MonoBehaviour
             computerMenuModel.CurrentYesNoDialogSelectedIndex--;
             if (computerMenuModel.CurrentYesNoDialogSelectedIndex < 0)
             {
-                computerMenuModel.CurrentYesNoDialogSelectedIndex = computerMenuView.YesNoButtonImages.Length - 1;
+                computerMenuModel.CurrentYesNoDialogSelectedIndex = computerMenuView.YesNoButtons.Length - 1;
             }
         }
         else if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D) || XInputManager.SingletonInstance.XInputDPadHandler.RightDown)
         {
             computerMenuModel.CurrentYesNoDialogSelectedIndex++;
-            if (computerMenuView.YesNoButtonImages.Length <= computerMenuModel.CurrentYesNoDialogSelectedIndex)
+            if (computerMenuView.YesNoButtons.Length <= computerMenuModel.CurrentYesNoDialogSelectedIndex)
             {
                 computerMenuModel.CurrentYesNoDialogSelectedIndex = 0;
             }
@@ -246,17 +262,10 @@ public class ComputerMenuPresenter : MonoBehaviour
     void ChangeYesNoDialogButton()//14
     {
         //メニューの見た目を更新
-        for (int i = 0; i < computerMenuView.YesNoButtonImages.Length; i++)
+        for (int i = 0; i < computerMenuView.YesNoButtons.Length; i++)
         {
-            if (i == computerMenuModel.CurrentYesNoDialogSelectedIndex)
-            {
-                //選択中の項目の色を変更
-                computerMenuView.YesNoButtonImages[i].color = new Color(computerMenuView.YesNoButtonImages[i].color.r, computerMenuView.YesNoButtonImages[i].color.g, computerMenuView.YesNoButtonImages[i].color.b, 0.5f);
-            }
-            else
-            {
-                computerMenuView.YesNoButtonImages[i].color = new Color(computerMenuView.YesNoButtonImages[i].color.r, computerMenuView.YesNoButtonImages[i].color.g, computerMenuView.YesNoButtonImages[i].color.b, 0.0f);
-            }
+            //選択中のボタンだけ赤くする
+            computerMenuView.YesNoButtons[i].SetSelected(i == computerMenuModel.CurrentYesNoDialogSelectedIndex);
         }
     }
 
