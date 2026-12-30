@@ -16,6 +16,7 @@ Shader "ReSurvivor2/Effect/SignalSmoke"
         _GlowPosition("Position of the burning tip (driven by SignalSmoke)", Vector) = (0, 0, 0, 0)
         [HDR] _GlowColor("Colour of the light from the tip (driven by SignalSmoke)", Color) = (0, 0, 0, 1)
         _GlowDistance("Distance at which the light from the tip halves (m)", Float) = 2.5
+        _GlowShade("How much the light from the tip shades the smoke (0 = evenly lit, 1 = only the side facing the tip)", Range(0, 1)) = 0
     }
     SubShader
     {
@@ -53,6 +54,7 @@ Shader "ReSurvivor2/Effect/SignalSmoke"
                 half _ShadeSaturation;
                 half _FogRate;
                 half _BackSoftness;
+                half _GlowShade;
             CBUFFER_END
 
             // パーティクルの頂点データ：位置、色、UV（今のコマ xy・次のコマ zw）、コマの混ぜ具合
@@ -132,6 +134,9 @@ Shader "ReSurvivor2/Effect/SignalSmoke"
                 // 先端の火からの光
                 float3 toGlow = (input.positionWS - _GlowPosition.xyz) / _GlowDistance;
                 half3 glow = _GlowColor.rgb / (1 + dot(toGlow, toGlow) * dot(toGlow, toGlow));
+                // 火の方を向いた面を明るく、裏側を暗くして、煙のでこぼこを見せる。平均の明るさが変わらないように、平均で割っておく
+                half glowSide = SampleLight(-toGlow, right, up, toCamera, mapA, mapB) / BackLightLevel;
+                glow *= lerp(1, glowSide, _GlowShade);
 
                 half3 color = albedo * (mainLight.color * sun + ambient * _AmbientRate + glow);
                 color = lerp(color, MixFog(color, input.blendAndFog.y), _FogRate);
