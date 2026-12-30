@@ -68,7 +68,7 @@ public class Computer : MonoBehaviour
 			if (Input.GetKeyDown(KeyCode.F) || Input.GetButtonDown("XInput Y"))
 			{
 				//Debug.Log("<color=green>Fキー</color>");
-				MissionManager.SingletonInstance.Mission(thisComputerStageNumber);//7
+				MissionManager.SingletonInstance.Mission(thisComputerStageNumber, this.transform);//7
 			}
 		}
 	}

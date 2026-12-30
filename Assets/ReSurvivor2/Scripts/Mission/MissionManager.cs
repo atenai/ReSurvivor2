@@ -172,7 +172,8 @@ public class MissionManager : MonoBehaviour
     /// ミッション
     /// </summary>
     /// <param name="currentComputerStageNumber">現在のコンピューターステージ番号</param>
-    public void Mission(EnumManager.StageTYPE currentComputerStageNumber)//7
+    /// <param name="computerTransform">使っているコンピューター（キーボードを打つ音を鳴らす位置）</param>
+    public void Mission(EnumManager.StageTYPE currentComputerStageNumber, Transform computerTransform)//7
     {
         Debug.Log("<color=red>ミッションID0 : " + missionID0 + "</color>");
         Debug.Log("<color=red>ミッションID1 : " + missionID1 + "</color>");
@@ -184,6 +185,8 @@ public class MissionManager : MonoBehaviour
             {
                 Debug.Log("<color=blue>ミッション終了</color>");
                 ComputerMenuPresenter.SingletonInstance.ShowMissionResult();//20
+                //コンピューターの画面が開くので、キーボードを打つ音を、使っているコンピューターの位置で鳴らす
+                SoundManager.SingletonInstance.ComputerUseSEPool.GetGameObject(computerTransform);
                 MissionIDUpdate();
                 MissionReset();//21
                 SaveAndLoadDataManager.SingletonInstance.AllManagerSave();
@@ -198,6 +201,8 @@ public class MissionManager : MonoBehaviour
         {
             SaveAndLoadDataManager.SingletonInstance.AllManagerSave();
             ComputerMenuPresenter.SingletonInstance.ShowComputerMenu();//8
+            //コンピューターの画面が開くので、キーボードを打つ音を、使っているコンピューターの位置で鳴らす
+            SoundManager.SingletonInstance.ComputerUseSEPool.GetGameObject(computerTransform);
         }
     }
 
