@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5114490930090640393}
   - component: {fileID: 7424260448149279901}
+  - component: {fileID: 7424260448149279911}
+  - component: {fileID: 7424260448149279912}
   - component: {fileID: 9209262906830736240}
   m_Layer: 0
   m_Name: S10U_Wall_6m_C
@@ -56,6 +58,48 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6, y: 1.3, z: 0.38}
   m_Center: {x: 0, y: 0.65, z: 0}
+--- !u!65 &7424260448149279911
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6895553633825891060}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 2.4, z: 0.3}
+  m_Center: {x: -1.9, y: 1.2, z: -0.148}
+--- !u!65 &7424260448149279912
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6895553633825891060}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 2.4, z: 0.3}
+  m_Center: {x: 1.9, y: 1.2, z: -0.148}
 --- !u!205 &9209262906830736240
 LODGroup:
   m_ObjectHideFlags: 0
