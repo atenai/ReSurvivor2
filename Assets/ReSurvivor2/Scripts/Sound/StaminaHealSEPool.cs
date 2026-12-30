@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// スタミナ回復のSE（食料を食べる音）
 /// </summary>
 public class StaminaHealSEPool : MonoBehaviour

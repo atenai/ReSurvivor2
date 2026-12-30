@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// マガジンを入れ替える銃（ハンドガン・アサルトライフル）の、銃本体のアニメーションの親クラス
 /// ※弾を撃ち尽くした時に、開いた排莢口からマガジンの弾が見えないようにする
 /// </summary>

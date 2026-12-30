@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
+/// スケルトンコード
 /// フライングエネミーが揺らぎ待機をするタスク
 /// </summary>
 [TaskCategory("FlyingEnemy")]

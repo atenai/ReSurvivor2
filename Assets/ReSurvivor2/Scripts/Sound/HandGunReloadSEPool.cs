@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// スケルトンコード
 /// ハンドガンのリロードのSE
 /// </summary>
 public class HandGunReloadSEPool : MonoBehaviour

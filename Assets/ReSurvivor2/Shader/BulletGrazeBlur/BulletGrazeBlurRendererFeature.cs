@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
+/// インフィルコード
 /// 弾がかすめた方向の、ピザの1切れのような三角形の中だけ画面をぼかす、レンダラー機能
 /// </summary>
 /// <remarks>

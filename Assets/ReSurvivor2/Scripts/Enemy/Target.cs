@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.AI;
 
 /// <summary>
+/// スケルトンコード
 /// 的
 /// </summary>
 public class Target : MonoBehaviour, IEnemy

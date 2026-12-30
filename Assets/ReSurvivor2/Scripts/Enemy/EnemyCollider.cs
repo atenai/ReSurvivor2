@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class EnemyCollider : MonoBehaviour
 {
     GameObject target;

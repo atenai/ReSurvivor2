@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// スケルトンコード
 /// クレジット
 /// </summary> 
 public class Credits : OutGameBase

@@ -5,6 +5,9 @@ using UnityEngine.UI;
 using TMPro;
 
 //アイアンソースのスクリプト
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class Ads : MonoBehaviour
 {
     public TextMeshProUGUI RewardStatusText;

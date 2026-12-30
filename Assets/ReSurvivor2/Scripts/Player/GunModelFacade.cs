@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
+/// スケルトンコード
 /// ガンモデルファサード
 /// MVPパターンのModel担当
 /// 3つの銃を組み合わせた処理を担当する

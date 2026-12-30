@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// アーマー回復のSE（ベストのジッパーを閉めて、上からたたく音）
 /// </summary>
 public class AudioPlayArmorHealSEPool : MonoBehaviour

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>
+/// スケルトンコード
 /// NavMesh による経路情報を参照して、Rigidbody.velocity を直接操作して移動するコンポーネント。
 /// NavMeshAgentは経路計算（SetDestination 等）にのみ利用し、実際の位置更新は行わない。
 /// Rigidbodyの水平速度を操作して物理挙動と衝突挙動を維持する。

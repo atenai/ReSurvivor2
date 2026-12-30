@@ -4,6 +4,7 @@ using System.ComponentModel;
 
 
 /// <summary>
+/// スケルトンコード
 /// SRデバッガー
 /// </summary>
 public partial class SROptions

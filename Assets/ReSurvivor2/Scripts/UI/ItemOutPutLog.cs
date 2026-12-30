@@ -5,10 +5,14 @@ using TMPro;
 using System.Linq;
 
 /// <summary>
+/// スケルトンコード
 /// アイテム取得ログ
 /// </summary>
 public class ItemOutPutLog : MonoBehaviour
 {
+	/// <summary>
+	/// スケルトンコード
+	/// </summary>
 	struct TextProperty
 	{
 		float alfa;

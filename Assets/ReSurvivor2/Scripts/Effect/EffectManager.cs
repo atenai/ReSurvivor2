@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エフェクトを管理するマネージャークラス
 /// </summary>
 public class EffectManager : MonoBehaviour

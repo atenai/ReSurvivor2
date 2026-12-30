@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミー位置表示マーカーの管理クラス
 /// </summary>
 public class EnemyIndicatorManager : MonoBehaviour

@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーがターゲットから特定の距離範囲外か？を調べるクラス
 /// ターゲットが離れすぎた際は距離を詰める
 /// </summary>

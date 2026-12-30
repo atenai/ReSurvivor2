@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// リロードするタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

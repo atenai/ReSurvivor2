@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class MotionViewerRectangleRenderCreateCube : MonoBehaviour
 {
     [Tooltip("モーションビュアシーンスクリプト")]

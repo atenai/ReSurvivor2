@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// レイキャストを使い指定座標をパトロールするタスク
 /// </summary>
 [TaskCategory("EnemyRayCast")]

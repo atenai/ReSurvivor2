@@ -7,6 +7,7 @@ using UnityEditor;
 
 
 /// <summary>
+/// スケルトンコード
 /// モーションビュアシーンのクラス
 /// </summary>
 public class MotionViewerManager : MonoBehaviour

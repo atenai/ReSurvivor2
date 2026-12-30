@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 水面（川・海・水たまり）。水には当たり判定が無いので、弾が水に入った場所を調べるために、水の部品に付ける
 /// </summary>
 public class WaterSurface : MonoBehaviour

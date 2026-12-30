@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class ParticleSystemPlayMetalImpactEffectPool : MonoBehaviour
 {
 	[SerializeField] ParticleSystem particle;

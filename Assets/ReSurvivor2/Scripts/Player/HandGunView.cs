@@ -4,6 +4,7 @@ using UnityEngine;
 using Knife.Effects;
 
 /// <summary>
+/// スケルトンコード
 /// ハンドガンビュー
 /// MVPパターンのView担当
 /// </summary>

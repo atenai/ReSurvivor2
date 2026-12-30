@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーを攻撃するタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

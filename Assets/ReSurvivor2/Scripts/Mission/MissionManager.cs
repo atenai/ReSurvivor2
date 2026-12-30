@@ -4,6 +4,7 @@ using UnityEngine;
 using System.Linq;
 
 /// <summary>
+/// スケルトンコード
 /// ミッションを管理するマネージャークラス
 /// </summary>
 public class MissionManager : MonoBehaviour

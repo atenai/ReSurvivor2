@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーを管理するマネージャークラス
 /// </summary>
 public class EnemyManager : MonoBehaviour

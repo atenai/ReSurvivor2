@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// セーブとロードを管理するマネージャークラス
 /// </summary>
 public class SaveAndLoadDataManager : MonoBehaviour

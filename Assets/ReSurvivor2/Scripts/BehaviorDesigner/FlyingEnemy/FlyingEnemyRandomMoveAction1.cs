@@ -4,6 +4,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// フライングエネミーがランダムに移動するタスク
 /// </summary>
 [TaskCategory("FlyingEnemy")]

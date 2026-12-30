@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// エネミーの弾がプレイヤーの近くに着弾した時の「パチュン」という着弾音のオブジェクトプール
 /// 音は着弾した位置から鳴る（どこに撃ち込まれたか分かる）
 /// </summary>

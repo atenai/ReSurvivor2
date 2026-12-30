@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// プレイヤーアニメーションファサード
 /// プレイヤーの体のアニメーション（移動・構え・地雷を置く・手のIK）を管理する窓口
 /// ※PlayerCharacterViewが持つ（銃のクラスからは使わない）

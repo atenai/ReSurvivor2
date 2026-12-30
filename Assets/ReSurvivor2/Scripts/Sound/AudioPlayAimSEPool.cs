@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 銃を構えた時のSE（銃を持ち上げて、しっかり握る音。銃の種類ごとに音が違う）
 /// </summary>
 public class AudioPlayAimSEPool : MonoBehaviour

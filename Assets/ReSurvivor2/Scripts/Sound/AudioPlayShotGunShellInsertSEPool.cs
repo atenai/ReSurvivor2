@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// ショットガンの弾込めのSE（弾を1発込めるたびに鳴らす）
 /// </summary>
 public class AudioPlayShotGunShellInsertSEPool : MonoBehaviour

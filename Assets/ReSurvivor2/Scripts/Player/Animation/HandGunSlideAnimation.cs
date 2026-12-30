@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// ハンドガン本体のアニメーション（撃った時のブローバック・弾を撃ち尽くした時のホールドオープン）
 /// ※ハンドガンのモデル（WeaponC1911）に付けて、ハンドガン専用のアニメーターコントローラー（HandGunAnimationController）を動かす
 ///   （スライドとハンマーの動きは、アニメーションクリップ（HandGunBlowback・HandGunHoldOpen）で作ってある）

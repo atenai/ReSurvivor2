@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーが追跡範囲内か？を調べるタスク
 /// 追跡範囲を指定(追跡範囲の中心にオブジェクトを置いて、そこからエネミーとの距離を測り、距離が一定以上になった場合は追跡を切り上げるという形にする)
 /// </summary>

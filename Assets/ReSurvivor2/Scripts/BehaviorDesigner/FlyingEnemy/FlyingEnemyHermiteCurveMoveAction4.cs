@@ -4,6 +4,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// フライングエネミーがエルミート追尾するタスク
 /// </summary>
 [TaskCategory("FlyingEnemy")]

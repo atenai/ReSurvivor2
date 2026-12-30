@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 指定されたカバーポジションへ移動するタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// アーマー回復のSE（ベストのジッパーを閉めて、上からたたく音）
 /// </summary>
 public class ArmorHealSEPool : MonoBehaviour

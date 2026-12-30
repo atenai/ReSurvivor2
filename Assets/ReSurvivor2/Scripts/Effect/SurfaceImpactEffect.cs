@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// ステージの物に弾が当たった時の、着弾エフェクト１つ（再生が終わったら、自分が出てきたプールに戻る）
 /// </summary>
 public class SurfaceImpactEffect : MonoBehaviour

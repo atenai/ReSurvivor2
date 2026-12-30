@@ -4,6 +4,9 @@ using UnityEngine;
 using TMPro;
 using System;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 [Serializable]
 public class DebugEnemy
 {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// サウンドを管理するマネージャークラス
 /// </summary>
 public class SoundManager : MonoBehaviour

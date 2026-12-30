@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class HitSEPool : MonoBehaviour
 {
 	ObjectPool<GameObject> objectPool;

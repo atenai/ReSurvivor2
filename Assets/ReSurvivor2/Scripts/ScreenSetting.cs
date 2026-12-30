@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEditor;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class ScreenSetting : MonoBehaviour
 {
 	[Tooltip("マウスカーソルのオン/オフ")]

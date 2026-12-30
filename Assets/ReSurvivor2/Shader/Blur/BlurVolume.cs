@@ -1,6 +1,9 @@
 using System;
 using UnityEngine.Rendering;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 [Serializable]
 public class BlurVolume : VolumeComponent
 {

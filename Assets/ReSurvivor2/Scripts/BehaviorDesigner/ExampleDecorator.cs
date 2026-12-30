@@ -4,6 +4,7 @@ using UnityEngine;
 using BehaviorDesigner.Runtime.Tasks;
 
 /// <summary>
+/// スケルトンコード
 /// Decorator Task
 /// 子の実行方法を制御するタスク
 /// </summary>

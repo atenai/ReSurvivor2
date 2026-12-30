@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class Mine : MonoBehaviour
 {
     [Tooltip("爆発エフェクトのプレファブ")]

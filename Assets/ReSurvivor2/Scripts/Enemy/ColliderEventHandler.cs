@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class ColliderEventHandler : MonoBehaviour
 {
     [SerializeField] Collider self = default;

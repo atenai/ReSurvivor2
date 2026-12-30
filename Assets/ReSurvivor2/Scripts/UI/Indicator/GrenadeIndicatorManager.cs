@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// グレネード位置表示マーカーの管理クラス
 /// </summary>
 public class GrenadeIndicatorManager : MonoBehaviour

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// ガンアニメーションファサード
 /// 銃のアニメーション（銃ごとの設定・リロード・武器の切り替え・ハンドガンへの持ち替え・銃本体のスライドやボルト）を管理する窓口
 /// ※PlayerCharacterViewが持つ（銃のクラスからは使わない）。銃の状態は、IReadOnlyGunModelから読む

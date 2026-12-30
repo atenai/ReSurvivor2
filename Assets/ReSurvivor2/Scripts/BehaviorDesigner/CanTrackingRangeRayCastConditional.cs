@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーが追跡範囲内か？を調べるタスク
 /// </summary>
 [TaskCategory("EnemyRayCast")]

@@ -6,6 +6,7 @@ using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 /// <summary>
+/// インフィルコード
 /// シーンの読み込みを一か所で管理するマネージャークラス（常駐）
 /// ・読み込みは要求された順番に1つずつ行う
 /// ・シーンの切り替え（Single読み込み）は同時に1つしか受け付けない
@@ -24,6 +25,7 @@ public class SceneLoadManager : MonoBehaviour
 	public static bool IsChangingScene => singletonInstance.isChangingScene;
 
 	/// <summary>
+	/// インフィルコード
 	/// 読み込み要求
 	/// </summary>
 	class LoadRequest

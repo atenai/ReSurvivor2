@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 食料
 /// </summary>
 public class Food : MonoBehaviour

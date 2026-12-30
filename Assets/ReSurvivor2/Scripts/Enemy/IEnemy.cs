@@ -1,6 +1,7 @@
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーインターフェース
 /// </summary>
 public interface IEnemy

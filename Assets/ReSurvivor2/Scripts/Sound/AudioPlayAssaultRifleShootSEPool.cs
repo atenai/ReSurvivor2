@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// アサルトライフルの射撃のSE
 /// </summary>
 public class AudioPlayAssaultRifleShootSEPool : MonoBehaviour

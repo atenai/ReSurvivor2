@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// Action Task
 /// 単純に中身の処理だけを行うタスク
 /// </summary>

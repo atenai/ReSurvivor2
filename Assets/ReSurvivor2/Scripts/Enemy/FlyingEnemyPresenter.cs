@@ -6,6 +6,7 @@ using Cinemachine;
 using UnityEngine.AI;
 
 /// <summary>
+/// スケルトンコード
 /// 空中敵
 /// MVPパターンのPresenter担当
 /// </summary>

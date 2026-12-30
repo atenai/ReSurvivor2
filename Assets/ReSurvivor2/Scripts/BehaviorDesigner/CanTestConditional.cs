@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// デバッグ用に次の処理に遷移させるか？を決めるタスク
 /// </summary>
 [TaskCategory("TestKashiwabara")]

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// インフィルコード
 /// タイトルメニューの項目1つ分（「START」「CREDITS」など）
 /// 選択中は赤いボタン、選択していない時は細い枠のボタンに見た目を切り替える
 /// </summary>

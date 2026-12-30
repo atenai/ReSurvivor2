@@ -5,6 +5,7 @@ using Cinemachine;
 using Unity.VisualScripting;
 
 /// <summary>
+/// スケルトンコード
 /// 地雷の爆発コライダー
 /// </summary>
 public class MineExplosionCollider : MonoBehaviour

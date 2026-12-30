@@ -5,6 +5,7 @@ using UnityEditor;
 using DG.Tweening;
 
 /// <summary>
+/// スケルトンコード
 /// スクリーンUIを管理するマネージャークラス
 /// MVPパターンのPresenter担当
 /// </summary>

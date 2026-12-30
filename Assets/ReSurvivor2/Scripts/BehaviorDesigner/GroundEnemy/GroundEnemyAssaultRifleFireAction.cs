@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーをアサルトライフルで射撃するタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

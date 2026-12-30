@@ -5,6 +5,7 @@ using UnityEngine;
 using Cinemachine;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーを管理するマネージャープレゼンタークラス
 /// MVPパターンのPresenter担当
 /// </summary>

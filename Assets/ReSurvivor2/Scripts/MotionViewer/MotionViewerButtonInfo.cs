@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 
 /// <summary>
+/// スケルトンコード
 /// モーションビュアのボタン情報
 /// </summary>
 public class MotionViewerButtonInfo : MonoBehaviour

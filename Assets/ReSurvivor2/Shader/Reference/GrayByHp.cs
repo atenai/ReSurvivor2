@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// HPに応じて画面をグレースケールにするシェーダー制御クラス 
 /// </summary>
 /// <remarks>

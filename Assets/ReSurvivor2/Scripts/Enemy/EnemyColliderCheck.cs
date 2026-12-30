@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
+/// スケルトンコード
 /// ビヘイビアデザイナーに当たり判定の情報を送る為のクラス
 /// </summary>
 public class EnemyColliderCheck : MonoBehaviour

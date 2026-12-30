@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// ミッションの制限時間を管理するマネージャークラス
 /// </summary>
 public class TimerManager : MonoBehaviour

@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// レイキャストを使いエネミーがプレイヤーを視認しているか？を判別するタスク
 /// </summary> 
 [TaskCategory("EnemyRayCast")]

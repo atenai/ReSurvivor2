@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 
 /// <summary>
+/// インフィルコード
 /// マップで、あるエリアから別のエリアまでの一番短い道順を探す
 /// </summary>
 public static class MapRouteFinder

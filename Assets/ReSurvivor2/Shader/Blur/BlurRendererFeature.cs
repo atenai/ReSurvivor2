@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
+/// スケルトンコード
 /// 1.Universal Renderer Data（URP Asset_my_Renderer）に追加するレンダラー機能 
 ///　参考サイト：https://note.com/hikohiro/n/ncebd57610a73 
 /// </summary>
@@ -80,6 +81,9 @@ public class BlurRendererFeature : ScriptableRendererFeature
 	}
 }
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 [Serializable]
 public class BlurSettings
 {

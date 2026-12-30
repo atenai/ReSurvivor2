@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// Conditional Task
 /// 何かしらの条件判定を行いその結果をtrueかfakseで返すタスク
 /// </summary>

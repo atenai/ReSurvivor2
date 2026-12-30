@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 参考サイト
 /// https://gametukurikata.com/letstrymakeit/fps/gunik
 /// </summary>

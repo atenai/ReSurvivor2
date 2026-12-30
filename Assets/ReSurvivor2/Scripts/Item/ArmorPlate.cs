@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// アーマープレート
 /// </summary>
 public class ArmorPlate : MonoBehaviour

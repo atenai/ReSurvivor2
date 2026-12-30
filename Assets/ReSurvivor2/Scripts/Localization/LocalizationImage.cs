@@ -7,6 +7,9 @@ using System.Linq;
 using UnityEngine.UI;
 using UnityEngine.AddressableAssets;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class LocalizationImage : MonoBehaviour
 {
     [SerializeField] Image image;

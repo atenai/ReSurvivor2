@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// アサルトライフルのボルトのSE（リロードで、チャージングハンドルを引いてボルトを前へ戻し、弾を送り込む音）
 /// </summary>
 public class AssaultRifleBoltSEPool : MonoBehaviour

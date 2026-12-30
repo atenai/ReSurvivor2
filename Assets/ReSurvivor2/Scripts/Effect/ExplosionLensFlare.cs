@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
+/// インフィルコード
 /// 爆発のレンズフレア
 /// 爆発した瞬間に、カメラのレンズいっぱいに光の筋や丸いボケを出して、だんだん消す
 /// 爆発のプレファブの子に付けておくだけで動く

@@ -4,6 +4,7 @@ using UnityEngine;
 using Cinemachine;
 
 /// <summary>
+/// スケルトンコード
 /// CinemachineVirtualCameraを切り替えるスクリプト
 /// </summary>
 public class SwitchCinemachineVirtualCamera : MonoBehaviour

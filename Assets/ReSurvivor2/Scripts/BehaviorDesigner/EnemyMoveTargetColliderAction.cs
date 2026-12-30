@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// コリジョンを使いプレイヤーを追跡するタスク
 /// </summary>
 [TaskCategory("EnemyCollider")]
