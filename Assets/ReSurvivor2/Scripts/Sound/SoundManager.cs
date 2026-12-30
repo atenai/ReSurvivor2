@@ -83,6 +83,16 @@ public class SoundManager : MonoBehaviour
 	/// <summary>銃を構えた時のSE（プレイヤーが銃を構えた瞬間に鳴らす）</summary>
 	public AimSEPool AimSEPool => aimSEPool;
 
+	[Tooltip("コンピューターを使う時のSE（コンピューターの画面が開いた時に鳴らす）")]
+	[SerializeField] ComputerUseSEPool computerUseSEPool;
+	/// <summary>コンピューターを使う時のSE（コンピューターの画面が開いた時に鳴らす）</summary>
+	public ComputerUseSEPool ComputerUseSEPool => computerUseSEPool;
+
+	[Tooltip("地雷を置いた時のSE（地雷を地面に置いた瞬間に鳴らす）")]
+	[SerializeField] MinePlaceSEPool minePlaceSEPool;
+	/// <summary>地雷を置いた時のSE（地雷を地面に置いた瞬間に鳴らす）</summary>
+	public MinePlaceSEPool MinePlaceSEPool => minePlaceSEPool;
+
 	void Awake()
 	{
 		//staticな変数instanceはメモリ領域は確保されていますが、初回では中身が入っていないので、中身を入れます。

@@ -419,6 +419,8 @@ public class PlayerManagerPresenter : MonoBehaviour
 		// キャラクターの前方にオブジェクトを生成
 		Vector3 spawnPosition = localPosition + (this.transform.forward * playerModel.MineSpawnDistance);
 		GameObject localGameObject = UnityEngine.Object.Instantiate(playerCharacterView.MinePrefab, spawnPosition, this.transform.rotation);
+		//地面に置いて、スイッチを入れる音を、置いた地雷の位置で鳴らす
+		SoundManager.SingletonInstance.MinePlaceSEPool.GetGameObject(localGameObject.transform);
 	}
 
 	/// <summary>
