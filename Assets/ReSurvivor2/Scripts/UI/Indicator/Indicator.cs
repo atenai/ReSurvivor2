@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 
 /// <summary>
+/// スケルトンコード
 /// インジケーター
 /// </summary>
 public class Indicator : MonoBehaviour

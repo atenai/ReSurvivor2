@@ -7,6 +7,7 @@ using Cinemachine;
 using UnityEngine.AI;
 
 /// <summary>
+/// スケルトンコード
 /// 地上敵
 /// MVPパターンのPresenter担当
 /// </summary>

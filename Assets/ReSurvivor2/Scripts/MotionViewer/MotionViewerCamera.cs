@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 /// <summary>
+/// スケルトンコード
 /// モーションビュアのカメラ制御
 /// </summary>
 public class MotionViewerCamera : MonoBehaviour

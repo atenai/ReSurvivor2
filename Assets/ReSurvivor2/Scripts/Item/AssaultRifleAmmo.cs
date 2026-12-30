@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// アサルトライフルの弾薬
 /// </summary>
 public class AssaultRifleAmmo : MonoBehaviour

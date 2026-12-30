@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// アイテム取得のSE（アイテムをつかんで、ポーチにしまう音）
 /// </summary>
 public class AudioPlayItemAcquireSEPool : MonoBehaviour

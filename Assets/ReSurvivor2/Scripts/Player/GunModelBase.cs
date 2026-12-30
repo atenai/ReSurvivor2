@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
+/// スケルトンコード
 /// 銃のモデルベース
 /// MVPパターンのModel担当
 /// </summary>

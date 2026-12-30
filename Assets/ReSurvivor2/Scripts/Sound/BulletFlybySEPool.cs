@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// 弾がかすめた時の風切り音のオブジェクトプール
 /// 音は弾がかすめた位置から鳴る（左右どちらをかすめたか分かる）
 /// </summary>

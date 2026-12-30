@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
+/// インフィルコード
 /// 炎のレンズフレア
 /// 炎のゆらぎに合わせて、カメラのレンズに映る光の筋をちらつかせる
 /// 炎のプレファブの子に付けておくだけで動く

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// ハンドガンのスライドのSE（空の銃のリロードで、スライドを前へ戻して弾を送り込む音）
 /// </summary>
 public class HandGunSlideSEPool : MonoBehaviour

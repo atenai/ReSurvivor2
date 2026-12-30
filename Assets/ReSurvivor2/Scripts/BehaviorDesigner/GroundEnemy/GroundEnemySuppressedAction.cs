@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 制圧中のタスク（その場で身をかがめて、移動・射撃・リロード・グレネードを何もできなくする）
 /// </summary>
 [TaskCategory("GroundEnemy")]

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// キーアイテム1で開く壁
 /// </summary> 
 public class KeyItem1Wall : MonoBehaviour

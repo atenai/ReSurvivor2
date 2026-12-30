@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// スケルトンコード
 /// ショットガンの射撃のSE
 /// </summary>
 public class ShotGunShootSEPool : MonoBehaviour

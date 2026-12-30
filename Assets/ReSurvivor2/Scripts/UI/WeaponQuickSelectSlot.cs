@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
+/// インフィルコード
 /// 武器クイックセレクトUIの1マス分（十字キーの1方向）
 /// </summary>
 public class WeaponQuickSelectSlot : MonoBehaviour

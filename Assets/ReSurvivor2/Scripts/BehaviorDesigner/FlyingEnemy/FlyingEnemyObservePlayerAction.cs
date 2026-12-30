@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// フライングエネミーがプレイヤーに近づきすぎず、距離を取って観測するタスク（偵察ドローン用）
 /// </summary>
 [TaskCategory("FlyingEnemy")]

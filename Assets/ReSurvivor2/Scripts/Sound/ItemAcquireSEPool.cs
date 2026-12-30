@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// アイテム取得のSE（アイテムをつかんで、ポーチにしまう音）
 /// </summary>
 public class ItemAcquireSEPool : MonoBehaviour

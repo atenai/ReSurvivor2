@@ -1,4 +1,5 @@
 /// <summary>
+/// スケルトンコード
 /// ゲームクリアー
 /// </summary>
 public class GameClear : OutGameBase

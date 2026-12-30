@@ -4,6 +4,7 @@ using System.Diagnostics;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 各現在のステージを管理するマネージャークラス
 /// </summary>
 public class CurrentStageManager : MonoBehaviour

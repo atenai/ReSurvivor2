@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class EnemySweepRay : MonoBehaviour
 {
 	float distance = 10f;

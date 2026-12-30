@@ -8,6 +8,9 @@ using UnityEngine.UI;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class LocalizationErrorTest : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI text;

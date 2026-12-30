@@ -4,6 +4,7 @@ using UnityEngine;
 using DG.Tweening;
 
 /// <summary>
+/// スケルトンコード
 /// コンピューターメニューを管理するマネージャークラス
 /// MVPパターンのPresenter担当
 /// </summary>

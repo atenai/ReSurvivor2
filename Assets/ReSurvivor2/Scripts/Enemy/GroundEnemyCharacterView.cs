@@ -2,12 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 地上敵キャラクタービュー
 /// MVPパターンのView担当
 /// </summary>
 public class GroundEnemyCharacterView : MonoBehaviour
 {
 	/// <summary>
+	/// インフィルコード
 	/// 死亡アニメーション1つ分の設定
 	/// </summary>
 	[System.Serializable]

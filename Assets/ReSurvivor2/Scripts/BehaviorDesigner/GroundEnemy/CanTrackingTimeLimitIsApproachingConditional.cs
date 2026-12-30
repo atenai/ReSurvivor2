@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーの追跡制限時間が迫っている場合
 /// </summary>
 [TaskCategory("GroundEnemy")]

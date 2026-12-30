@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 
 /// <summary>
+/// スケルトンコード
 /// アウトゲームのベース
 /// </summary>
 public class OutGameBase : MonoBehaviour

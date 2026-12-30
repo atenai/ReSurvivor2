@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーがターゲットから特定の距離範囲以内か？を調べるクラス
 /// </summary>
 [TaskCategory("GroundEnemy")]

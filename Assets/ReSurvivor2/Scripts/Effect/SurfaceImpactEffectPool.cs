@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// ステージの物に弾が当たった時の、着弾エフェクトのプール（材質ごとに１つずつ、EffectManager の子に置く）
 /// </summary>
 public class SurfaceImpactEffectPool : MonoBehaviour

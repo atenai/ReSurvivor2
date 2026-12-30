@@ -3,6 +3,7 @@ using System.Diagnostics;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// フライングエネミーのプロペラ回転用クラス
 /// </summary> 
 public class Rotator : MonoBehaviour

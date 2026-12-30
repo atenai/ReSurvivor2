@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 空中敵キャラクタービュー
 /// MVPパターンのView担当
 /// </summary>

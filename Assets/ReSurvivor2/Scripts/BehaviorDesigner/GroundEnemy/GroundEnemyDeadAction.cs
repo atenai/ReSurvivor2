@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーが死んだ際のタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

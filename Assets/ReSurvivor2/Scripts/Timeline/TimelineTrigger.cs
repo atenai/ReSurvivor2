@@ -1,6 +1,7 @@
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーが触れた時に、演出（カットシーン）を再生するトリガー
 /// </summary>
 public class TimelineTrigger : MonoBehaviour

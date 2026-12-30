@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// ハンドガンの薬莢のSE
 /// </summary>
 public class AudioPlayHandGunBulletCasingSEPool : MonoBehaviour

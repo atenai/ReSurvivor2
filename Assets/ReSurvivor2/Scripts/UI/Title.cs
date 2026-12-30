@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEditor;
 
 /// <summary>
+/// スケルトンコード
 /// タイトル
 /// </summary>
 public class Title : OutGameBase

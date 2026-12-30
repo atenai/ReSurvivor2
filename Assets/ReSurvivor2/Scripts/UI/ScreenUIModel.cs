@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// スクリーンUIモデル
 /// MVPパターンのModel担当
 /// </summary>

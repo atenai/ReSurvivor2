@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// コンピューターメニューモデル
 /// MVPパターンのModel担当
 /// </summary>

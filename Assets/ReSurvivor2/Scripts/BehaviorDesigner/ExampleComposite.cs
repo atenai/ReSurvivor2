@@ -4,6 +4,7 @@ using UnityEngine;
 using BehaviorDesigner.Runtime.Tasks;
 
 /// <summary>
+/// スケルトンコード
 /// Composite Task
 /// 子に複数のタスクを接続できるタスク
 /// </summary>

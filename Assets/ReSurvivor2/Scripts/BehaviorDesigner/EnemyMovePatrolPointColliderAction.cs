@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// コリジョンを使い指定座標をパトロールするタスク
 /// </summary>
 [TaskCategory("EnemyCollider")]

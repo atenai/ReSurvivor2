@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// アサルトライフルのボルトのSE（リロードで、チャージングハンドルを引いてボルトを前へ戻し、弾を送り込む音）
 /// </summary>
 public class AudioPlayAssaultRifleBoltSEPool : MonoBehaviour

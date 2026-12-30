@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// リロードのアニメーション（リロード中の銃のリロードアニメーションをオンにして、再生位置をリロードの進み具合に合わせる）
 /// ※GunAnimationFacadeが持ち、銃の状態（IReadOnlyGunModel）を見て動かす（銃のクラスからは使わない）
 /// </summary>

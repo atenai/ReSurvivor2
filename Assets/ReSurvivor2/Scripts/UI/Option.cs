@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEditor;
 
 /// <summary>
+/// スケルトンコード
 /// オプション
 /// </summary>
 public class Option : OutGameBase

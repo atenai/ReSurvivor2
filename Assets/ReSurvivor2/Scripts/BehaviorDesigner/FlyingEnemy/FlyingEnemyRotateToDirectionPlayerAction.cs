@@ -4,6 +4,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーの方向を向くタスク
 /// </summary>
 [TaskCategory("FlyingEnemy")]

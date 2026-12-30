@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
+/// スケルトンコード
 /// スタミナ
 /// </summary>
 [Serializable]

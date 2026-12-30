@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーがパトロールする為にプレイヤーを追跡中では無いか？を判別するタスク
 /// </summary>
 [TaskCategory("FlyingEnemy")]

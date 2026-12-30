@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーにグレネードを投げるタスク
 /// 構える(Grenade_Equip) → 投げる(Grenade_Throw_1) → 元の姿勢(IdleAndWalk)に戻る、までのアニメーションが終わるまで実行し続ける
 /// </summary>

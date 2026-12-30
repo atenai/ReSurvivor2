@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 地面の材質（地面に塗ってあるテレインレイヤー１つ分）
 /// </summary>
 [Serializable]
@@ -15,6 +16,7 @@ public class ImpactTerrainSurface
 }
 
 /// <summary>
+/// インフィルコード
 /// 部品の中で、同じ材質が見えているマス目の集まり
 /// </summary>
 [Serializable]
@@ -27,6 +29,7 @@ public class ImpactSurfaceCells
 }
 
 /// <summary>
+/// インフィルコード
 /// ステージの部品（建物・車・木など）１つ分の材質
 /// </summary>
 [Serializable]
@@ -45,6 +48,7 @@ public class ImpactModelSurface
 }
 
 /// <summary>
+/// インフィルコード
 /// 弾が当たった場所の材質を調べるための表
 /// </summary>
 /// <remarks>

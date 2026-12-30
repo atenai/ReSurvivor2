@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーがプレイヤーを追跡中か？を判別するタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

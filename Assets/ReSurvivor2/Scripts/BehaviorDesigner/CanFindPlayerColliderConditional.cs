@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// コリジョンを使いエネミーがプレイヤーを視認しているか？を判別するタスク
 /// </summary> 
 [TaskCategory("EnemyCollider")]

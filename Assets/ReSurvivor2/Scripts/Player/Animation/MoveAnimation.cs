@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 移動のアニメーション（移動の入力・ダッシュ・持っている銃に合わせた移動のアニメーション）
 /// ※PlayerAnimationFacadeが持ち、プレイヤーの状態を受け取って動かす
 /// </summary>

@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// フライングエネミーに当たっているか？を判別するタスク
 /// </summary>
 [TaskCategory("FlyingEnemy")]

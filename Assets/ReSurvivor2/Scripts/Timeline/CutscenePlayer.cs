@@ -4,6 +4,7 @@ using UnityEngine.Playables;
 using Cinemachine;
 
 /// <summary>
+/// インフィルコード
 /// 演出（カットシーン）を再生するクラス
 /// ・カメラの動き・爆発・音・文字は、全部タイムラインの方で作る（このクラスは、始める・飛ばす・終わる だけを受け持つ）
 /// ・再生中は InGameManager.IsCutscenePlaying を true にして、プレイヤーの操作とダメージを止める

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// XInputの状態を管理するマネージャークラス
 /// </summary>
 public class XInputManager : MonoBehaviour

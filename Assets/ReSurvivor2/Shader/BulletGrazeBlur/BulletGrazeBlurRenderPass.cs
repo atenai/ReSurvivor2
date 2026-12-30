@@ -3,6 +3,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
+/// インフィルコード
 /// 弾がかすめた方向の、ピザの1切れのような三角形の中だけ画面をぼかす、レンダーパス
 /// </summary>
 public sealed class BulletGrazeBlurRenderPass : ScriptableRenderPass

@@ -5,6 +5,9 @@ using UnityEngine.Localization.Settings;//ローカライゼーションをス�
 using TMPro;
 using System.Linq;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class LocalizationText : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI text;

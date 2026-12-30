@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// キーアイテム1
 /// </summary>
 public class KeyItem1 : MonoBehaviour

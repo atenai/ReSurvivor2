@@ -3,6 +3,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
+/// スケルトンコード
 /// 1.Universal Renderer Data（URP Asset_my_Renderer）に追加するレンダラー機能 
 /// 参考サイト：https://note.com/hikohiro/n/n3c7c32a85b39 
 /// </summary>

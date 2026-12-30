@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーの残弾数が残っていないか？を調べるクラス
 /// </summary>
 [TaskCategory("GroundEnemy")]

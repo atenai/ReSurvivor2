@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// ショットガン本体のアニメーション（撃った時のブローバック・弾を撃ち尽くした時のホールドオープン）
 /// ※ショットガンのモデル（WeaponM4）に付けて、ショットガン専用のアニメーターコントローラー（ShotGunAnimationController）を動かす
 ///   （ボルトの動きは、アニメーションクリップ（ShotGunBlowback・ShotGunHoldOpen）で作ってある）

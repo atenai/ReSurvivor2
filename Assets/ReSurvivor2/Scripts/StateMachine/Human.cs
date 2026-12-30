@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class Human : MonoBehaviour
 {
     enum State
@@ -21,6 +24,9 @@ public class Human : MonoBehaviour
         toilet,
     }
 
+    /// <summary>
+    /// スケルトンコード
+    /// </summary>
     class Desire
     {
         public DesireType type { get; private set; }
@@ -33,6 +39,9 @@ public class Human : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// スケルトンコード
+    /// </summary>
     class Desires
     {
         public List<Desire> desireList { get; private set; } = new List<Desire>();

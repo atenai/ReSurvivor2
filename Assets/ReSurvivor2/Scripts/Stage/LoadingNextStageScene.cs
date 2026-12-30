@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class LoadingNextStageScene : MonoBehaviour
 {
 	[Tooltip("次のステージ名")]

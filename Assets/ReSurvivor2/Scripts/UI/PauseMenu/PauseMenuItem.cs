@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// インフィルコード
 /// ポーズメニューの項目1つ分（「RESUME」「QUIT GAME」など）
 /// 選択中の項目のチェック欄に、赤いチェックを書く
 /// </summary>

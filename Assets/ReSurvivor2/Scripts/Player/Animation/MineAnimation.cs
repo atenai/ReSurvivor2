@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 地雷を置くアニメーション（地雷を置くアニメーションの進め方と、混ぜる割合）
 /// ※PlayerAnimationFacadeが持ち、地雷を置く動きの段階を見て動かす
 /// ※地雷を置いている間の手の位置（銃がヘルメットや胸にめり込まないように右手を離し、左手を両足の間の前へ下ろして、

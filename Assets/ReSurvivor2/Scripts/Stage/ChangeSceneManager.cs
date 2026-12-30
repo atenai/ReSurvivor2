@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
+/// スケルトンコード
 /// シーン変更を管理するマネージャークラス
 /// </summary>
 public class ChangeSceneManager : MonoBehaviour

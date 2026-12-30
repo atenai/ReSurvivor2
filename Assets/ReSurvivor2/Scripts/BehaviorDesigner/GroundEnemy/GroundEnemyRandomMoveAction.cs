@@ -4,6 +4,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// グラウンドエネミーがランダムに移動するタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

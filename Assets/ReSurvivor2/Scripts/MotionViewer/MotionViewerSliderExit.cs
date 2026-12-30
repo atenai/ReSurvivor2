@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class MotionViewerSliderExit : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     [Tooltip("モーションビュアシーンスクリプト")]

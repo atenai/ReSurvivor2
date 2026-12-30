@@ -4,6 +4,7 @@ using UnityEngine;
 using Cinemachine;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーカメラを管理するマネージャークラス
 /// </summary> 
 public class PlayerCameraManager : MonoBehaviour

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// インフィルコード
 /// 次のエリア（ステージ）へ行く出口に、黄色い横線の目印を出すクラス
 /// ・ゲームを動かしていない時（エディター）も、当たり判定の大きさを変えたらすぐに見た目に反映する（ExecuteAlways）
 /// </summary>

@@ -4,6 +4,9 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Pool;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class MetalImpactEffectPool : MonoBehaviour
 {
 	ObjectPool<GameObject> objectPool;

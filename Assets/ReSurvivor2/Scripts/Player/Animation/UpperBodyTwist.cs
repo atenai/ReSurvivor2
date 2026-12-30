@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 上半身（背骨）を、キャラクターの上向きを軸にしてひねる（ハンドガンを片手で狙う時に使う）
 /// ※顔は正面を向いたままにするため、首と頭は逆向きに戻す
 /// ※IKのパスの中だけで使える、骨の回転を書き換える関数（SetBoneLocalRotation）を使うので、HandIKのIKの処理の中で使う

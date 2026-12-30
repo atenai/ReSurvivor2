@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// スケルトンコード
 /// マップUIの管理（白い作戦地図）
 /// エリア（ステージ）を丸いノード、エリア同士のつながりを線で表示する
 /// 現在地は赤鉛筆の丸で囲み、ミッション終了のコンピューターがあるエリアには赤い×と TARGET を付ける
@@ -13,6 +14,7 @@ using UnityEngine.UI;
 public class MapUI : MonoBehaviour
 {
 	/// <summary>
+	/// インフィルコード
 	/// マップ上の1エリア
 	/// </summary>
 	[System.Serializable]
@@ -37,6 +39,7 @@ public class MapUI : MonoBehaviour
 	}
 
 	/// <summary>
+	/// インフィルコード
 	/// エリア同士をつなぐ道
 	/// </summary>
 	[System.Serializable]

@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// レイキャストを使いプレイヤーを追跡するタスク（レイキャストで判別して、前方に障害物がある場合はジャンプする）
 /// </summary>
 [TaskCategory("EnemyRayCast")]

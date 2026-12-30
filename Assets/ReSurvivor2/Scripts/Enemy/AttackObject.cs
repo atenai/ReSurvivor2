@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 仮の攻撃にキューブのオブジェクトを出す際の当たり判定の処理
 /// </summary>
 public class AttackObject : MonoBehaviour

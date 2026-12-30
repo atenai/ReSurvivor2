@@ -4,6 +4,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using System.Collections.Generic;
 
 /// <summary>
+/// スケルトンコード
 /// Composite Task
 /// 子に複数のタスクを接続できるタスク
 /// </summary>

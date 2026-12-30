@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
+/// スケルトンコード
 /// スクリーンUIビュー
 /// MVPパターンのView担当
 /// </summary>

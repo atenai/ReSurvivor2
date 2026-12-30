@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// プレイヤーの方向へゆっくり向くタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

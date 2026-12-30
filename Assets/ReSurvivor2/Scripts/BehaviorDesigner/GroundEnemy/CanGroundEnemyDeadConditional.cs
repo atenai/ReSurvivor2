@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// エネミーが死んだか？判別するタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

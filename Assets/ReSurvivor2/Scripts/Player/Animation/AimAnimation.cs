@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 構えのアニメーション（構えている割合・ハンドガンの片手で狙う構え・近距離の構え）
 /// ※PlayerAnimationFacadeが持ち、プレイヤーの状態を受け取って動かす
 /// </summary>

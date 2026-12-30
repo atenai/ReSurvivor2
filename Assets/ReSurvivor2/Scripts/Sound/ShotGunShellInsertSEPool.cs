@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// インフィルコード
 /// ショットガンの弾込めのSE（弾を1発込めるたびに鳴らす）
 /// </summary>
 public class ShotGunShellInsertSEPool : MonoBehaviour

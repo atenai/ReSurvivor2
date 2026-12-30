@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// インゲーム全体のマネージャークラス
 /// </summary> 
 public class InGameManager : MonoBehaviour

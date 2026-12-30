@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 手のIK（アニメーションどおりの手の位置・向きを、銃の持ち方に合わせて直す）
 /// ※PlayerAnimationFacadeが持ち、アニメーターのIKの処理（OnAnimatorIK）の中で、今持っている銃のアニメーションの設定を渡して動かす
 /// ※アニメーターのIKパスは一番上のレイヤー（UpperBodyReload）だけにオンにしてある

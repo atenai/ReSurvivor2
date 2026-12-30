@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
+/// インフィルコード
 /// 照明弾
 /// 地面から打ち上がり、上空で点火して、落下傘で揺れながらゆっくり降りてくる間、まわりを照らす
 /// プレファブを地面の位置に Instantiate するだけで、打ち上げから消えるまで自動で動く

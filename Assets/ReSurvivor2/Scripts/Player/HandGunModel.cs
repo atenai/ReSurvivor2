@@ -5,6 +5,7 @@ using System;
 using UnityEngine.Events;
 
 /// <summary>
+/// スケルトンコード
 /// ハンドガンモデル
 /// MVPパターンのModel担当
 /// </summary>

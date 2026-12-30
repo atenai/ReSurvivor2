@@ -4,6 +4,7 @@ using UnityEngine.Pool;
 using UnityEngine.SceneManagement;
 
 /// <summary>
+/// インフィルコード
 /// エネミーの弾（EnemyBullet）のオブジェクトプール
 /// EffectManager（シーンをまたいで残る）の子に置く
 /// </summary>

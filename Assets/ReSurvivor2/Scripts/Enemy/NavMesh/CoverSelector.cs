@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// スケルトンコード
+/// </summary>
 public class CoverSelector : MonoBehaviour
 {
 	[Tooltip("カバーポイント")]

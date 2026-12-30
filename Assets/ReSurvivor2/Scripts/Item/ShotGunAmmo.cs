@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// ショットガンの弾薬
 /// </summary>
 public class ShotGunAmmo : MonoBehaviour

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// アサルトライフル本体のアニメーション（撃った時のブローバック・弾を撃ち尽くした時のホールドオープン・リロードで引くチャージングハンドル）
 /// ※アサルトライフルのモデル（WeaponMK18）に付けて、アサルトライフル専用のアニメーターコントローラー（AssaultRifleAnimationController）を動かす
 ///   （ボルトとチャージングハンドルの動きは、アニメーションクリップ（AssaultRifleBlowback・AssaultRifleHoldOpen・AssaultRifleReload・AssaultRifleReloadEmpty）で作ってある）

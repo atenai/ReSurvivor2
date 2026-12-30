@@ -1,4 +1,5 @@
 /// <summary>
+/// スケルトンコード
 /// ゲームオーバー
 /// </summary>
 public class GameOver : OutGameBase

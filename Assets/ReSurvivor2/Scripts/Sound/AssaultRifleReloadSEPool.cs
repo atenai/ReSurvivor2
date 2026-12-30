@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
+/// スケルトンコード
 /// アサルトライフルのリロードのSE
 /// </summary>
 public class AssaultRifleReloadSEPool : MonoBehaviour

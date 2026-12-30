@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// ビルド時にメッシュをOFFにするクラス
 /// </summary>
 public class MeshOff : MonoBehaviour

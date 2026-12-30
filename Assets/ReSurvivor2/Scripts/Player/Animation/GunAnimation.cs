@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 銃ごとの、プレイヤーのアニメーションの設定
 /// （左手で銃を握る位置・リロード中のマガジンの動き・構えていない時やダッシュの時の銃の持ち方・ハンドガンに持ち替えた時の左手での持ち方）
 /// ※GunAnimationFacadeが銃ごとに持ち、銃のアニメーション（GunAnimationFacade）と手のIK（HandIK）が銃の状態を見て使う（銃のクラスからは使わない）

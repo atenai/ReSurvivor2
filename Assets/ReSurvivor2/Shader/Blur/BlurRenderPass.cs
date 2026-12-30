@@ -3,6 +3,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
+/// スケルトンコード
 /// 2.ScriptableRenderPassを継承した自作クラス
 /// </summary>
 public class BlurRenderPass : ScriptableRenderPass

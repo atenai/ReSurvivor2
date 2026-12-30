@@ -1,4 +1,5 @@
 /// <summary>
+/// スケルトンコード
 /// Enumを管理するマネージャークラス
 /// </summary>
 public static class EnumManager

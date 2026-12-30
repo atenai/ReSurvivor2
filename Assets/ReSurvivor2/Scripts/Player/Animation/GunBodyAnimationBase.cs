@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// 銃本体のアニメーションの親クラス（撃った時のブローバック・弾を撃ち尽くした時のホールドオープン）
 /// ※銃のモデルに付けて、銃ごとの専用のアニメーターコントローラーを動かす（部品の動きは、アニメーションクリップで作ってある）
 /// ※GunAnimationFacadeが、銃の状態（IReadOnlyGunModel）を見て動かす（銃のクラスからは使わない）

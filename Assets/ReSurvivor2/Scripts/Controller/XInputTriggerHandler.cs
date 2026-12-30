@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// XInputのトリガーの状態を管理するクラス
 /// </summary>
 public class XInputTriggerHandler

@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// タイトル文字演出クラス
 /// Runner → Re → Re: Survivor2
 /// の流れを再生する

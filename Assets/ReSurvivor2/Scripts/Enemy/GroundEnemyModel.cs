@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 地上敵モデル
 /// MVPパターンのModel担当
 /// </summary>

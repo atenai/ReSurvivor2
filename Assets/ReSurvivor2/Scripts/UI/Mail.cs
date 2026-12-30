@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// スケルトンコード
 /// メール
 /// </summary>
 public class Mail : MonoBehaviour

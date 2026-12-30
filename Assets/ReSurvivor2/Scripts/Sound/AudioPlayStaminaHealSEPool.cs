@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// スタミナ回復のSE（食料を食べる音）
 /// </summary>
 public class AudioPlayStaminaHealSEPool : MonoBehaviour

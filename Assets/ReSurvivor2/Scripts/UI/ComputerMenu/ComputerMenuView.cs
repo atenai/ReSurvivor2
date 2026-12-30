@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// スケルトンコード
 /// コンピューターメニュービュー
 /// MVPパターンのView担当
 /// </summary>

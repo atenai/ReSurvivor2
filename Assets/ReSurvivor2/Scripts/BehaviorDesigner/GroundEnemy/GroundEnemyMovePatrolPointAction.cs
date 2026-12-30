@@ -3,6 +3,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// 指定座標をパトロールするタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]

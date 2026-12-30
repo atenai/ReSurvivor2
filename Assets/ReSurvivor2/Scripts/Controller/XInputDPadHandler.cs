@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// スケルトンコード
 /// XInputのDPadの状態を管理するクラス
 /// </summary>
 public class XInputDPadHandler

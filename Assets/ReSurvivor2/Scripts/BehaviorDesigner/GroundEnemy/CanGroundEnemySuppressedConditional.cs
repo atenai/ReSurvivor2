@@ -2,6 +2,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
 
 /// <summary>
+/// インフィルコード
 /// エネミーが制圧中か？を調べるタスク
 /// </summary>
 [TaskCategory("GroundEnemy")]
