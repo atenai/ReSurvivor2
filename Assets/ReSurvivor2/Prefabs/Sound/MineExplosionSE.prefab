@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7126199428332280945}
   - component: {fileID: 982046144689781064}
   - component: {fileID: 4552900215750545631}
+  - component: {fileID: 7237079184505196724}
   m_Layer: 0
   m_Name: MineExplosionSE
   m_TagString: Untagged
@@ -53,7 +54,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 0
-  MinDistance: 10
+  MinDistance: 14
   MaxDistance: 200
   Pan2D: 0
   rolloffMode: 0
@@ -138,8 +139,41 @@ MonoBehaviour:
   m_GameObject: {fileID: 8217214238848448886}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c39a8570d1481ef47a97d1b081440c58, type: 3}
+  m_Script: {fileID: 11500000, guid: 08db5d76db59cf38c4903d669cd9b242, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioClip: {fileID: 8300000, guid: 81e152a61493b40ba940cc8b7cd139eb, type: 3}
+  audioClips:
+  - {fileID: 8300000, guid: 814921dfdc2ca63cfcb887bb571e5825, type: 3}
+  - {fileID: 8300000, guid: 0be2449b757b223d42d3785dabecd2cd, type: 3}
+  - {fileID: 8300000, guid: 4eadc2b1ea32eb08925cd43710618d28, type: 3}
   audioSource: {fileID: 982046144689781064}
+  audioLowPassFilter: {fileID: 7237079184505196724}
+  clearDistance: 15
+  muffledDistance: 100
+  clearCutoffFrequency: 22000
+  muffledCutoffFrequency: 2000
+--- !u!169 &7237079184505196724
+AudioLowPassFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8217214238848448886}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_LowpassResonanceQ: 1
+  lowpassLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
