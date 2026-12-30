@@ -58,10 +58,10 @@ MonoBehaviour:
     m_Value: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 0.95
+    m_Value: 0.76
   intensity:
     m_OverrideState: 1
-    m_Value: 0.8
+    m_Value: 1.1
   scatter:
     m_OverrideState: 1
     m_Value: 0.72
@@ -106,6 +106,7 @@ MonoBehaviour:
   - {fileID: 8014177284693177463}
   - {fileID: -818575833040355713}
   - {fileID: 8351318559244682840}
+  - {fileID: 715907909341393621}
 --- !u!114 &2355449577841539557
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -121,10 +122,10 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.92
+    m_Value: 0.96
   contrast:
     m_OverrideState: 1
-    m_Value: 12
+    m_Value: 16
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -133,7 +134,7 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 4
 --- !u!114 &7114354729456765755
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -174,7 +175,7 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.28
+    m_Value: 0.34
   smoothness:
     m_OverrideState: 1
     m_Value: 0.45
@@ -206,3 +207,25 @@ MonoBehaviour:
   texture:
     m_OverrideState: 0
     m_Value: {fileID: 0}
+--- !u!114 &715907909341393621
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70afe9e12c7a7ed47911bb608a23a8ff, type: 3}
+  m_Name: SplitToning
+  m_EditorClassIdentifier: 
+  active: 1
+  shadows:
+    m_OverrideState: 1
+    m_Value: {r: 0.425, g: 0.505, b: 0.555, a: 1}
+  highlights:
+    m_OverrideState: 1
+    m_Value: {r: 0.57, g: 0.5, b: 0.43, a: 1}
+  balance:
+    m_OverrideState: 1
+    m_Value: -18

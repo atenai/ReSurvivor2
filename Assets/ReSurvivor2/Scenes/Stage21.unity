@@ -15,14 +15,14 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 9
   m_Fog: 1
-  m_FogColor: {r: 0.2, g: 0.225, b: 0.26, a: 1}
+  m_FogColor: {r: 0.145, g: 0.18, b: 0.215, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.0095
+  m_FogDensity: 0.0105
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.33, g: 0.37, b: 0.44, a: 1}
-  m_AmbientEquatorColor: {r: 0.27, g: 0.3, b: 0.34, a: 1}
-  m_AmbientGroundColor: {r: 0.2, g: 0.2, b: 0.21, a: 1}
+  m_AmbientSkyColor: {r: 0.3135, g: 0.3515, b: 0.418, a: 1}
+  m_AmbientEquatorColor: {r: 0.2565, g: 0.285, b: 0.323, a: 1}
+  m_AmbientGroundColor: {r: 0.19, g: 0.19, b: 0.1995, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.4, g: 0.46, b: 0.6, a: 1}
@@ -49984,6 +49984,1045 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6ed8c6e466ced9d7842a3592858194c, type: 3}
+--- !u!1 &1300200000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1300200001}
+  m_Layer: 0
+  m_Name: NightLighting
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1300200001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300200000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1300200003}
+  - {fileID: 1300200005}
+  - {fileID: 1300200007}
+  - {fileID: 1300200009}
+  - {fileID: 1300200011}
+  - {fileID: 1300200013}
+  - {fileID: 1300200015}
+  - {fileID: 1300200017}
+  - {fileID: 1300200019}
+  - {fileID: 1300200021}
+  - {fileID: 1300200023}
+  - {fileID: 1300200025}
+  - {fileID: 1300200027}
+  - {fileID: 1300200029}
+  - {fileID: 1300200031}
+  - {fileID: 1300200033}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1300200002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200007000, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_Name
+      value: NightLight_FireLight_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 96
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 96
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 96
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 41.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+--- !u!4 &1300200003 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+  m_PrefabInstance: {fileID: 1300200002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200004
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200007000, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_Name
+      value: NightLight_FireLight_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+--- !u!4 &1300200005 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+  m_PrefabInstance: {fileID: 1300200004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200007000, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_Name
+      value: NightLight_FireLight_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -48.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+--- !u!4 &1300200007 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200007001, guid: a3980c98ff9f65ce23d71fa48c836c92, type: 3}
+  m_PrefabInstance: {fileID: 1300200006}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200008
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200004000, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+--- !u!4 &1300200009 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+  m_PrefabInstance: {fileID: 1300200008}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_11
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200011 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200010}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200012
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200004000, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 61.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+--- !u!4 &1300200013 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+  m_PrefabInstance: {fileID: 1300200012}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200014
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200004000, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_13
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -41
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+--- !u!4 &1300200015 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200004001, guid: 4cefee5ae9656698f41fd25edbbd2ca7, type: 3}
+  m_PrefabInstance: {fileID: 1300200014}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200016
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200017 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200018
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 56
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200019 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200018}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 46
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200021 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200022
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 57.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 26.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200023 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200022}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200024
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 57.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200025 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200024}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200026
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 24.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200027 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200026}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200028
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200029 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200028}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200030
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -41.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200031 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200030}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300200032
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1300200001}
+    m_Modifications:
+    - target: {fileID: 1227200005000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_Name
+      value: NightLight_Lamp_9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 43.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+--- !u!4 &1300200033 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1227200005001, guid: 8289c23a4b4b21ac4565c9f1069e2b22, type: 3}
+  m_PrefabInstance: {fileID: 1300200032}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -50048,3 +51087,4 @@ SceneRoots:
   - {fileID: 1200101424}
   - {fileID: 1200101425}
   - {fileID: 1200101426}
+  - {fileID: 1300200001}
