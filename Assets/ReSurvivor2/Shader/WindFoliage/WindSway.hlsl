@@ -22,12 +22,22 @@ static const float BendSpeed = 1.5;
 static const float SideRate = 0.3;
 
 // 枝の揺れの速さ（1 秒ごとの角度）
-static const float BranchSpeed = 2.6;
+static const float BranchSpeed = 2.2;
 // 枝が風下へも押される大きさ（上下の揺れに対する割合）
 static const float BranchPushRate = 0.7;
 // 枝の揺れが大きくなるのを止める、幹からの距離（m）
-static const float BranchReachLimit = 5.0;
+static const float BranchReachLimit = 6.0;
+// 枝の伸びる向き（東西・南北）ごとに、揺れの始まりをずらす大きさ（角度）。1本の枝は、根元から先まで同じ順番で動く
+static const float2 BranchPhaseByDirection = float2(1.9, 1.3);
+// 高い枝ほど、揺れの始まりを遅らせる大きさ（1 m ごとの角度）
+static const float BranchPhaseByHeight = 0.12;
 
+// 葉のかたまりがゆれる速さ（1 秒ごとの角度）
+static const float LeafSpeed = 3.0;
+// となり合う葉のかたまりが、どれだけ別々に動くか（1 m 離れるごとの角度）
+static const float LeafDensity = 1.3;
+// 葉先のふるえの大きさ（葉のかたまりのゆれに対する割合）
+static const float FlutterRate = 0.4;
 // 葉先のふるえの速さ（1 秒ごとの角度）
 static const float FlutterSpeed = 8.0;
 // となり合う葉が、どれだけ別々に動くか（1 m 離れるごとの角度）
@@ -41,8 +51,8 @@ static const float FlutterFadeEnd = 40.0;
 // 揺れた後の頂点の位置を返す
 //   positionOS      … 模型の中での頂点の位置
 //   windBend        … 高さ 1 m の所が、風で倒れる幅（m）。高さの2乗で大きくなる
-//   windBranch      … 幹から 1 m 離れた枝が揺れる幅（m）
-//   windFlutter     … 葉先がふるえる幅（m）
+//   windBranch      … 幹から 1 m 離れた枝が揺れる幅（m）。距離の2乗で大きくなる
+//   windFlutter     … 葉が揺れる幅（m）
 //   windSpeed       … 揺れの速さ（1 = 木）
 //   windStartHeight … 根元から揺れ始めるまでの高さ（m）
 float3 SwayByWind(float3 positionOS, float windBend, float windBranch, float windFlutter, float windSpeed, float windStartHeight)
@@ -70,17 +80,23 @@ float3 SwayByWind(float3 positionOS, float windBend, float windBranch, float win
     float3 offset = 0;
     offset.xz = (WindDirection * bend + sideDirection * (SideRate * sin(bendPhase * 0.7))) * bendSize;
 
-    // 枝：幹から離れた所ほど大きく、上下と風下へ揺れる（枝ごとに始まりをずらす）
-    float reach = min(length(fromRoot.xz), BranchReachLimit);
-    float branchSize = windBranch * reach * gust;
-    float branchPhase = time * BranchSpeed + rootPhase + dot(fromRoot.xz, float2(0.5, 0.7));
+    // 枝：幹からの距離の2乗をかけるので、幹と枝の太い付け根はほとんど動かず、細い枝先ほど大きく動く
+    float distanceFromTrunk = length(fromRoot.xz);
+    float reach = min(distanceFromTrunk, BranchReachLimit);
+    float branchSize = windBranch * reach * reach * gust;
+    // 幹から見て、枝が伸びている向き（長さ 1）
+    float2 branchDirection = fromRoot.xz / max(distanceFromTrunk, 0.01);
+    float branchPhase = time * BranchSpeed + rootPhase + dot(branchDirection, BranchPhaseByDirection) + height * BranchPhaseByHeight;
+    // 上下と風下へ揺らす
     offset.y += branchSize * sin(branchPhase);
     offset.xz += WindDirection * (branchSize * BranchPushRate * sin(branchPhase * 0.7));
 
-    // 葉先のふるえ：近くの葉だけ、細かく動かす
+    // 葉：近くの葉だけ、かたまりのゆっくりしたゆれに、葉先の細かいふるえを足して動かす
     float flutterFade = 1 - smoothstep(FlutterFadeStart, FlutterFadeEnd, distance(positionWS, _WorldSpaceCameraPos));
-    float3 flutter = sin(time * FlutterSpeed + (positionWS + positionWS.yzx) * FlutterDensity + rootPhase);
-    offset += flutter * (windFlutter * gust * flutterFade * saturate(height / FlutterFullHeight));
+    float3 leafPosition = positionWS + positionWS.yzx;
+    float3 leafSway = sin(time * LeafSpeed + leafPosition * LeafDensity + rootPhase);
+    float3 flutter = sin(time * FlutterSpeed + leafPosition * FlutterDensity + rootPhase);
+    offset += (leafSway + flutter * FlutterRate) * (windFlutter * gust * flutterFade * saturate(height / FlutterFullHeight));
 
     return TransformWorldToObject(positionWS + offset);
 }
