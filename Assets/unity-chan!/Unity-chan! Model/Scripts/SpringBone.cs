@@ -11,7 +11,7 @@
 using UnityEngine;
 using System.Collections;
 
-namespace UnityChan
+namespace Utage.Sample.UnityChan
 {
 	public class SpringBone : MonoBehaviour
 	{

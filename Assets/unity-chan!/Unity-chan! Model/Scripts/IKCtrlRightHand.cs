@@ -8,7 +8,7 @@
 using UnityEngine;
 using System.Collections;
 
-namespace UnityChan
+namespace Utage.Sample.UnityChan
 {
 	[RequireComponent(typeof(Animator))]
 	public class IKCtrlRightHand : MonoBehaviour

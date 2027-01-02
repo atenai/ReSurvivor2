@@ -5,9 +5,8 @@
 //
 using UnityEngine;
 using System.Collections;
-using System.Security;
 
-namespace UnityChan
+namespace Utage.Sample.UnityChan
 {
 	public class AutoBlink : MonoBehaviour
 	{
